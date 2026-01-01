@@ -1,0 +1,100 @@
+<#import "/ftl/pager.ftl" as pager/>  
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+<title><@spring.message "module.login.html.title"/></title>
+<#include "/resources.html">
+</head>
+<body class="web-app ui-selectable">
+<#include "/dashboard/header.html">
+<#include "/dashboard/nav.html">
+
+	<div id="mainWrapper">
+		<div class="lay-main-toolbar"></div>
+		<div>
+			<form action="/dashboard/moment/list" method="get" id="searchForm" style="padding: 0;">
+				<input type="hidden" name="currentPage" id="currentPage" value="0" />
+				<table width="100%"  >
+					<thead>
+						<tr class="tableHeader">
+							<th width="5%"><@spring.message "module.common.id"/></th>
+							<th width="10%"><@spring.message "module.dashboard.moment.author"/></th>
+							<th width="10%"><@spring.message "module.common.type"/></th>
+							<th width="55%"><@spring.message "module.common.text"/></th>
+							<th width="12%"><@spring.message "module.common.time"/></th>
+							<th width="8%"><@spring.message "module.common.operation"/></th>
+						</tr>
+						<tr>
+							<td></td>
+							<td style="padding: 2px;">
+							   <input name="account" type="text" value="${moment.account! }" class="form-control" style="width: 90%; display: inline;" />
+							</td>
+							<td>
+							   <select name="type" \ style="width: 90%; display: inline;" class="form-control">
+									<option />
+									<option value="0" <#if '0' == moment.type! > selected="selected"</#if>><@spring.message "module.dashboard.moment.image"/></option>
+									<option value="1" <#if '1' == moment.type! > selected="selected"</#if>><@spring.message "module.dashboard.moment.link"/></option>
+									<option value="2" <#if '2' == moment.type! > selected="selected"</#if>><@spring.message "module.dashboard.moment.video"/></option>
+									<option value="3" <#if '3' == moment.type! > selected="selected"</#if>><@spring.message "module.common.text"/></option>
+									<option value="4" <#if '4' == moment.type! > selected="selected"</#if>><@spring.message "module.dashboard.moment.image.multi"/></option>
+									
+							   </select>
+							 </td>
+				            <td></td>
+							<td></td>
+							<td>
+								<button type="submit" class="btn btn-primary">
+									<span class="glyphicon glyphicon-search"></span> <@spring.message "module.common.query"/>
+								</button>
+							</td>
+						</tr>
+
+					</thead>
+					<tbody>
+                        <#list page.content as moment>
+							<tr id="${moment.id?c}" >
+
+								<td>${moment.id?c}</td>
+								<td>${moment.account! }</td>
+
+								<td>
+								    <#if moment.type == '0'><@spring.message "module.dashboard.moment.image"/></#if>
+								    <#if moment.type == '4'><@spring.message "module.dashboard.moment.image.multi"/></#if>
+								    <#if moment.type == '1'><@spring.message "module.dashboard.moment.link"/></#if>
+								    <#if moment.type == '2'><@spring.message "module.dashboard.moment.video"/></#if>
+								    <#if moment.type == '3'><@spring.message "module.common.text"/></#if>
+								</td>
+
+		                        <td>${moment.text! }</td>
+								<td>${moment.timestamp?number_to_datetime}</td>
+
+								<td>
+
+									<div class="btn-group btn-group-xs">
+										<button type="button" class="btn btn-success" style="padding: 6px;" onclick="showPreviewDialog('${moment.id?c}')" >
+										<span class="glyphicon glyphicon-eye-open"></span>
+										<@spring.message "module.common.preview"/>
+										</button>
+									</div>
+
+								</td>
+							</tr>
+						 </#list>
+
+					</tbody>
+					<tfoot>
+						<tr>
+							<td colspan="6"><@pager.pager page=page/>  </td>
+						</tr>
+					</tfoot>
+			</table>
+		</form>
+	</div>
+</div>
+<#include "/dashboard/moment/previewDialog.html">
+<script>
+$('#momentMenu').addClass('current');
+</script>
+</body>
+</html>

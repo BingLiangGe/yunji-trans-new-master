@@ -1,0 +1,230 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.yunji.mapper.ImEventListMapper">
+    <resultMap id="BaseResultMap" type="com.yunji.model.ImEventList">
+        <id column="id" property="id" jdbcType="INTEGER"/>
+        <result column="event_uid" property="eventUid" jdbcType="VARCHAR"/>
+        <result column="accid" property="accid" jdbcType="VARCHAR"/>
+        <result column="faccid" property="faccid" jdbcType="VARCHAR"/>
+        <result column="tid" property="tid" jdbcType="VARCHAR"/>
+        <result column="event_type" property="eventType" jdbcType="INTEGER"/>
+        <result column="event_message" property="eventMessage" jdbcType="VARCHAR"/>
+        <result column="aread_flag" property="areadFlag" jdbcType="TINYINT"/>
+        <result column="fread_flag" property="freadFlag" jdbcType="TINYINT"/>
+        <result column="create_time" property="createTime" jdbcType="BIGINT"/>
+    </resultMap>
+
+    <sql id="Where_Condition">
+        <where>
+            <if test="id != null and id!=''">
+                and id=#{id,jdbcType=INTEGER}
+            </if>
+            <if test="eventUid != null and eventUid!=''">
+                and event_uid=#{eventUid,jdbcType=VARCHAR}
+            </if>
+            <if test="accid != null and accid!=''">
+                and accid=#{accid,jdbcType=VARCHAR}
+            </if>
+            <if test="faccid != null and faccid!=''">
+                and faccid=#{faccid,jdbcType=VARCHAR}
+            </if>
+            <if test="tid != null and tid!=''">
+                and tid=#{tid,jdbcType=VARCHAR}
+            </if>
+            <if test="eventType != null and eventType!=''">
+                and event_type=#{eventType,jdbcType=INTEGER}
+            </if>
+            <if test="eventMessage != null and eventMessage!=''">
+                and event_message=#{eventMessage,jdbcType=VARCHAR}
+            </if>
+            <if test="areadFlag != null and areadFlag!=''">
+                and aread_flag=#{areadFlag,jdbcType=TINYINT}
+            </if>
+            <if test="freadFlag != null and freadFlag!=''">
+                and fread_flag=#{freadFlag,jdbcType=TINYINT}
+            </if>
+            <if test="createTime != null and createTime!=''">
+                and create_time=#{createTime,jdbcType=BIGINT}
+            </if>
+        </where>
+    </sql>
+
+    <sql id="Sort_Condition">
+        <if test="sort!=null">
+            order by
+            <foreach collection="sort" index="index" item="item" separator=",">
+                ${item.field} ${item.dir}
+            </foreach>
+        </if>
+
+    </sql>
+
+    <sql id="Base_Column_List">
+        id, event_uid, accid, faccid, tid, event_type, event_message, aread_flag, fread_flag, 
+        create_time
+    </sql>
+
+    <insert id="insert" parameterType="com.yunji.model.ImEventList">
+        insert into im_event_list
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null and id!=''">
+                id,
+            </if>
+            <if test="eventUid != null and eventUid!=''">
+                event_uid,
+            </if>
+            <if test="accid != null and accid!=''">
+                accid,
+            </if>
+            <if test="faccid != null and faccid!=''">
+                faccid,
+            </if>
+            <if test="tid != null and tid!=''">
+                tid,
+            </if>
+            <if test="eventType != null and eventType!=''">
+                event_type,
+            </if>
+            <if test="eventMessage != null and eventMessage!=''">
+                event_message,
+            </if>
+            <if test="areadFlag != null and areadFlag!=''">
+                aread_flag,
+            </if>
+            <if test="freadFlag != null and freadFlag!=''">
+                fread_flag,
+            </if>
+            <if test="createTime != null and createTime!=''">
+                create_time,
+            </if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null and id!=''">
+                #{id,jdbcType=INTEGER},
+            </if>
+            <if test="eventUid != null and eventUid!=''">
+                #{eventUid,jdbcType=VARCHAR},
+            </if>
+            <if test="accid != null and accid!=''">
+                #{accid,jdbcType=VARCHAR},
+            </if>
+            <if test="faccid != null and faccid!=''">
+                #{faccid,jdbcType=VARCHAR},
+            </if>
+            <if test="tid != null and tid!=''">
+                #{tid,jdbcType=VARCHAR},
+            </if>
+            <if test="eventType != null and eventType!=''">
+                #{eventType,jdbcType=INTEGER},
+            </if>
+            <if test="eventMessage != null and eventMessage!=''">
+                #{eventMessage,jdbcType=VARCHAR},
+            </if>
+            <if test="areadFlag != null and areadFlag!=''">
+                #{areadFlag,jdbcType=TINYINT},
+            </if>
+            <if test="freadFlag != null and freadFlag!=''">
+                #{freadFlag,jdbcType=TINYINT},
+            </if>
+            <if test="createTime != null and createTime!=''">
+                #{createTime,jdbcType=BIGINT},
+            </if>
+        </trim>
+    </insert>
+
+    <update id="update" parameterType="com.yunji.model.ImEventList">
+        update im_event_list
+        <set>
+            <if test="eventUid != null">
+                event_uid = #{eventUid,jdbcType=VARCHAR},
+            </if>
+            <if test="accid != null">
+                accid = #{accid,jdbcType=VARCHAR},
+            </if>
+            <if test="faccid != null">
+                faccid = #{faccid,jdbcType=VARCHAR},
+            </if>
+            <if test="tid != null">
+                tid = #{tid,jdbcType=VARCHAR},
+            </if>
+            <if test="eventType != null">
+                event_type = #{eventType,jdbcType=INTEGER},
+            </if>
+            <if test="eventMessage != null">
+                event_message = #{eventMessage,jdbcType=VARCHAR},
+            </if>
+            <if test="areadFlag != null">
+                aread_flag = #{areadFlag,jdbcType=TINYINT},
+            </if>
+            <if test="freadFlag != null">
+                fread_flag = #{freadFlag,jdbcType=TINYINT},
+            </if>
+            <if test="createTime != null">
+                create_time = #{createTime,jdbcType=BIGINT},
+            </if>
+        </set>
+        where id = #{id,jdbcType=INTEGER}
+    </update>
+
+    <delete id="delete" parameterType="java.lang.Integer">
+        delete from im_event_list
+        where id = #{id,jdbcType=INTEGER}
+    </delete>
+
+    <select id="countParam" parameterType="java.util.Map" resultType="java.lang.Integer">
+        select count(*) from im_event_list
+        <include refid="Where_Condition"/>
+    </select>
+
+    <select id="selectById" resultMap="BaseResultMap" parameterType="java.lang.Integer">
+        select
+        <include refid="Base_Column_List"/>
+        from im_event_list
+        where id = #{id,jdbcType=INTEGER}
+    </select>
+
+    <select id="selectParam" resultMap="BaseResultMap" parameterType="java.lang.Integer">
+        select
+        <include refid="Base_Column_List"/>
+        from im_event_list
+        <include refid="Where_Condition"/>
+        <include refid="Sort_Condition"/>
+    </select>
+
+    <select id="selectParam_page" resultMap="BaseResultMap" parameterType="java.lang.Integer">
+        select
+        <include refid="Base_Column_List"/>
+        from im_event_list
+        <include refid="Where_Condition"/>
+        <include refid="Sort_Condition"/>
+    </select>
+    <select id="selectEventList" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        ,(select icon from im_reg where im_reg.acc_id=accid) as aIcon,(select name from im_reg where
+        im_reg.acc_id=accid) as aName,
+        (select icon from im_reg where im_reg.acc_id=faccid) as fIcon,(select name from im_reg where
+        im_reg.acc_id=faccid) as fName,
+        (select tname from im_group where im_group.tid=im_event_list.tid) as tName
+        from im_event_list
+        where (accid=#{accid,jdbcType=VARCHAR} or faccid=#{accid,jdbcType=VARCHAR} )
+        limit 50
+    </select>
+    <insert id="insertByBatch" parameterType="java.util.List">
+        insert into im_event_list (event_uid, accid, faccid, tid, event_type, event_message, aread_flag, fread_flag)
+        values
+        <foreach collection="list" item="item" index="index" separator=",">
+            (#{item.eventUid,jdbcType=VARCHAR},
+            #{item.accid,jdbcType=VARCHAR},
+            #{item.faccid,jdbcType=VARCHAR},
+            #{item.tid,jdbcType=VARCHAR},
+            #{eventType,jdbcType=INTEGER},
+            #{eventMessage,jdbcType=VARCHAR},
+            #{areadFlag,jdbcType=TINYINT},
+            #{freadFlag,jdbcType=TINYINT}
+            )
+
+        </foreach>
+    </insert>
+
+</mapper>

@@ -1,0 +1,73 @@
+/**
+ *
+ */
+package cn.acheng1314.app.security.core.authentication.wechat;
+
+import cn.acheng1314.app.security.core.authentication.user.details.CodeUserDetailsServiceImpl;
+import cn.acheng1314.user.enums.RegisterTypeEnum;
+import cn.acheng1314.user.vo.LoginVO;
+import org.springframework.security.authentication.AuthenticationProvider;
+import org.springframework.security.authentication.InternalAuthenticationServiceException;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.AuthenticationException;
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.security.core.userdetails.UserDetailsService;
+
+/**
+ * 短信登录验证逻辑
+ *
+ * 由于短信验证码的验证在过滤器里已完成，这里直接读取用户信息即可。
+ *
+ * @author guaniuqaq
+ *
+ */
+public class WeChatCodeAuthenticationProvider implements AuthenticationProvider {
+
+    private CodeUserDetailsServiceImpl userDetailsService;
+
+    /**
+     * (non-Javadoc)
+     *
+     * @see AuthenticationProvider#
+     * authenticate(org.springframework.security.core.Authentication)
+     */
+    @Override
+    public Authentication authenticate(Authentication authentication) throws AuthenticationException {
+
+        WeChatAuthenticationToken authenticationToken = (WeChatAuthenticationToken) authentication;
+
+        LoginVO loginVO = (LoginVO) authenticationToken.getPrincipal();
+        loginVO.setRegisterTypeEnum(RegisterTypeEnum.WE_CHAT);
+        UserDetails user = userDetailsService.loadUserByWeChat(loginVO);
+
+        if (user == null) {
+            throw new InternalAuthenticationServiceException("无法获取用户信息");
+        }
+
+        WeChatAuthenticationToken authenticationResult = new WeChatAuthenticationToken(user, user.getAuthorities());
+
+        authenticationResult.setDetails(authenticationToken.getDetails());
+
+        return authenticationResult;
+    }
+
+    /*
+     * (non-Javadoc)
+     *
+     * @see org.springframework.security.authentication.AuthenticationProvider#
+     * supports(java.lang.Class)
+     */
+    @Override
+    public boolean supports(Class<?> authentication) {
+        return WeChatAuthenticationToken.class.isAssignableFrom(authentication);
+    }
+
+    public UserDetailsService getUserDetailsService() {
+        return userDetailsService;
+    }
+
+    public void setUserDetailsService(CodeUserDetailsServiceImpl userDetailsService) {
+        this.userDetailsService = userDetailsService;
+    }
+
+}

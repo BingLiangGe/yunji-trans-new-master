@@ -1,0 +1,63 @@
+<script type="text/javascript">
+function onAddPostRespond(data){
+	hideProcess();
+
+	if(data.code == 403){
+		showHTip("<@spring.message 'module.common.unauthorized'/>");
+		return ;
+	}
+	if(data.code==400){
+         showETip("<@spring.message 'module.dashboard.microserver.add.error.400'/>");
+         
+	}
+	if(data.code==200){
+       showSTip("<@spring.message 'module.dashboard.microserver.add.success'/>");
+       doHideDialog('AddDialog');
+       window.location.href=$('#searchForm').attr('action');
+	}
+ }
+ </script>
+
+
+<div class="modal fade" id="AddDialog" tabindex="-1" role="dialog" >
+	<div class="modal-dialog" style="width: 450px;" aria-hidden="true">
+		<div class="modal-content">
+			<div class="modal-header">
+				<button type="button" class="close" data-dismiss="modal"
+					aria-label="Close">
+					<span aria-hidden="true">&times;</span>
+				</button>
+				<h4 class="modal-title">
+					<@spring.message 'module.common.add'/>
+				</h4>
+			</div>
+			<div class="modal-body" style="text-align: center;">
+				<form id="addForm" class="smart-form" onsuccess ="onAddPostRespond"  method="post" action = "/dashboard/microserver" loading="<@spring.message 'module.common.saveing'/>">
+					<div class="input-group" style="margin-top: 20px;">
+						<span class="input-group-addon" ><font color="red">*</font><@spring.message 'module.common.account'/></span>
+						<input type="text" class="form-control" name="account" required="required"
+							maxlength="32" style="height: 40px;width: 360px;" />
+					</div>
+					<div class="input-group" style="margin-top: 15px;">
+						<span class="input-group-addon" ><font color="red">*</font><@spring.message 'module.common.name'/></span>
+						<input type="text" class="form-control" name="name" maxlength="32" required="required"
+							style="width: 360px;height: 40px;" />
+					</div>
+					<div class="input-group"style="margin-top: 15px;margin-bottom: 20px;">
+						<span class="input-group-addon" ><font color="red">*</font><@spring.message 'module.dashboard.microserver.summary'/></span>
+						<textarea class="form-control" rows="5" cols="30" required="required"
+							style=" height: 200px; padding: 5px;"
+							name="description"></textarea>
+					</div>
+
+				</form>
+			</div>
+
+			<div class="modal-footer"
+				style="padding: 5px 10px; text-align: center;">
+				<a type="button" class="btn btn-success btn-lg" onclick="$('#addForm').submit()"
+					style="width: 200px;"><@spring.message 'module.common.save'/></a>
+			</div>
+		</div>
+	</div>
+</div>

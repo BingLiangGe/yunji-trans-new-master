@@ -1,0 +1,76 @@
+
+<div id="_main_nav" class="ui-vnav">
+	<ul class="ui-nav-inner">
+		<li style="height: 50px;text-align: center;margin-top: 10px;">
+			<a type="button" target="_blank" href="/webclient/index.action" class="btn btn-danger" >
+				<span class="glyphicon glyphicon-globe"></span> WEB客户端
+			</a>
+		</li>
+		<li style="border-bottom: 1px solid #D1D6DA;"></li>
+		<li  class="ui-item" id="sessionMenu">
+			<a href="/dashboard/session/list">
+				<img src="/resource/image/icon/online.svg" style="margin-top:-2px;margin-right: 5px; padding: 2px;" width="24px" height="24px"/>
+				<span class="ui-text"><@spring.message "module.dashboard.menu.onlineuser"/></span>
+			</a>
+		</li>
+		<li  class="ui-item" id="broadcastMenu">
+			<a href="/dashboard/broadcast">
+				<img src="/resource/image/icon/notify.svg" style="margin-top:-3px;margin-right: 5px; padding: 2px;" width="24px" height="24px"/>
+				<span class="ui-text"><@spring.message "module.dashboard.menu.bordercast"/></span>
+			</a>
+		</li>
+	    <li  class="ui-item" id="userMenu">
+			<a href="/dashboard/user/list">
+				<img src="/resource/image/icon/user.svg" style="margin-top:-3px;margin-right: 5px;padding:2px;" width="24px" height="24px"/>
+				<span class="ui-text"><@spring.message "module.dashboard.menu.usermanager"/></span>
+			</a>
+		</li>
+		 <li  class="ui-item" id="orgMenu">
+		     <a href="/dashboard/organization/list">
+				<img src="/resource/image/icon/org.svg" style="margin-top:-3px;margin-right: 5px;" width="24px" height="24px"/>
+				<span class="ui-text"><@spring.message "module.dashboard.menu.orgmanager"/></span>
+			 </a>
+		</li>
+		
+		<li  class="ui-item" id="groupMenu">
+			<a href="/dashboard/group/list">
+				<img src="/resource/image/icon/group.svg" style="margin-top:-3px;margin-right: 5px;" width="22px" height="22px"/>
+				<span class="ui-text"><@spring.message "module.dashboard.menu.groupmanager"/></span>
+			 </a>
+		</li>
+		
+	    <li  class="ui-item" id="microServerMenu">
+			<a href="/dashboard/microserver/list">
+				<img src="/resource/image/icon/pub.svg" style="margin-top:-2px;margin-right: 5px;" width="22px" height="22px"/>
+				<span class="ui-text"><@spring.message "module.dashboard.menu.microserver"/></span>
+			 </a>
+		</li>
+		<li  class="ui-item" id="momentMenu">
+			<a href="/dashboard/moment/list">
+				<img src="/resource/image/icon/moment.svg" style="margin-top:-3px;margin-right: 5px;" width="22px" height="22px"/>
+				<span class="ui-text" style="margin-left: -1px;"><@spring.message "module.dashboard.menu.momentmanager"/></span>
+			 </a>
+		</li>
+		<li  class="ui-item" id="messageMenu">
+			<a href="/dashboard/message/list">
+				<img src="/resource/image/icon/message.svg" style="margin-top:-2px;margin-right: 5px;" width="20px" height="20px"/>
+				<span class="ui-text"><@spring.message "module.dashboard.menu.messagemanager"/></span>
+			</a>
+		</li>
+		
+		<li  class="ui-item" id="microappMenu">
+			<a href="/dashboard/microapp/list">
+				<img src="/resource/image/icon/microapp.svg" style="margin-top:-2px;margin-right: 5px;" width="22px" height="22px"/>
+				<span class="ui-text"><@spring.message "module.dashboard.menu.appmanager"/></span>
+			</a>
+		</li>
+		
+		<li  class="ui-item" id="configMenu">
+			<a href="/dashboard/config/list">
+				<img src="/resource/image/icon/config.svg" style="margin-top:-3px;margin-right: 5px;" width="20px" height="20px"/>
+				<span class="ui-text"><@spring.message "module.dashboard.menu.systemconfig"/></span>
+		     </a>
+		</li>
+		 
+	</ul>
+</div>

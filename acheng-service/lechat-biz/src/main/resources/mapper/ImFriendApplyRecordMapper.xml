@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.yunji.mapper.ImFriendApplyRecordMapper">
+
+    <select id="getOneApplyRecord" resultType="com.yunji.model.ImFriendApplyRecord">
+        select * from im_friend_apply_record where accid = #{accid} and faccid = #{faccid} order by create_time desc limit 1
+    </select>
+
+    <insert id="insertApplyRecord">
+        insert into im_friend_apply_record
+        (uuid,accid,faccid,type,msg,remark,join_time,serverex)
+        values
+        (#{uuid},#{accid},#{faccid},#{type},#{msg},#{remark},#{joinTime},#{serverex})
+    </insert>
+
+    <update id="updateApplyRecordType">
+        update im_friend_apply_record set type = #{type}, update_time = now() where accid = #{accid} and faccid = #{faccid}
+    </update>
+
+    <select id="selectMyFriendApply" resultType="com.yunji.model.ImFriendApplyRecord">
+        select *,(select icon from im_reg where im_reg.acc_id=accid) as aIcon,(select name from im_reg where
+        im_reg.acc_id=accid) as aName,
+        (select icon from im_reg where im_reg.acc_id=faccid) as fIcon,(select name from im_reg where
+        im_reg.acc_id=faccid) as fName,
+        (select country_code from user_member where
+        user_member.member_uid=accid) as fCountryCode
+        from im_friend_apply_record
+        where faccid=#{faccid,jdbcType=VARCHAR}
+        order by create_time desc
+        limit #{startNo},#{pageSize}
+    </select>
+
+    <delete id="deleteApplyRecord">
+        delete from im_friend_apply_record where (accid = #{accid,jdbcType=VARCHAR} and faccid=#{faccid,jdbcType=VARCHAR}) or (accid = #{faccid,jdbcType=VARCHAR} and faccid=#{accid,jdbcType=VARCHAR})
+    </delete>
+
+    <select id="countMyFriendApply" resultType="java.lang.Integer">
+        select
+        count(id)
+        from im_friend_apply_record
+        where faccid=#{faccid,jdbcType=VARCHAR} and type=2
+    </select>
+</mapper>

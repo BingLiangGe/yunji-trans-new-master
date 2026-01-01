@@ -1,0 +1,132 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>侣信网页版</title>
+<link rel="stylesheet" href="/resource/layim/css/layui.css">
+<link rel="shortcut icon" href="/resource/image/favicon.ico"type="image/x-icon" />
+<link rel="stylesheet" href="/resource/bootstrap-3.4.0-dist/css/bootstrap.min.css" />
+<link rel="stylesheet" href="/resource/css/common.css" />
+<script type="text/javascript" src="/resource/js/jquery-2.2.4.min.js"></script>
+<script type="text/javascript" src="/resource/js/jquery-md5.js"></script>
+<script type="text/javascript" src="/resource/bootstrap-3.4.0-dist/js/bootstrap.min.js"></script>
+<script type="text/javascript" src="/resource/js/common.js"></script>
+<script type="text/javascript" src="/resource/js/layim.config.js"></script>
+<script type="text/javascript" src="/resource/layim/layui.js"></script>
+
+<script type="text/javascript" src="/resource/js/cim/message.js"></script>
+<script type="text/javascript" src="/resource/js/cim/replybody.js"></script>
+<script type="text/javascript" src="/resource/js/cim/sentbody.js"></script>
+<script src="/resource/js/cim/cim.web.sdk.js?v=1.2" type="text/javascript"></script>
+<script>
+$(document).ready(function(){
+	$('#LoginDialog').fadeIn();
+    $('#LoginDialog').addClass("in");
+ });
+
+var isFirstBind = true;
+function doLogin() {
+	var account = $("#account").val();
+	var password = $("#password").val();
+	if ($.trim(password) == '' || $.trim(account) == '') {
+		return;
+	}
+	showProcess('正在登录，请稍候......');
+
+    $.post("/api/user/login", {account:account,password:$.md5(password)},
+	   function(data){
+
+	    if(data.code==403 || data.code==404 ){
+			hideProcess();
+			showETip("帐号或者密码不正确");
+			return
+		}
+
+	    if(data.code==423) {
+			hideProcess();
+			showETip("当前帐号已经被禁用");
+			return
+		}
+
+	    if(data.code==200) {
+			window.localStorage.token = data.token;
+			window.localStorage.account = account;
+			CIMPushManager.wtoken(data.token);
+			CIMPushManager.connect();
+		}
+
+	   });
+}
+
+/**  当首次socket连接成功回调 **/
+function onConnectFinished() {
+	CIMPushManager.bindAccount($("#account").val());
+}
+
+/** 当收到消息时候回调  **/
+function onMessageReceived(message){
+	if(typeof parent.showWebClientDialog != 'undefined' && parent.showWebClientDialog instanceof Function){
+		parent.showWebClientDialog();
+	}
+
+	if(message.action == '444' || message.action == '999' ){
+		CIMPushManager.stop();
+		window.location.reload();
+		return;
+	}
+	notifyReceivedMessage(message);
+
+}
+
+
+/** 当收到请求回复时候回调  **/
+function onReplyReceived(json){
+  if(json.key=='client_bind' && json.code==200 && isFirstBind){
+	 isFirstBind = false;
+     hideProcess();
+     $('#LoginDialog').fadeOut();
+     initLayim();
+  }
+}
+
+
+
+</script>
+</head>
+<body>
+ <div class="modal fade" id="LoginDialog" tabindex="-1" role="dialog"   data-backdrop="static">
+ <div class="modal-dialog" style="width: 400px;margin: 100px auto;">
+		<div class="modal-content" >
+			<div class="modal-body" style="padding:0px;" >
+				<div style="text-align: center;border-bottom: #e5e5e5 dashed 1px;padding-bottom: 30px">
+					<img src="/resource/image/icon.png" width="100px" height="100px" style="box-shadow: 0 0 7px 2px #d1d3d6;border: 1px solid #dfdfe0;padding: 10px;border-radius: 100px;background: white;margin-top: 50px;">
+					<div style="margin-top: 30px;font-size: 18px;">
+						Web客户端登录
+					</div>
+				</div>
+				<div class="input-group" style="margin:20px">
+					<span class="input-group-addon"><span class="glyphicon glyphicon-user"
+														  aria-hidden="true"></span></span>
+					<input type="text" class="form-control" id="account" maxlength="32" placeholder="帐号"
+						   style=" height: 50px;"/>
+				</div>
+				<div class="input-group" style="margin:20px">
+					<span class="input-group-addon"><span class="glyphicon glyphicon-lock"
+														  aria-hidden="true"></span></span>
+					<input type="password" class="form-control" id="password" maxlength="32" placeholder="密码"
+						   style=" height: 50px;"/>
+				</div>
+		    </div>
+			<div class="modal-footer" style="text-align: center;">
+				<a type="button" class="btn btn-success btn-lg" onclick="doLogin()"
+					style="width: 250px;">登录</a>
+			</div>
+      </div>
+      </div>
+</div>
+
+<div id="global_mask" style="display: none; position: absolute; top: 0px; left: 0px; z-index: 9999; background-color: rgb(20, 20, 20); opacity: 0.5; width: 100%; height: 100%; overflow: hidden; background-position: initial initial; background-repeat: initial initial;"></div>
+
+</body>
+</html>

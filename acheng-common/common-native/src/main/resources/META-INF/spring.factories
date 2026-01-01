@@ -1,0 +1,5 @@
+org.springframework.boot.autoconfigure.EnableAutoConfiguration=\
+    cn.acheng1314.natives.components.NativeLoader,\
+    cn.acheng1314.natives.components.OpusComponent
+
+

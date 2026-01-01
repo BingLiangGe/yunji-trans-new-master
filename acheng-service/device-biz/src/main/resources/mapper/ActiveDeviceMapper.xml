@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="cn.acheng1314.device.mapper.ActiveDeviceMapper">
+
+    <select id="selectActiveDevicePage" resultType="cn.acheng1314.device.vo.ActiveDeviceVO">
+        select t.tag `tag`,
+        t.device_type_id `device_type_id`,
+        t.region_id `region_id`,
+        t.lot_code `lot_code`,
+        tad.user_id `user_id`,
+        tad.active_time `active_time`,
+        tad.can_use `can_use`
+        from t_device t
+        left join t_active_device tad on t.tag = tad.device_tag
+        <where>
+            t.active_status = true
+            <if test="dto.regionId != null and dto.regionId !=''">
+                and t.region_id = '${dto.regionId}'
+            </if>
+            <if test="dto.deviceTypeId != null and dto.deviceTypeId != ''">
+                and t.device_type_id = '${dto.deviceTypeId}'
+            </if>
+            <if test="dto.tag != null and dto.tag != ''">
+                and t.tag = '${dto.tag}'
+            </if>
+            <if test="dto.lotCode != null and dto.lotCode != ''">
+                and t.lot_code = '${dto.lotCode}'
+            </if>
+            <if test="dto.canUse != null and dto.canUse != ''">
+                and tad.can_use = ${dto.canUse}
+            </if>
+            <if test="dto.userId != null ">
+                and tad.user_id = ${dto.userId}
+            </if>
+            <!--[ActiveDevicePageDTO(pageSize=15, pageNum=1, regionId=999, deviceTypeId=999, tag=999, lotCode=F20200202, mobile=18976960000, canUse=true, lastRegDate=2020-03-11T22:53:23, nextRegDate=2020-03-11T22:53:23)]-->
+            <if test="dto.lastRegDate != null and dto.lastRegDate != null">
+                <![CDATA[ and tad.active_time > #{dto.lastRegDate} and tad.active_time < #{dto.nextRegDate} ]]>
+            </if>
+        </where>
+        order by tad.active_time desc
+    </select>
+</mapper>

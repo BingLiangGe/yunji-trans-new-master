@@ -1,0 +1,16 @@
+# 注册中心
+eureka:
+  instance:
+    ip-address: 47.112.134.192 # 指定自己的ip信息，不指定的话会自己寻找
+    prefer-ip-address: true
+  client:
+    register-with-eureka: true # 是否注册自己的信息到EurekaServer，默认是true
+    registry-fetch-interval-seconds: 5
+    fetch-registry: false # 是否拉取其它服务的信息，默认是true
+    service-url:
+      defaultZone: http://root:root@test.eureka.szyunjizn.info:31101/eureka/
+  server:
+    eviction-interval-timer-in-ms: 4000
+    enable-self-preservation: false
+    renewal-percent-threshold: 0.9
+    use-read-only-response-cache: false

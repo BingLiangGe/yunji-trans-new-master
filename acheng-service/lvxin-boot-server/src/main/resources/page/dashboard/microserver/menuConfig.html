@@ -1,0 +1,408 @@
+<script type="text/javascript">
+    var editMode;
+    var menuId;
+    var account;
+    var menuList;
+    var delete_button = "<button type='button' onclick='doDeleteMenu(this)' class='btn btn-danger delete-icon' style='position: absolute; left: 0px; top: 0px; height: 41px; width: 42px; border-radius: 0px; font-size: 16px;display:none;'><span class='glyphicon glyphicon-trash' aria-hidden='true'></span> </button>";
+    function doSaveMenu()
+	{
+	       
+	        if(editMode == 'add'){
+	           doAddMenu();
+	           return;
+	        }
+	        
+	        var vaild = true;
+            var params = {};
+            params.account = account;
+            params.id = menuId;
+	        $(".menu-form:visible").find(".form-control:visible").each(function(i,n){
+			     if($.trim($(n).val())=='')
+			     {
+			       $(n).parent().fadeOut().fadeIn();
+			       vaild = false ;
+			     }
+			     params[$(n).attr("name")] = $(n).val(); 
+			});
+			
+			if(!vaild){
+			  return ;
+			}
+			
+			
+            showProcess('<@spring.message "module.common.loading"/>');
+            $.ajax({url:'/dashboard/microserver/menu',type:'patch',data:params,success:
+			   function(data){
+			      hideProcess();
+				  if(data.code == 403){
+					  showHTip("<@spring.message 'module.common.unauthorized'/>");
+					  return ;
+				  }
+			      if(data.code==200){
+			             showSTip('<@spring.message "module.common.save.success"/>');
+			             var item = findMenu(menuId);
+			             item.attr("content",params.content);
+				         item.attr("name",params.name);
+				         item.attr("code",params.code);
+				         item.attr("type",params.type);
+				         item.attr("sort",params.sort);
+				         item.find(".name").text(params.name);
+				         item.find(".badge").text(params.sort);
+				         
+			      }
+			      if(data.code==409){
+			          showETip("<@spring.message 'module.dashboard.microserver.menu.error.409'/>");
+			      }
+		     }});
+	}
+ 
+ 
+ 
+    function doAddMenu(){
+    
+            var vaild = true;
+            var params = {};
+            params.account = account;
+            
+            $(".menu-form:visible").find(".form-control:visible").each(function(i,n){
+			     if($.trim($(n).val())=='')
+			     {
+			       $(n).parent().fadeOut().fadeIn();
+			       vaild = false ;
+			     }
+			     params[$(n).attr("name")] = $(n).val(); 
+			});
+			
+			if($(".root_menu_item.active").length > 0){
+			     params.fid =$(".root_menu_item.active").eq(0).attr("id"); 
+			}
+			if(!vaild){
+			  return ;
+			}
+	        
+            showProcess('<@spring.message "module.common.saveing"/>');
+		    $.ajax({url:'/dashboard/microserver/menu',type:'post',data:params,success:
+			   function(data){
+			      hideProcess();
+				  if(data.code == 403){
+					  showHTip("<@spring.message 'module.common.unauthorized'/>");
+					  return ;
+				  }
+			      if(data.code == 200){
+			          showSTip('<@spring.message "module.common.save.success"/>');
+			          var id = data.data;
+			          if(params.fid == undefined)
+			          {
+					      var line = "<div onclick=onRootMenuClicked('"+id+"') sort='"+params.sort+"' class='list-group-item root_menu_item' style=' cursor: pointer;border-top: 0px;border-radius: 0px;border-left: 0px;border-right: 0px;margin-bottom: 0px;' content='"+params.content+"' id='"+id+"' name='"+params.name+"'    code='"+params.code+"' type='"+params.type+"'  id='"+id+"'  >"+delete_button+"<span class='name'>"+params.name+"</span><span class='badge'>"+params.sort+"</span></div>";
+					      $("#rootMenuList").append(line);
+					      onRootMenuClicked(id);
+					  }else
+					  {
+					      var line = "<div content='"+params.content+"' sort='"+params.sort+"'  id='"+id+"' name='"+params.name+"'    code='"+params.code+"' type='"+params.type+"' fid='"+params.fid+"' id='"+id+"' onclick=onSubMenuClicked('"+id+"')     class='list-group-item  child_menu_item' style='border-radius: 0px;border-left: 0px;border-top: 0px;border-right: 0px;cursor: pointer;margin-bottom: 0px;' >"+delete_button+"<span class='name'>"+params.name+"</span><span class='badge'>"+params.sort+"</span></div>";
+				          $("#childMenuList").append(line);
+					      onSubMenuClicked(id);
+					  }
+			      }
+			      if(data.code==409){
+			          showETip("<@spring.message 'module.dashboard.microserver.menu.error.409'/>");
+			      }
+		     }});
+
+
+    
+    }
+    function  doDeleteMenu(item)
+    {
+            var id =  $(item).parent().attr("id");
+            var setting = {hint:"<@spring.message 'module.dashboard.microserver.menu.delete.hint'/>",
+		                    onConfirm:function(){
+		                      showProcess("<@spring.message 'module.common.delete.loading'/>");
+                                $.ajax({
+                                    url: '/dashboard/microserver/menu/' + id, type: 'DELETE', success: function (data) {
+                                        doHideConfirm();
+                                        hideProcess();
+
+										if(data.code == 403){
+											showHTip("<@spring.message 'module.common.unauthorized'/>");
+											return ;
+										}
+
+
+                                        showSTip("<@spring.message 'module.common.delete.success'/>");
+                                        $('.menu-form').hide();
+                                        $("#saveMenuButton").attr("disabled","disabled");
+                                        if(findMenu(id).attr('type')=='0')
+                                        {
+                                            $("#childMenuList").empty();
+                                            $("#addSubMenuButton").attr("disabled","disabled");
+                                        }
+                                        $('#'+id).fadeOut().remove();
+                                    }
+                                });
+		                    }};
+		     
+		     doShowConfirm(setting);
+    }
+    function  onRootMenuClicked(id)
+    {       
+         menuId = id;
+         editMode = 'update';
+         var item = findMenu(id);
+         $("#rootMenuList").find(".delete-icon").hide();
+         item.find(".delete-icon").show();
+         $(".root_menu_item").removeClass("active");
+	     item.addClass("active");
+         $('.menu-form').hide();
+         $('.root-menu-form').show();
+         $(".root-menu-form").find(".form-control").each(function(i,n){
+			   if(item.attr($(n).attr("name"))!='undefined'){
+			   	 $(n).val(item.attr($(n).attr("name")));
+			   }
+		 });
+		 
+		 $("#rootMenuType").change();
+	      
+	     $("#childMenuList").empty();
+	     $("#saveMenuButton").removeAttr("disabled");
+		 if(item.attr("type")==0)
+		 {
+		        $("#addSubMenuButton").removeAttr("disabled");
+		        
+		        $.get("/dashboard/microserver/menu/list/child/"+id,
+				   function(data){
+					   $("#addSubMenuButton").removeAttr("disabled");
+					   $("#childMenuList").show();
+					   var menuList = data.dataList;
+					   for(var i = 0;i<menuList.length;i++)
+					   {
+					      var menu = data.dataList[i];
+					      var line = "<div content='"+menu.content+"' id='"+menu.id+"' name='"+menu.name+"' sort='"+menu.sort+"'  code='"+menu.code+"' type='"+menu.type+"' fid='"+menu.fid+"' id='"+menu.id+"' onclick=onSubMenuClicked('"+menu.id+"')    class='list-group-item  child_menu_item' style='cursor: pointer;border-top: 0px;border-radius: 0px;border-left: 0px;border-right: 0px;margin-bottom: 0px;' >"+delete_button+"<span class='name'>"+menu.name+"</span><span class='badge'>"+menu.sort+"</span></div>";
+					      $("#childMenuList").append(line);
+					   }
+				   
+		       });
+		 }else
+		 {
+		    $("#addSubMenuButton").attr("disabled","disabled");
+		 }
+		   
+    }
+    function  onSubMenuClicked(id)
+    {
+        menuId = id;
+        editMode = 'update';
+        var item = findMenu(id);
+        $('.menu-form').hide();
+        $('.sub-menu-form').show();
+        $("#childMenuList").find(".delete-icon").hide();
+        item.find(".delete-icon").show();
+        $(".child_menu_item").removeClass("active");
+        item.addClass("active");
+        $(".sub-menu-form").find(".form-control").each(function(i,n){
+			if(item.attr($(n).attr("name"))!='undefined'){
+				$(n).val(item.attr($(n).attr("name")));
+			}
+		});
+		$("#subMenuType").change();
+		$("#saveMenuButton").removeAttr("disabled");
+                
+    }
+    function onAddSubMenuClick()
+    {
+         var item = $("#rootMenuList").find(".active");
+         
+         if($("#childMenuList").children().length==5)
+         {
+            showHTip("<@spring.message 'module.dashboard.microserver.menu.child.limit'/>");
+            return ;
+         }
+       
+         editMode = 'add';
+         $('.menu-form').hide();
+         $('.sub-menu-form').show();
+         $('.sub-menu-form').find(".input-group").hide();
+         $('.sub-menu-form').find(".base-attr").show();
+         $('.sub-menu-form')[0].reset();
+         $(".child_menu_item").removeClass("active");
+        $("#childMenuList").find(".delete-icon").hide();
+        $("#saveMenuButton").removeAttr("disabled");
+    }
+    function showMenuEditDialog(paccount)
+    {
+        $(".menu-form").hide();
+        $("#addSubMenuButton").attr("disabled","disabled");
+        $("#saveMenuButton").attr("disabled","disabled");
+        $("#rootMenuList").empty();
+        $("#childMenuList").empty();
+        showProcess('<@spring.message "module.common.loading"/>');
+        account = (paccount);
+        $.get("/dashboard/microserver/menu/list/root/"+account,
+			   function(data){
+			   hideProcess();
+			   menuList = data.dataList;
+			   for(var i = 0;i<menuList.length;i++)
+			   {
+			      var menu = data.dataList[i];
+			      var line = "<div onclick=onRootMenuClicked('"+menu.id+"') class='list-group-item root_menu_item' style='cursor: pointer;border-radius: 0px;border-left: 0px;border-right: 0px;border-top: 0px;margin-bottom: 0px;'  sort='"+menu.sort+"'   content='"+menu.content+"' id='"+menu.id+"'  name='"+menu.name+"'   code='"+menu.code+"' type='"+menu.type+"' fid='"+menu.fid+"' id='"+menu.id+"'>"+delete_button+"<span class='name'>"+menu.name+"</span><span class='badge'>"+menu.sort+"</span></div>";
+			      $("#rootMenuList").append(line);
+			   }
+			      
+		});
+        doShowDialog('MenuEditDialog');
+    }
+    
+    function onAddRootMenuClick()
+    {
+         if($("#rootMenuList").children().length==3)
+         {
+            showHTip("<@spring.message 'module.dashboard.microserver.menu.root.limit'/>");
+            return ;
+         }
+
+        $("#addSubMenuButton").attr("disabled","disabled");
+        editMode = 'add';
+         $("#rootMenuList").find(".delete-icon").hide();
+         $('.menu-form').hide();
+         $('.root-menu-form').show();
+         $('.root-menu-form').find(".input-group").hide();
+         $('.root-menu-form').find(".base-attr").show();
+         $('.root-menu-form')[0].reset();
+         $(".root_menu_item").removeClass("active");
+         $("#childMenuList").hide();
+         $("#saveMenuButton").removeAttr("disabled");
+        
+    }
+    $(document).ready(function(){ 
+        $(".draggableDialog").draggable({   
+		    handle: ".modal-header",   
+		    refreshPositions: false  
+		}); 
+	    $("#rootMenuType").change(function(){
+	        var domain = $(this).find("option:selected").attr("domain");
+	        $('.root-menu-form').find(".input-group").hide();
+	        $('.root-menu-form').find(".base-attr").show();
+	        $('.root-menu-form').find("." + domain).show();
+	    });
+	    $("#subMenuType").change(function(){
+	        var domain = $(this).find("option:selected").attr("domain");
+	        $('.sub-menu-form').find(".input-group").hide();
+	        $('.sub-menu-form').find(".base-attr").show();
+	        $('.sub-menu-form').find("." + domain).show();
+	    });
+    });
+
+	function findMenu(id) {
+		return $("#MenuEditDialog").find("#"+id);
+	}
+   </script>
+   
+	<div class="modal fade" id="MenuEditDialog" tabindex="-1" role="dialog" data-backdrop="static" style="overflow-y:auto;">
+	<div class="modal-dialog draggableDialog" style="width: 800px;"  aria-hidden="true">
+		<div class="modal-content">
+			<div class="modal-header" style="cursor: move;">
+				<button type="button" class="close" data-dismiss="modal"
+					aria-label="Close">
+					<span aria-hidden="true">&times;</span>
+				</button>
+				<h4 class="modal-title" id="feafaecacvvvv">
+					<@spring.message 'module.dashboard.microserver.menu.setting'/>
+				</h4>
+			</div>
+			<div class="modal-body" style="text-align: center;padding: 0px;">
+ 
+	
+			    <div  style="width: 180px;border-right: 1px solid #e7e7eb;height: 500px;float: left;border-bottom-right-radius: 6px;">
+		  			    <div style="height:100%;margin-top:5px" id="rootMenuList"></div>
+			  			<div style="text-align: center;width:179px;border-bottom-left-radius: 6px;background-color: #f4f5f9;bottom: 0px;border-top: 1px solid #ddd;padding: 10px;position: absolute;">
+							<button   class="btn btn-success" style="font-size: 12px;" onclick="onAddRootMenuClick()">
+								<span class="glyphicon glyphicon-plus"></span><@spring.message 'module.dashboard.microserver.menu.root'/>
+							</button>
+						</div>
+				</div>
+				<div  style="width: 180px;height: 500px;float: left;border-right: 1px solid #e7e7eb;" id="childMenuPanel">
+		                <div  id="childMenuList" style="height:100%;margin-top:5px"></div>
+		                <div style="text-align: center;width:179px;background-color: #f4f5f9;bottom: 0px;border-top: 1px solid #ddd;padding: 10px;position: absolute;">
+							<button  id="addSubMenuButton" class="btn btn-success" style="font-size: 12px;" onclick="onAddSubMenuClick()">
+								<span class="glyphicon glyphicon-plus"></span><@spring.message 'module.dashboard.microserver.menu.child'/>
+							</button>
+						</div>
+					 			  			    
+				</div>
+				<div  style="width: 440px;height: 500px;margin-left: 360px;" id="menuCreateView">
+		               <form class="menu-form root-menu-form" style = "padding: 26px;display:none;">
+								
+								<div class="input-group base-attr">
+								  <span class="input-group-addon" style="padding:0px;width: 60px;"><font color="red">*</font><@spring.message 'module.common.code'/></span>
+								  <input type="text" name="code" placeholder="<@spring.message 'module.dashboard.microserver.menu.code.hint'/>" class="form-control"  maxlength="32" style="display: inline; width: 340px;height: 40px;" />
+								</div>
+								
+								<div class="input-group base-attr"  style="margin-top: 20px">
+								  <span class="input-group-addon" style="padding:0px;width: 60px;"><font color="red">*</font><@spring.message 'module.common.name'/></span>
+								  <input type="text" name="name" class="form-control"  maxlength="12" style="display: inline; width: 340px;height: 40px;" />
+								</div>
+		                        <div class="input-group base-attr"  style="margin-top: 20px">
+								  <span class="input-group-addon" style="padding:0px;width: 60px;"><font color="red">*</font><@spring.message 'module.common.type'/></span>
+								  <select name="type"  class="form-control" id="rootMenuType"    style="width:340px; height: 40px;display: inline;">
+									 <option value="0" domain="base-attr" ><@spring.message 'module.dashboard.microserver.menu.type.0'/></option>
+									 <option value="1" domain="base-attr" ><@spring.message 'module.dashboard.microserver.menu.type.1'/></option>
+									 <option value="2" domain="text-attr"  ><@spring.message 'module.dashboard.microserver.menu.type.2'/></option>
+									 <option value="3" domain="text-attr" ><@spring.message 'module.dashboard.microserver.menu.type.3'/></option>
+									</select>
+								</div>
+								
+								 
+								<div class="input-group text-attr"  style="margin-top: 20px;display:none;">
+								  <span class="input-group-addon" style="padding:0px;width: 60px;"><font color="red">*</font><@spring.message 'module.common.content'/></span>
+									<textarea rows="5" cols="30" class="form-control" style="display: inline; width:340px;height:150px;padding: 5px;" name="content"  placeholder="<@spring.message 'module.dashboard.microserver.menu.link.hint'/>" ></textarea>
+								</div>
+
+							   <div class="input-group base-attr" style="margin-top: 20px">
+								   <span class="input-group-addon" style="padding:0px;width: 60px;"><font color="red">*</font><@spring.message 'module.common.sort'/></span>
+								   <input type="number" class="form-control" onkeyup="value=value.replace(/[^\d]/g,'').replace(/\./g,'')" value = "1" name="sort" maxlength="6" style="display: inline; width: 340px;height: 40px;" />
+							   </div>
+								
+					</form>
+					<form class="menu-form sub-menu-form" style = "padding: 26px;display:none;">
+								
+								
+
+								
+								<div class="input-group base-attr" >
+								  <span class="input-group-addon" style="padding:0px;width: 60px;"><font color="red">*</font><@spring.message 'module.common.code'/></span>
+								  <input type="text" name="code" placeholder="<@spring.message 'module.dashboard.microserver.menu.code.hint'/>" class="form-control"  maxlength="32" style="display: inline; width: 340px;height: 40px;" />
+								</div>
+								<div class="input-group base-attr"  style="margin-top: 20px">
+								  <span class="input-group-addon" style="padding:0px;width: 60px;"><font color="red">*</font><@spring.message 'module.common.name'/></span>
+								  <input type="text" name="name" class="form-control"  maxlength="12" style="display: inline; width: 340px;height: 40px;" />
+								</div>
+		                        <div class="input-group base-attr"  style="margin-top: 20px">
+								  <span class="input-group-addon" style="padding:0px;width: 60px;"><font color="red">*</font><@spring.message 'module.common.type'/></span>
+								  <select name="type"  class="form-control" id="subMenuType" style="width:340px; height: 40px;display: inline;">
+									 <option value="1" domain="base-attr" ><@spring.message 'module.dashboard.microserver.menu.type.1'/></option>
+									 <option value="2" domain="text-attr"  ><@spring.message 'module.dashboard.microserver.menu.type.2'/></option>
+									 <option value="3" domain="text-attr" ><@spring.message 'module.dashboard.microserver.menu.type.3'/></option>
+									</select>
+								</div>
+							 
+								
+								<div class="input-group text-attr"  style="margin-top:20px;display:none;">
+								  <span class="input-group-addon" style="padding:0px;width: 60px;"><font color="red">*</font><@spring.message 'module.common.content'/></span>
+									<textarea rows="5" cols="30" class="form-control" style="display: inline; width:340px;height:150px;padding: 5px;" placeholder="<@spring.message 'module.dashboard.microserver.menu.link.hint'/>" name="content"></textarea>
+								</div>
+
+								<div class="input-group base-attr"  style="margin-top: 20px">
+									<span class="input-group-addon" style="padding:0px;width: 60px;"><font color="red">*</font><@spring.message 'module.common.sort'/></span>
+									<input type="number" class="form-control" onkeyup="value=value.replace(/[^\d]/g,'').replace(/\./g,'')"  value = "1" name="sort" maxlength="6" style="display: inline; width: 340px;height: 40px;" />
+								</div>
+					</form>
+					
+					<div style="text-align: center;width:438px;border-bottom-right-radius: 6px;background-color: #f4f5f9;bottom: 0px;border-top: 1px solid #ddd;padding: 6.5px;position: absolute;">
+						<button  id="saveMenuButton" class="btn btn-primary" style="padding:8px 24px;" onclick="doSaveMenu()">
+							<span class="glyphicon glyphicon-ok-circle"></span><@spring.message 'module.common.save'/>
+						</button>
+				    </div>
+			</div>
+		</div>
+	</div>		
+	</div>
+</div>

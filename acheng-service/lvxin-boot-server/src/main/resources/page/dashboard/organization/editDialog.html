@@ -1,0 +1,77 @@
+
+<script type="text/javascript">
+
+function showEditDialog(model) {
+	$("#updateForm").find("input[name=code]").val(model.code);
+	$("#updateForm").find("input[name=parentCode]").val(model.parentCode);
+	$("#updateForm").find("input[name=name]").val(model.name);
+	$("#updateForm").find("input[name=sort]").val(model.sort);
+	doShowDialog('EditDialog');
+}
+function onUpdatePostRespond(data){
+	hideProcess();
+	if (data.code == 200) {
+		showSTip('<@spring.message "module.common.save.success"/>');
+		doHideDialog('EditDialog');
+		window.location.href = $('#searchForm').attr('action');
+	}
+	if (data.code == 404) {
+		showETip('<@spring.message "module.dashboard.org.error.404"/>');
+	}
+	if(data.code == 403){
+		showHTip("<@spring.message 'module.common.unauthorized'/>");
+	}
+}
+</script>
+
+<div class="modal fade" id="EditDialog" tabindex="-1" role="dialog"
+	aria-labelledby="myModalLabele2">
+	<div class="modal-dialog" style="width: 400px;" aria-hidden="true">
+		<div class="modal-content">
+			<div class="modal-header">
+				<button type="button" class="close" data-dismiss="modal"
+					aria-label="Close">
+					<span aria-hidden="true">&times;</span>
+				</button>
+				<h4 class="modal-title"><@spring.message
+					"module.common.update"/></h4>
+			</div>
+			<div class="modal-body">
+
+					<form id="updateForm" class="smart-form" method="patch" onsuccess ="onUpdatePostRespond"  action = "/dashboard/organization" loading="<@spring.message 'module.common.saveing'/>">
+
+					<input type="hidden" name="code" />
+					<div class="input-group" style="margin-top: 20px;">
+						<span class="input-group-addon" style="padding: 6px 8px;"><font
+							color="red">*</font><@spring.message "module.common.name"/></span> <input
+							type="text" class="form-control" name="name" required="required"
+							maxlength="32"
+							placeholder="<@spring.message 'module.dashboard.org.name.hint'/>"
+							style="height: 40px;" />
+					</div>
+					<div class="input-group" style="margin-top: 25px;">
+						<span class="input-group-addon" style="padding: 6px 9px;">&nbsp;<@spring.message "module.dashboard.org.parent"/></span>
+						 <input type="text"
+							class="form-control" name="parentCode" 
+							placeholder="<@spring.message 'module.dashboard.org.parentcode.hint'/>"
+							maxlength="32"
+							style="height: 40px;" />
+					</div>
+					<div class="input-group"
+						style="margin-top: 25px; margin-bottom: 20px;">
+						<span class="input-group-addon" style="padding: 6px 8px;"><font
+							color="red">*</font><@spring.message "module.common.sort"/></span> <input
+							type="number" class="form-control" required="required" name="sort"
+							maxlength="2" placeholder="<@spring.message 'module.dashboard.org.sort.hint'/>"
+							style="height: 40px;" />
+					</div>
+				</form>
+			</div>
+			<div class="panel-footer"
+				style="padding: 5px 10px; text-align: center;">
+				<a type="button" class="btn btn-success btn-lg" onclick="$('#updateForm').submit()"
+					style="width: 200px;"><@spring.message "module.common.save"/></a>
+			</div>
+		</div>
+	</div>
+</div>

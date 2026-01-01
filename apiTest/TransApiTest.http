@@ -1,0 +1,22 @@
+###
+# For a quick start check out our HTTP Requests collection (Tools|HTTP Client|Open HTTP Requests Collection).
+#
+# Following HTTP Request Live Templates are available:
+# * 'gtrp' and 'gtr' create a GET request with or without query parameters;
+# * 'ptr' and 'ptrp' create a POST request with a simple or parameter-like body;
+# * 'mptr' and 'fptr' create a POST request to submit a form with a text or file field (multipart/form-data);
+###
+
+# 激活设备
+GET http://{{host}}:6678/test/device/active
+
+# 文本翻译
+GET http://{{host}}:6678/test/trans/tt?text=Test Request&from=26&to=122
+
+###
+# 文本转语音
+GET http://{{host}}:6678/test/trans/tts?text = Test Request&langId=26
+
+###
+# 语音转文本
+GET http://{{host}}:6678/test/trans/asr?filePath=/Users/x-tan/Desktop/file/20200715092916.ogg&langId=122&audioFormat=opus_ogg

@@ -1,0 +1,407 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.yunji.mapper.ImGroupMapper">
+    <resultMap id="BaseResultMap" type="com.yunji.model.ImGroup">
+        <id column="id" property="id" jdbcType="INTEGER"/>
+        <result column="group_uuid" property="groupUuid" jdbcType="VARCHAR"/>
+        <result column="tid" property="tid" jdbcType="VARCHAR"/>
+        <result column="tname" property="tname" jdbcType="VARCHAR"/>
+        <result column="announcement" property="announcement" jdbcType="VARCHAR"/>
+        <result column="intro" property="intro" jdbcType="VARCHAR"/>
+        <result column="msg" property="msg" jdbcType="VARCHAR"/>
+        <result column="magree" property="magree" jdbcType="INTEGER"/>
+        <result column="joinmode" property="joinmode" jdbcType="INTEGER"/>
+        <result column="group_icon" property="groupIcon" jdbcType="VARCHAR"/>
+        <result column="group_create_by" property="groupCreateBy" jdbcType="VARCHAR"/>
+        <result column="owner" property="owner" jdbcType="VARCHAR"/>
+        <result column="member_count" property="memberCount" jdbcType="INTEGER"/>
+        <result column="beinvitemode" property="beinvitemode" jdbcType="INTEGER"/>
+        <result column="invitemode" property="invitemode" jdbcType="INTEGER"/>
+        <result column="uptinfomode" property="uptinfomode" jdbcType="INTEGER"/>
+        <result column="upcustommode" property="upcustommode" jdbcType="INTEGER"/>
+        <result column="team_member_limit" property="teamMemberLimit" jdbcType="INTEGER"/>
+        <result column="custom" property="custom" jdbcType="VARCHAR"/>
+        <result column="group_status" property="groupStatus" jdbcType="INTEGER"/>
+        <result column="create_time" property="createTime" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <resultMap id="groupDetailResultMap" type="com.yunji.model.ImGroup">
+        <id column="id" property="id" jdbcType="INTEGER"/>
+        <result column="group_uuid" property="groupUuid" jdbcType="VARCHAR"/>
+        <result column="tid" property="tid" jdbcType="VARCHAR"/>
+        <result column="tname" property="tname" jdbcType="VARCHAR"/>
+        <result column="announcement" property="announcement" jdbcType="VARCHAR"/>
+        <result column="intro" property="intro" jdbcType="VARCHAR"/>
+        <result column="msg" property="msg" jdbcType="VARCHAR"/>
+        <result column="magree" property="magree" jdbcType="INTEGER"/>
+        <result column="joinmode" property="joinmode" jdbcType="INTEGER"/>
+        <result column="group_icon" property="groupIcon" jdbcType="VARCHAR"/>
+        <result column="group_create_by" property="groupCreateBy" jdbcType="VARCHAR"/>
+        <result column="owner" property="owner" jdbcType="VARCHAR"/>
+        <result column="member_count" property="memberCount" jdbcType="INTEGER"/>
+        <result column="beinvitemode" property="beinvitemode" jdbcType="INTEGER"/>
+        <result column="invitemode" property="invitemode" jdbcType="INTEGER"/>
+        <result column="uptinfomode" property="uptinfomode" jdbcType="INTEGER"/>
+        <result column="upcustommode" property="upcustommode" jdbcType="INTEGER"/>
+        <result column="team_member_limit" property="teamMemberLimit" jdbcType="INTEGER"/>
+        <result column="custom" property="custom" jdbcType="VARCHAR"/>
+        <result column="group_status" property="groupStatus" jdbcType="INTEGER"/>
+        <result column="create_time" property="createTime" jdbcType="TIMESTAMP"/>
+        <collection property="groupDetailList" ofType="com.yunji.model.ImGroupDetail">
+            <id column="tid" property="tid"/>
+            <result column="group_uid" property="groupUid" jdbcType="VARCHAR"/>
+            <result column="tid" property="tid" jdbcType="VARCHAR"/>
+        </collection>
+    </resultMap>
+    <sql id="Base_Column_List">
+    id, group_uuid, tid, tname, announcement, intro, msg, magree, joinmode, group_icon, 
+    group_create_by, owner, member_count, beinvitemode, invitemode, uptinfomode, upcustommode, 
+    team_member_limit, custom, group_status, create_time
+  </sql>
+
+    <sql id="Base_Column_List_join">
+    a.id, a.group_uuid, a.tid, a.tname, a.announcement, a.intro, a.msg, a.magree, a.joinmode, a.group_icon, 
+    a.group_create_by, a.owner,  a.beinvitemode, a.invitemode, a.uptinfomode, a.upcustommode, 
+    a.team_member_limit, a.custom, a.group_status, a.create_time
+  </sql>
+    <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="java.lang.Integer">
+        select
+        <include refid="Base_Column_List"/>
+        from im_group
+        where id = #{id,jdbcType=INTEGER}
+    </select>
+    <select id="selectByGoupUuid" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from im_group
+        where group_uuid = #{groupUuid,jdbcType=VARCHAR}
+        limit 1
+    </select>
+    <select id="selectByTid" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from im_group
+        where tid = #{tid,jdbcType=VARCHAR}
+        limit 1
+    </select>
+    <select id="selectMyJoinGroup" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List_join"/>,
+        (select count(id) from im_group_detail where im_group_detail.tid= a.tid) as member_count
+        from im_group a ,im_group_detail b where a.tid=b.tid and b.accid=#{accid,jdbcType=VARCHAR}
+        limit #{startNo},#{pageSize}
+    </select>
+    <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer">
+    delete from im_group
+    where id = #{id,jdbcType=INTEGER}
+  </delete>
+    <delete id="deleteByTid" parameterType="java.lang.String">
+    delete from im_group
+    where tid = #{tid,jdbcType=VARCHAR}
+  </delete>
+    <delete id="deleteByGroupId" parameterType="java.lang.String">
+    delete from im_group
+    where group_uuid =  #{groupUuid,jdbcType=VARCHAR}
+  </delete>
+    <insert id="insert" parameterType="com.yunji.model.ImGroup" useGeneratedKeys="true" keyProperty="id">
+    insert into im_group (id, group_uuid, tid, 
+      tname, announcement, intro, 
+      msg, magree, joinmode, 
+      group_icon, group_create_by, owner, 
+      member_count, beinvitemode, invitemode, 
+      uptinfomode, upcustommode, team_member_limit, 
+      custom, group_status, create_time
+      )
+    values (#{id,jdbcType=INTEGER}, #{groupUuid,jdbcType=VARCHAR}, #{tid,jdbcType=VARCHAR}, 
+      #{tname,jdbcType=VARCHAR}, #{announcement,jdbcType=VARCHAR}, #{intro,jdbcType=VARCHAR}, 
+      #{msg,jdbcType=VARCHAR}, #{magree,jdbcType=INTEGER}, #{joinmode,jdbcType=INTEGER}, 
+      #{groupIcon,jdbcType=VARCHAR}, #{groupCreateBy,jdbcType=VARCHAR}, #{owner,jdbcType=VARCHAR}, 
+      #{memberCount,jdbcType=INTEGER}, #{beinvitemode,jdbcType=INTEGER}, #{invitemode,jdbcType=INTEGER}, 
+      #{uptinfomode,jdbcType=INTEGER}, #{upcustommode,jdbcType=INTEGER}, #{teamMemberLimit,jdbcType=INTEGER}, 
+      #{custom,jdbcType=VARCHAR}, #{groupStatus,jdbcType=INTEGER}, #{createTime,jdbcType=TIMESTAMP}
+      )
+  </insert>
+    <insert id="insertSelective" parameterType="com.yunji.model.ImGroup" useGeneratedKeys="true" keyProperty="id">
+        insert into im_group
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">
+                id,
+            </if>
+            <if test="groupUuid != null">
+                group_uuid,
+            </if>
+            <if test="tid != null">
+                tid,
+            </if>
+            <if test="tname != null">
+                tname,
+            </if>
+            <if test="announcement != null">
+                announcement,
+            </if>
+            <if test="intro != null">
+                intro,
+            </if>
+            <if test="msg != null">
+                msg,
+            </if>
+            <if test="magree != null">
+                magree,
+            </if>
+            <if test="joinmode != null">
+                joinmode,
+            </if>
+            <if test="groupIcon != null">
+                group_icon,
+            </if>
+            <if test="groupCreateBy != null">
+                group_create_by,
+            </if>
+            <if test="owner != null">
+                owner,
+            </if>
+            <if test="memberCount != null">
+                member_count,
+            </if>
+            <if test="beinvitemode != null">
+                beinvitemode,
+            </if>
+            <if test="invitemode != null">
+                invitemode,
+            </if>
+            <if test="uptinfomode != null">
+                uptinfomode,
+            </if>
+            <if test="upcustommode != null">
+                upcustommode,
+            </if>
+            <if test="teamMemberLimit != null">
+                team_member_limit,
+            </if>
+            <if test="custom != null">
+                custom,
+            </if>
+            <if test="groupStatus != null">
+                group_status,
+            </if>
+            <if test="createTime != null">
+                create_time,
+            </if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">
+                #{id,jdbcType=INTEGER},
+            </if>
+            <if test="groupUuid != null">
+                #{groupUuid,jdbcType=VARCHAR},
+            </if>
+            <if test="tid != null">
+                #{tid,jdbcType=VARCHAR},
+            </if>
+            <if test="tname != null">
+                #{tname,jdbcType=VARCHAR},
+            </if>
+            <if test="announcement != null">
+                #{announcement,jdbcType=VARCHAR},
+            </if>
+            <if test="intro != null">
+                #{intro,jdbcType=VARCHAR},
+            </if>
+            <if test="msg != null">
+                #{msg,jdbcType=VARCHAR},
+            </if>
+            <if test="magree != null">
+                #{magree,jdbcType=INTEGER},
+            </if>
+            <if test="joinmode != null">
+                #{joinmode,jdbcType=INTEGER},
+            </if>
+            <if test="groupIcon != null">
+                #{groupIcon,jdbcType=VARCHAR},
+            </if>
+            <if test="groupCreateBy != null">
+                #{groupCreateBy,jdbcType=VARCHAR},
+            </if>
+            <if test="owner != null">
+                #{owner,jdbcType=VARCHAR},
+            </if>
+            <if test="memberCount != null">
+                #{memberCount,jdbcType=INTEGER},
+            </if>
+            <if test="beinvitemode != null">
+                #{beinvitemode,jdbcType=INTEGER},
+            </if>
+            <if test="invitemode != null">
+                #{invitemode,jdbcType=INTEGER},
+            </if>
+            <if test="uptinfomode != null">
+                #{uptinfomode,jdbcType=INTEGER},
+            </if>
+            <if test="upcustommode != null">
+                #{upcustommode,jdbcType=INTEGER},
+            </if>
+            <if test="teamMemberLimit != null">
+                #{teamMemberLimit,jdbcType=INTEGER},
+            </if>
+            <if test="custom != null">
+                #{custom,jdbcType=VARCHAR},
+            </if>
+            <if test="groupStatus != null">
+                #{groupStatus,jdbcType=INTEGER},
+            </if>
+            <if test="createTime != null">
+                #{createTime,jdbcType=TIMESTAMP},
+            </if>
+        </trim>
+    </insert>
+    <update id="updateByPrimaryKeySelective" parameterType="com.yunji.model.ImGroup">
+        update im_group
+        <set>
+            <if test="groupUuid != null">
+                group_uuid = #{groupUuid,jdbcType=VARCHAR},
+            </if>
+            <if test="tid != null">
+                tid = #{tid,jdbcType=VARCHAR},
+            </if>
+            <if test="tname != null">
+                tname = #{tname,jdbcType=VARCHAR},
+            </if>
+            <if test="announcement != null">
+                announcement = #{announcement,jdbcType=VARCHAR},
+            </if>
+            <if test="intro != null">
+                intro = #{intro,jdbcType=VARCHAR},
+            </if>
+            <if test="msg != null">
+                msg = #{msg,jdbcType=VARCHAR},
+            </if>
+            <if test="magree != null">
+                magree = #{magree,jdbcType=INTEGER},
+            </if>
+            <if test="joinmode != null">
+                joinmode = #{joinmode,jdbcType=INTEGER},
+            </if>
+            <if test="groupIcon != null">
+                group_icon = #{groupIcon,jdbcType=VARCHAR},
+            </if>
+            <if test="groupCreateBy != null">
+                group_create_by = #{groupCreateBy,jdbcType=VARCHAR},
+            </if>
+            <if test="owner != null">
+                owner = #{owner,jdbcType=VARCHAR},
+            </if>
+            <if test="memberCount != null">
+                member_count = #{memberCount,jdbcType=INTEGER},
+            </if>
+            <if test="beinvitemode != null">
+                beinvitemode = #{beinvitemode,jdbcType=INTEGER},
+            </if>
+            <if test="invitemode != null">
+                invitemode = #{invitemode,jdbcType=INTEGER},
+            </if>
+            <if test="uptinfomode != null">
+                uptinfomode = #{uptinfomode,jdbcType=INTEGER},
+            </if>
+            <if test="upcustommode != null">
+                upcustommode = #{upcustommode,jdbcType=INTEGER},
+            </if>
+            <if test="teamMemberLimit != null">
+                team_member_limit = #{teamMemberLimit,jdbcType=INTEGER},
+            </if>
+            <if test="custom != null">
+                custom = #{custom,jdbcType=VARCHAR},
+            </if>
+            <if test="groupStatus != null">
+                group_status = #{groupStatus,jdbcType=INTEGER},
+            </if>
+            <if test="createTime != null">
+                create_time = #{createTime,jdbcType=TIMESTAMP},
+            </if>
+        </set>
+        where id = #{id,jdbcType=INTEGER}
+    </update>
+    <update id="updateByPrimaryKey" parameterType="com.yunji.model.ImGroup">
+    update im_group
+    set group_uuid = #{groupUuid,jdbcType=VARCHAR},
+      tid = #{tid,jdbcType=VARCHAR},
+      tname = #{tname,jdbcType=VARCHAR},
+      announcement = #{announcement,jdbcType=VARCHAR},
+      intro = #{intro,jdbcType=VARCHAR},
+      msg = #{msg,jdbcType=VARCHAR},
+      magree = #{magree,jdbcType=INTEGER},
+      joinmode = #{joinmode,jdbcType=INTEGER},
+      group_icon = #{groupIcon,jdbcType=VARCHAR},
+      group_create_by = #{groupCreateBy,jdbcType=VARCHAR},
+      owner = #{owner,jdbcType=VARCHAR},
+      member_count = #{memberCount,jdbcType=INTEGER},
+      beinvitemode = #{beinvitemode,jdbcType=INTEGER},
+      invitemode = #{invitemode,jdbcType=INTEGER},
+      uptinfomode = #{uptinfomode,jdbcType=INTEGER},
+      upcustommode = #{upcustommode,jdbcType=INTEGER},
+      team_member_limit = #{teamMemberLimit,jdbcType=INTEGER},
+      custom = #{custom,jdbcType=VARCHAR},
+      group_status = #{groupStatus,jdbcType=INTEGER},
+      create_time = #{createTime,jdbcType=TIMESTAMP}
+    where id = #{id,jdbcType=INTEGER}
+  </update>
+    <update id="updateByTidSelective" parameterType="com.yunji.model.ImGroup">
+        update im_group
+        <set>
+            <if test="tname != null">
+                tname = #{tname,jdbcType=VARCHAR},
+            </if>
+            <if test="announcement != null">
+                announcement = #{announcement,jdbcType=VARCHAR},
+            </if>
+            <if test="intro != null">
+                intro = #{intro,jdbcType=VARCHAR},
+            </if>
+            <if test="msg != null">
+                msg = #{msg,jdbcType=VARCHAR},
+            </if>
+            <if test="magree != null">
+                magree = #{magree,jdbcType=INTEGER},
+            </if>
+            <if test="joinmode != null">
+                joinmode = #{joinmode,jdbcType=INTEGER},
+            </if>
+            <if test="groupIcon != null">
+                group_icon = #{groupIcon,jdbcType=VARCHAR},
+            </if>
+            <if test="groupCreateBy != null">
+                group_create_by = #{groupCreateBy,jdbcType=VARCHAR},
+            </if>
+            <if test="owner != null">
+                owner = #{owner,jdbcType=VARCHAR},
+            </if>
+            <if test="memberCount != null">
+                member_count = #{memberCount,jdbcType=INTEGER},
+            </if>
+            <if test="beinvitemode != null">
+                beinvitemode = #{beinvitemode,jdbcType=INTEGER},
+            </if>
+            <if test="invitemode != null">
+                invitemode = #{invitemode,jdbcType=INTEGER},
+            </if>
+            <if test="uptinfomode != null">
+                uptinfomode = #{uptinfomode,jdbcType=INTEGER},
+            </if>
+            <if test="upcustommode != null">
+                upcustommode = #{upcustommode,jdbcType=INTEGER},
+            </if>
+            <if test="teamMemberLimit != null">
+                team_member_limit = #{teamMemberLimit,jdbcType=INTEGER},
+            </if>
+            <if test="custom != null">
+                custom = #{custom,jdbcType=VARCHAR},
+            </if>
+            <if test="groupStatus != null">
+                group_status = #{groupStatus,jdbcType=INTEGER},
+            </if>
+            <if test="createTime != null">
+                create_time = #{createTime,jdbcType=TIMESTAMP},
+            </if>
+        </set>
+        where tid = #{tid,jdbcType=VARCHAR}
+    </update>
+</mapper>

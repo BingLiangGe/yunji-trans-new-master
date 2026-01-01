@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.yunji.mapper.ImGroupDetailMapper">
+    <resultMap id="BaseResultMap" type="com.yunji.model.ImGroupDetail">
+        <id column="id" property="id" jdbcType="INTEGER"/>
+        <result column="group_uid" property="groupUid" jdbcType="VARCHAR"/>
+        <result column="tid" property="tid" jdbcType="VARCHAR"/>
+        <result column="accid" property="accid" jdbcType="VARCHAR"/>
+        <result column="nick" property="nick" jdbcType="VARCHAR"/>
+        <result column="group_status" property="groupStatus" jdbcType="INTEGER"/>
+        <result column="create_time" property="createTime" jdbcType="TIMESTAMP"/>
+    </resultMap>
+    <sql id="Base_Column_List">
+    id, group_uid, tid, accid, nick, group_status, create_time,block_status
+  </sql>
+    <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="java.lang.Integer">
+        select
+        <include refid="Base_Column_List"/>
+        from im_group_detail
+        where id = #{id,jdbcType=INTEGER}
+    </select>
+    <select id="selectOneByTidAndAccid" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from im_group_detail
+        where tid = #{tid,jdbcType=VARCHAR} and accid=#{accid,jdbcType=VARCHAR}
+        limit 1
+    </select>
+    <select id="selectGroupDetailListByGroupUid" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from im_group_detail
+        where group_uid = #{groupUid,jdbcType=VARCHAR}
+    </select>
+    <select id="countGroupDetailListByGroupUid" resultType="java.lang.Integer">
+    select 
+    count(id)
+    from im_group_detail
+    where group_uid = #{groupUid,jdbcType=VARCHAR}
+  </select>
+    <select id="selectGroupDetailListByTid" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from im_group_detail
+        where tid = #{tid,jdbcType=VARCHAR}
+    </select>
+    <select id="countGroupDetailListByTid" resultType="java.lang.Integer">
+    select 
+    count(id)
+    from im_group_detail
+    where tid = #{tid,jdbcType=VARCHAR}
+  </select>
+    <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer">
+    delete from im_group_detail
+    where id = #{id,jdbcType=INTEGER}
+  </delete>
+    <delete id="deleteByTid" parameterType="java.lang.String">
+    delete from im_group_detail
+    where tid = #{tid,jdbcType=VARCHAR}
+  </delete>
+    <delete id="deleteByGroupId" parameterType="java.lang.String">
+    delete from im_group_detail
+    where group_uid =  #{groupUid,jdbcType=VARCHAR}
+  </delete>
+    <delete id="batchDeleteByTidAndAccid">
+        delete from im_group_detail where
+        <foreach collection="list" item="item" index="index" separator="or">
+            (tid= #{item.tid,jdbcType=VARCHAR} and accid=#{item.accid,jdbcType=VARCHAR})
+        </foreach>
+    </delete>
+    <insert id="insertByBatch" parameterType="java.util.List">
+        insert into im_group_detail (group_uid,tid,accid)
+        values
+        <foreach collection="list" item="item" index="index" separator=",">
+            (#{item.groupUid,jdbcType=VARCHAR}, #{item.tid,jdbcType=VARCHAR},#{item.accid,jdbcType=VARCHAR})
+        </foreach>
+    </insert>
+    <insert id="insert" parameterType="com.yunji.model.ImGroupDetail">
+    insert into im_group_detail (id, group_uid, tid, 
+      accid, nick, group_status, 
+      create_time)
+    values (#{id,jdbcType=INTEGER}, #{groupUid,jdbcType=VARCHAR}, #{tid,jdbcType=VARCHAR}, 
+      #{accid,jdbcType=VARCHAR}, #{nick,jdbcType=VARCHAR}, #{groupStatus,jdbcType=INTEGER}, 
+      #{createTime,jdbcType=TIMESTAMP})
+  </insert>
+    <insert id="insertSelective" parameterType="com.yunji.model.ImGroupDetail">
+        insert into im_group_detail
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">
+                id,
+            </if>
+            <if test="groupUid != null">
+                group_uid,
+            </if>
+            <if test="tid != null">
+                tid,
+            </if>
+            <if test="accid != null">
+                accid,
+            </if>
+            <if test="nick != null">
+                nick,
+            </if>
+            <if test="groupStatus != null">
+                group_status,
+            </if>
+            <if test="createTime != null">
+                create_time,
+            </if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">
+                #{id,jdbcType=INTEGER},
+            </if>
+            <if test="groupUid != null">
+                #{groupUid,jdbcType=VARCHAR},
+            </if>
+            <if test="tid != null">
+                #{tid,jdbcType=VARCHAR},
+            </if>
+            <if test="accid != null">
+                #{accid,jdbcType=VARCHAR},
+            </if>
+            <if test="nick != null">
+                #{nick,jdbcType=VARCHAR},
+            </if>
+            <if test="groupStatus != null">
+                #{groupStatus,jdbcType=INTEGER},
+            </if>
+            <if test="createTime != null">
+                #{createTime,jdbcType=TIMESTAMP},
+            </if>
+        </trim>
+    </insert>
+    <update id="updateByPrimaryKeySelective" parameterType="com.yunji.model.ImGroupDetail">
+        update im_group_detail
+        <set>
+            <if test="groupUid != null">
+                group_uid = #{groupUid,jdbcType=VARCHAR},
+            </if>
+            <if test="tid != null">
+                tid = #{tid,jdbcType=VARCHAR},
+            </if>
+            <if test="accid != null">
+                accid = #{accid,jdbcType=VARCHAR},
+            </if>
+            <if test="nick != null">
+                nick = #{nick,jdbcType=VARCHAR},
+            </if>
+            <if test="groupStatus != null">
+                group_status = #{groupStatus,jdbcType=INTEGER},
+            </if>
+            <if test="createTime != null">
+                create_time = #{createTime,jdbcType=TIMESTAMP},
+            </if>
+        </set>
+        where id = #{id,jdbcType=INTEGER}
+    </update>
+    <update id="updateByPrimaryKey" parameterType="com.yunji.model.ImGroupDetail">
+    update im_group_detail
+    set group_uid = #{groupUid,jdbcType=VARCHAR},
+      tid = #{tid,jdbcType=VARCHAR},
+      accid = #{accid,jdbcType=VARCHAR},
+      nick = #{nick,jdbcType=VARCHAR},
+      group_status = #{groupStatus,jdbcType=INTEGER},
+      create_time = #{createTime,jdbcType=TIMESTAMP}
+    where id = #{id,jdbcType=INTEGER}
+  </update>
+</mapper>

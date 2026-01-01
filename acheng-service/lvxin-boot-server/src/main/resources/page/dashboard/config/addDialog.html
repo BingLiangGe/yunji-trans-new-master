@@ -1,0 +1,47 @@
+<div class="modal fade" id="AddDialog" tabindex="-1" role="dialog"
+	aria-labelledby="myModalLabel2">
+	<div class="modal-dialog" style="width: 500px;" aria-hidden="true">
+		<div class="modal-content">
+			<div class="modal-header">
+				<button type="button" class="close" data-dismiss="modal"
+					aria-label="Close">
+					<span aria-hidden="true">&times;</span>
+				</button>
+				<h4 class="modal-title" id="myModalLabel2">
+					<@spring.message "module.common.add"/>
+				</h4>
+			</div>
+			<div class="modal-body">
+
+				<form id="addForm" method="post" class="smart-form" onsuccess = "onSaveFinished" action="/dashboard/config" loading="<@spring.message "module.common.saveing"/>">
+					<div class="input-group" style="margin-top: 20px;">
+						<span class="input-group-addon" ><font color="red">*</font><@spring.message "module.dashboard.config.domain"/></span>
+						<input type="text" class="form-control" name="domain" required="required"
+							maxlength="32" style="height: 38px;" />
+					</div>
+					<div class="input-group" style="margin-top: 15px;">
+						<span class="input-group-addon" ><font color="red">*</font><@spring.message "module.dashboard.config.key"/></span>
+						<input type="text" class="form-control" name="name" maxlength="32" required="required"
+							style="height: 38px;" />
+					</div>
+					<div class="input-group" style="margin-top: 15px;">
+						<span class="input-group-addon" ><font color="red">*</font><@spring.message "module.dashboard.config.value"/></span>
+						<textarea rows="5" class="form-control" cols="30" required="required"
+							style="height: 200px;" name="value"></textarea>
+					</div>
+                    <div class="input-group" style="margin-top: 15px;margin-bottom: 20px;">
+						<span class="input-group-addon" style="padding-left: 9px;padding-right: 8px;"><@spring.message "module.common.description"/></span>
+						<input type="text" class="form-control" name="description" maxlength="32"
+							style="height: 38px;" />
+					</div>
+				</form>
+			</div>
+
+			<div class="modal-footer"
+				style="padding: 5px 10px; text-align: center;">
+				<a type="button" class="btn btn-success btn-lg" onclick="$('#addForm').submit()"
+					style="width: 200px;"><@spring.message "module.common.save"/></a>
+			</div>
+		</div>
+	</div>
+</div>

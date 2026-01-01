@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.acheng1314.system.mapper.MenuMapper">
+	
+	<resultMap id="userMenusMap" type="cn.acheng1314.system.vo.UserMenuVO">
+		<result column="user_id" property="userId"/>
+		<collection property="menus" javaType="java.util.Set" ofType="cn.acheng1314.system.entity.SysMenu">
+			<result column="id" property="id"/>
+			<result column="name" property="name"/>
+			<result column="permission" property="permission"/>
+			<result column="parent_id" property="parentId"/>
+			<result column="icon" property="icon"/>
+			<result column="uri" property="uri"/>
+			<result column="sort" property="sort"/>
+			<result column="type" property="type"/>
+			<result column="create_time" property="createTime"/>
+			<result column="update_time" property="updateTime"/>
+		</collection>
+	</resultMap>
+
+    <select id="getMenu" resultType="cn.acheng1314.system.entity.SysMenu">
+        select distinct(m.id),m.name,m.permission,m.parent_id,m.icon,m.uri,m.sort,m.type,m.create_time,m.update_time from
+	    sys_admin_user u inner join sys_user_role ur on u.id = ur.user_id
+	    inner join sys_role r on ur.role_id = r.id
+	    inner join sys_role_menu rm on r.id = rm.role_id
+	    inner join sys_menu m on rm.menu_id = m.id
+	    where u.id = #{adminId} order by m.sort desc
+    </select>
+
+	<select id="listMenusByRoleId" resultType="cn.acheng1314.system.entity.SysMenu">
+		select distinct(m.id),m.name,m.permission,m.parent_id,m.icon,m.uri,m.sort,m.type,m.create_time,m.update_time
+		from sys_role r
+	    inner join sys_role_menu rm on r.id = rm.role_id
+	    inner join sys_menu m on rm.menu_id = m.id
+	    where r.id = #{roleId}
+	</select>
+
+	<select id="listMenus" resultMap="userMenusMap">
+		select u.id as user_id,m.id,m.name,m.permission,m.parent_id,m.icon,m.uri,m.sort,m.type,m.create_time,m.update_time from
+	    sys_admin_user u inner join sys_user_role ur on u.id = ur.user_id
+	    inner join sys_role r on ur.role_id = r.id
+	    inner join sys_role_menu rm on r.id = rm.role_id
+	    inner join sys_menu m on rm.menu_id = m.id
+	    <where>
+			<choose>
+				<when test="userIds != null and userIds.size > 0">
+					and u.id in
+					<foreach collection="userIds" item="item" open="(" separator="," close=")">
+						#{item}
+					</foreach>
+				</when>
+				<otherwise>
+					and 0 = 1
+				</otherwise>
+			</choose>
+		</where>
+	</select>
+
+
+</mapper>

@@ -1,0 +1,108 @@
+# curl -X POST "http://127.0.0.1:5999/region/del" -H "accept: */*" -H "Content-Type: application/json" -d "{ \"regionIds\": [ 4 ]}"
+#删除渠道
+POST http://127.0.0.1:5999/region/del
+accept: */*
+Content-Type: application/json
+
+{
+  "regionIds": [
+    3
+  ]
+}
+
+###
+
+# curl -X POST "http://localhost:5888/device/getDeviceByRegion" -H "accept: */*" -H "Content-Type: application/json" -d "{ \"regionIds\": [ 1, 2, 3, 4 ]}"
+#根据渠道id查询设备
+POST http://127.0.0.1:5888/device/getDeviceByRegion
+accept: */*
+Content-Type: application/json
+
+{
+  "regionIds": [
+    1,
+    2,
+    3,
+    4
+  ]
+}
+
+###
+
+#根据渠道id获取渠道
+POST http://localhost:5999/region/getRegion
+Content-Type: application/json
+
+{
+  "regionId": 1
+}
+
+###
+
+
+#redis测试
+GET http://localhost:5666/trans/redisW
+Content-Type: application/json
+
+
+###
+
+
+
+#redis测试
+GET http://localhost:5666/trans/redisR
+Content-Type: application/json
+
+
+###
+
+
+POST http://localhost:5999/sms/smsCode
+Content-Type: application/json
+
+{
+  "phone": "18089810000",
+  "smsType": 1,
+  "codeSign": 1
+}
+
+###
+
+#测试登录
+POST http://{{host}}/trans_api_v1/authentication/password
+Accept: application/json, text/plain, */*
+Authorization: Basic YWNoZW5nLWFkbWluOmFjaGVuZy1hZG1pbg==
+Content-Type: multipart/form-data; boundary=----WebKitFormBoundary2ACWyrrjLhx7Uieu
+
+
+------WebKitFormBoundary2ACWyrrjLhx7Uieu
+Content-Disposition: form-data; name="username"
+
+SuperAdmin
+------WebKitFormBoundary2ACWyrrjLhx7Uieu
+Content-Disposition: form-data; name="password"
+
+123456
+------WebKitFormBoundary2ACWyrrjLhx7Uieu--
+
+###
+
+#测试登录
+POST http://localhost:4500/authentication/password
+Accept: application/json, text/plain, */*
+Authorization: Basic YWNoZW5nLWFkbWluOmFjaGVuZy1hZG1pbg==
+Content-Type: multipart/form-data; boundary=----WebKitFormBoundary2ACWyrrjLhx7Uieu
+
+
+------WebKitFormBoundary2ACWyrrjLhx7Uieu
+Content-Disposition: form-data; name="username"
+
+pc859107393
+------WebKitFormBoundary2ACWyrrjLhx7Uieu
+Content-Disposition: form-data; name="password"
+
+e10adc3949ba59abbe56e057f20f883e
+------WebKitFormBoundary2ACWyrrjLhx7Uieu--
+
+###
+

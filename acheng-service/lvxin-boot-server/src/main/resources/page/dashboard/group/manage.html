@@ -1,0 +1,92 @@
+<#import "/ftl/pager.ftl" as pager/>  
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+<title><@spring.message "module.common.html.title"/></title>
+<#include "/resources.html"> 
+<script type="text/javascript">
+function onUserIconError(obj){
+	obj.src="/resource/image/icon_head_default.png";   
+}
+	
+function onGroupIconError(obj){
+	obj.src="/resource/image/grouphead_normal.png";   
+}	
+</script>
+</head>
+<body class="web-app ui-selectable">
+<#include "/dashboard/header.html">
+<#include "/dashboard/nav.html">
+<div id="mainWrapper">
+	<div class="lay-main-toolbar"></div>
+    	<div>
+		<form action="/dashboard/group/list" id="searchForm" >
+			<input type="hidden" name="currentPage" id="currentPage" value="0"/>
+			<table width="100%"  >
+				<thead>
+					<tr class="tableHeader">
+                        <th width="5%"><@spring.message "module.dashboard.group.logo"/></th>
+						<th width="10%"><@spring.message "module.common.id"/></th>
+						<th width="12%"><@spring.message "module.common.name"/></th>
+						<th width="10%"><@spring.message "module.dashboard.group.founder"/></th>
+						<th width="40%"><@spring.message "module.dashboard.group.summary"/></th>
+						<th width="13%"><@spring.message "module.common.time"/></th>
+						<th width="10%"><@spring.message "module.common.operation"/></th>
+					</tr>
+					<tr>
+                        <td></td>
+						<td style="padding: 2px;">
+							<input name="id" <#if group.id??>value="${group.id?c}"</#if>  type="number" class="form-control" style="width: 90%;display:inline;" />
+						</td>
+						<td>
+							<input name="name" type="text" value="${group.name! }" class="form-control" style="width: 90%;display:inline;" />
+						</td>
+						<td>
+							<input name="founder" type="text" value="${group.founder! }" class="form-control" style="width: 90%;display:inline;" />
+						</td>
+						<td></td>
+						<td></td>
+						<td>
+							<button type="submit" class="btn btn-primary btn-sm">
+								<span class="glyphicon glyphicon-search"></span><@spring.message "module.common.query"/>
+							</button>
+						</td>
+					</tr>
+				</thead>
+				<tbody>
+                	<#list page.content as group>
+						<tr id="${group.id?c}" >
+
+                            <td><img width="40px" height="40px" onerror='onGroupIconError(this)' src="/files/group-icon/${group.id?c}" /></td>
+							<td>${group.id?c}</td>
+							<td>${group.name! }</td>
+							<td>${group.founder! }</td>
+							<td>${group.summary!?html}</td>
+							<td>${group.timestamp?number_to_datetime}</td>
+							<td>
+								<div class="btn-group btn-group-xs">
+		                            <button type="button" class="btn btn-success"  style="padding: 6px;" onclick="showMemberDialog(${group.id?c})">
+										<span class="glyphicon glyphicon-eye-open"></span>
+		                            	<@spring.message "module.dashboard.group.member.list"/>
+		                            </button>
+								</div>
+							</td>
+						</tr>
+					</#list>
+				</tbody>
+				<tfoot>
+					<tr>
+						<td colspan="7"><@pager.pager page=page/></td>
+					</tr>
+				</tfoot>
+			</table>
+		</form>
+	</div>
+</div>
+<#include "/dashboard/group/membersDialog.html">
+<script>
+$('#groupMenu').addClass('current');
+</script>
+</body>
+</html>

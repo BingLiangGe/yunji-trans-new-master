@@ -1,0 +1,171 @@
+<#import "/ftl/pager.ftl" as pager/>  
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+<title><@spring.message "module.common.html.title"/></title>
+<#include "/resources.html">
+<script>
+function showMessageDialog(account){
+  $('#messageDialog').modal('show');
+  $('#Saccount').val(account);
+}
+
+function doSendMessage(){
+    var message = $('#message').val();
+    var account = $('#Saccount').val();
+    if($.trim(message)=='')
+    {
+       return;
+    }
+    showProcess("<@spring.message 'module.dashboard.session.sending'/>");
+    $.post("/dashboard/message/send", {content:message,action:2,sender:'system',receiver:account,format:'0'},
+	   function(data){
+	   
+	      hideProcess();
+	      showSTip("<@spring.message 'module.dashboard.session.send.success'/>");
+	      doHideDialog("messageDialog");
+     });
+}
+  
+function onImageError(obj){
+	obj.src="/resource/image/icon_head_default.png";   
+}
+</script>
+</head>
+<body class="web-app ui-selectable">
+
+<#include "/dashboard/header.html">
+<#include "/dashboard/nav.html">
+
+<div id="mainWrapper">
+
+	<div class="lay-main-toolbar"></div>
+	<div>
+		<form action="/dashboard/session/list" id="searchForm" >
+			<input type="hidden" name="currentPage" id="currentPage" value="0"/>
+			<table style="width: 100%"  >
+				<thead>
+					<tr class="tableHeader">
+						<th width="4%"><@spring.message 'module.dashboard.session.logo'/></th>
+						<th width="6%"><@spring.message 'module.dashboard.session.account'/></th>
+						<th width="6%"> <@spring.message 'module.dashboard.session.nid'/></th>
+						<th width="7%"><@spring.message 'module.dashboard.session.channel'/></th>
+						<th width="20%"><@spring.message 'module.dashboard.session.device.id'/></th>
+						<th width="10%"><@spring.message 'module.dashboard.session.device.model'/></th>
+						<th width="6%"><@spring.message 'module.dashboard.session.app.version'/></th>
+						<th width="6%"><@spring.message 'module.dashboard.session.os.version'/></th>
+						<th width="7%"><@spring.message 'module.dashboard.session.online.time'/></th>
+						<th width="22%"><@spring.message 'module.common.location'/></th>
+						<th width="6%"><@spring.message "module.common.operation"/></th>
+					</tr>
+                          <tr>
+                            <td></td>
+							<td>
+								<input name="account" type="text" value="${cimsession.account! }"class="form-control" style="margin: 3px 0px;height: 32px;" />
+							</td>
+							<td>
+							 	<input name="nid" type="number"  value="<#if cimsession.nid??>${cimsession.nid?c}</#if>"class="form-control" style="margin: 3px 0px;height: 32px;" />
+							</td>
+							<td>
+								<select name="channel" class="form-control" style="width: 100%;padding:6px;">
+									<option />
+									<option value="android" <#if 'android' == cimsession.channel! > selected="selected"</#if>>Android</option>
+									<option value="ios" <#if 'ios' == cimsession.channel!> selected="selected"</#if>>IOS</option>
+									<option value="browser" <#if 'browser' == cimsession.channel!> selected="selected"</#if>>Browser</option>
+								</select>
+							</td>
+							<td>
+								<input name="deviceId" type="text" value="${cimsession.deviceId! }" class="form-control" style="margin: 3px 0px;height: 32px;" />
+							</td>
+							<td>
+								<input name="deviceModel" type="text" value="${cimsession.deviceModel! }" class="form-control" style="margin: 3px 0px;height: 32px;" />
+							</td>
+							<td>
+								<input name="clientVersion" type="text" value="${cimsession.clientVersion! }" class="form-control" style="margin: 3px 0px;height: 32px;" />
+							</td>
+							<td>
+								<input name="systemVersion" type="text" value="${cimsession.systemVersion! }" class="form-control" style="margin: 3px 0px;height: 32px;" />
+							</td>
+							<td></td>
+							<td></td>
+							<td>
+								<button type="submit" class="btn btn-primary">
+									<span class="glyphicon glyphicon-search"></span>
+									<@spring.message "module.common.query"/>
+								</button>
+							</td>
+						</tr>
+				</thead>
+				<tbody>
+               		<#list page.content as cimsession>
+						<tr >
+						    <td><img width="40px" height="40px" onerror='onImageError(this)'src="/files/user-icon/${cimsession.account }" /></td>
+						    <td>${cimsession.account! }</td>
+							<td>${cimsession.nid! }</td>
+							<td>${cimsession.channel! }</td>
+							<td>${cimsession.deviceId! }</td>
+							<td>${cimsession.deviceModel! }</td>
+							<td>${cimsession.clientVersion! }</td>
+	                        <td>${cimsession.systemVersion! }</td>
+							<td>
+								<@spring.messageArgs  "module.dashboard.session.time.format",[((.now?long - cimsession.bindTime)/1000)?round?c]  />
+							</td>
+							<td>${cimsession.location!}</td>
+							<td>
+								<div class="btn-group btn-group-xs">
+									<button type="button" class="btn btn-primary" style="padding: 6px;" onclick="showMessageDialog('${cimsession.account!}')">
+										<span class="glyphicon glyphicon-send" style="top:2px;"></span>
+										<@spring.message 'module.dashboard.session.send.message'/>
+									</button>
+								</div>
+							</td>
+				 		</tr>
+					</#list>
+				</tbody>
+                <tfoot>
+					<tr>
+						<td colspan="11"><@pager.pager page=page/></td>
+					</tr>
+				</tfoot>
+			</table>
+		</form>
+	</div>
+</div>
+<div class="modal fade" id="messageDialog" tabindex="-1" role="dialog" >
+	<div class="modal-dialog" style="width: 420px;">
+		<div class="modal-content">
+			<div class="modal-header">
+				<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title"><@spring.message 'module.dashboard.session.send.message'/></h4>
+			</div>
+			<div class="modal-body">
+				<div class="form-groupBuy">
+					<label>
+						<@spring.message 'module.dashboard.session.receiver'/>
+					</label>
+					<input type="text" class="form-control" id="Saccount" name="account"
+						style="width: 100%; font-size: 20px; font-weight: bold;height:40px;"
+						disabled="disabled" />
+				</div>
+				<div class="form-groupBuy" style="margin-top: 20px;">
+					<label>
+						<@spring.message 'module.dashboard.session.message'/>
+					</label>
+					<textarea rows="10" style="width: 100%; height: 200px;" id="message" name="message" class="form-control"></textarea>
+				</div>
+			</div>
+			<div class="modal-footer" style="padding: 5px 10px; text-align: center;">
+				<button type="button" class="btn btn-success btn-lg" style="width: 200px;" onclick="doSendMessage()">
+					<span class="glyphicon glyphicon-send" style="top:2px;"></span><@spring.message 'module.common.send'/>
+				</button>
+			</div>
+		</div>
+	</div>
+</div>
+
+<script>
+$('#sessionMenu').addClass('current');
+</script>
+</body>
+</html>

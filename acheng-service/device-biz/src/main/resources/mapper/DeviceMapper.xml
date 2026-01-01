@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="cn.acheng1314.device.mapper.DeviceMapper">
+
+<!--    查询设备账户信息-->
+    <select id="queryList" resultType="cn.acheng1314.device.vo.DeviceUserWalletVO">
+        SELECT d.tag as deviceTag, d.region_id, m.manager_user_account as userAccount, w.balance as wallet, w.create_time from t_device as d
+            LEFT JOIN t_cloud_manager_device_match as m on d.tag = m.device_tag
+            LEFT JOIN t_user_wallet_info as w on m.manager_user_id = w.user_id
+            <where>
+                <if test="dto.deviceTag != null and dto.deviceTag != ''">
+                    and d.tag = #{dto.deviceTag}
+                </if>
+                <if test="dto.regionId != null and dto.regionId != ''">
+                    and d.region_id = #{dto.regionId}
+                </if>
+                <if test="dto.userAccount != null and dto.userAccount != ''">
+                    and m.manager_user_account = #{dto.userAccount}
+                </if>
+            </where>
+            ORDER BY w.create_time desc , d.tag
+            limit #{startPageSize}, #{endPageSize}
+    </select>
+
+<!--    获取设备账户信息数量-->
+    <select id="queryListCount" resultType="java.lang.Long">
+        SELECT count(*) from t_device as d
+        LEFT JOIN t_cloud_manager_device_match as m on d.tag = m.device_tag
+        LEFT JOIN t_user_wallet_info as w on m.manager_user_id = w.user_id
+        <where>
+            <if test="dto.deviceTag != null and dto.deviceTag != ''">
+                and d.tag = #{dto.deviceTag}
+            </if>
+            <if test="dto.regionId != null and dto.regionId != ''">
+                and d.region_id = #{dto.regionId}
+            </if>
+            <if test="dto.userAccount != null and dto.userAccount != ''">
+                and m.manager_user_account = #{dto.userAccount}
+            </if>
+        </where>
+    </select>
+
+    <!--    查询设备会员信息-->
+    <select id="getDeviceActivityList" resultType="cn.acheng1314.device.vo.DeviceActivityVO">
+        SELECT d.tag as tag, d.device_type_id as deviceTypeId, d.region_id as regionId, v.name as vipLevel, u.start_time as startTime, u.end_time as endTime,
+        d.lot_code as lotCode, d.activity_time as activityTime, m.manager_user_account as mobile
+        FROM t_device as d LEFT JOIN t_trans_vip_user_info as u on d.tag = u.device_tag
+        LEFT JOIN t_trans_vip_level as v on u.vip_id = v.id
+        LEFT JOIN t_cloud_manager_device_match as m on d.tag = m.device_tag
+        <where>
+            <if test="dto.tag != null and dto.tag != ''">
+                and d.tag = #{dto.tag}
+            </if>
+            <if test="dto.regionId != null and dto.regionId != ''">
+                and d.region_id = #{dto.regionId}
+            </if>
+            <if test="dto.mobile != null and dto.mobile != ''">
+                and m.manager_user_account = #{dto.mobile}
+            </if>
+            <if test="dto.deviceTypeId != null">
+                and d.device_type_id = #{dto.deviceTypeId}
+            </if>
+            <if test="dto.lotCode != null and dto.lotCode != ''">
+                and d.lot_code = #{dto.lotCode}
+            </if>
+            <if test="dto.vipId != null and dto.vipId != ''">
+                and v.id = #{dto.vipId}
+            </if>
+            <if test="dto.startActivityTime != null and dto.endActivityTime != null">
+                and <![CDATA[ d.activity_time >= #{dto.startActivityTime} and d.activity_time <= #{dto.endActivityTime} ]]>
+            </if>
+            <if test="dto.vipStartTime != null and dto.vipEndTime != null">
+                and <![CDATA[ u.end_time >= #{dto.vipStartTime} and u.end_time <= #{dto.vipEndTime} ]]>
+            </if>
+        </where>
+        order by activity_time desc
+        limit #{startPageSize}, #{endPageSize}
+    </select>
+
+    <!--    查询设备会员信息数量-->
+    <select id="getDeviceActivityCount" resultType="java.lang.Long">
+        SELECT count(*)
+        FROM t_device as d LEFT JOIN t_trans_vip_user_info as u on d.tag = u.device_tag
+        LEFT JOIN t_trans_vip_level as v on u.vip_id = v.id
+        LEFT JOIN t_cloud_manager_device_match as m on d.tag = m.device_tag
+        <where>
+            <if test="dto.tag != null and dto.tag != ''">
+                and d.tag = #{dto.tag}
+            </if>
+            <if test="dto.regionId != null and dto.regionId != ''">
+                and d.region_id = #{dto.regionId}
+            </if>
+            <if test="dto.mobile != null and dto.mobile != ''">
+                and m.manager_user_account = #{dto.mobile}
+            </if>
+            <if test="dto.deviceTypeId != null">
+                and d.device_type_id = #{dto.deviceTypeId}
+            </if>
+            <if test="dto.lotCode != null and dto.lotCode != ''">
+                and d.lot_code = #{dto.lotCode}
+            </if>
+            <if test="dto.vipId != null and dto.vipId != ''">
+                and v.id = #{dto.vipId}
+            </if>
+            <if test="dto.startActivityTime != null and dto.endActivityTime != null">
+                and <![CDATA[ d.activity_time >= #{dto.startActivityTime} and d.activity_time <= #{dto.endActivityTime} ]]>
+            </if>
+            <if test="dto.vipStartTime != null and dto.vipEndTime != null">
+                and <![CDATA[ u.end_time >= #{dto.vipStartTime} and u.end_time <= #{dto.vipEndTime} ]]>
+            </if>
+        </where>
+    </select>
+
+</mapper>

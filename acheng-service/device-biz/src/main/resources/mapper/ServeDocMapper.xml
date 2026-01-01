@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="cn.acheng1314.device.mapper.ServeDocMapper">
+
+<!--    查询设备设备服务文档信息-->
+    <select id="getDocList" resultType="cn.acheng1314.device.vo.ServiceDocVO">
+        SELECT d.id, s.serve_name as serveName, d.doc_name as docName, d.remark, d.state, d.doc_url as docUrl
+        from t_serve_doc as d LEFT JOIN t_device_serve as s on d.serve_id = s.id
+        <where>
+            <if test="dto.state != null">
+                and d.state = #{dto.state}
+            </if>
+            <if test="dto.docName != null and dto.docName != ''">
+                and d.doc_name = #{dto.docName}
+            </if>
+            <if test="dto.serveName != null and dto.serveName != ''">
+                and s.serve_name = #{dto.serveName}
+            </if>
+        </where>
+        order by d.create_time desc
+        limit #{startPageSize}, #{endPageSize}
+    </select>
+
+    <select id="getDocCount" resultType="java.lang.Long">
+        SELECT count(*)
+        from t_serve_doc as d LEFT JOIN t_device_serve as s on d.serve_id = s.id
+        <where>
+            <if test="dto.state != null">
+                and d.state = #{dto.state}
+            </if>
+            <if test="dto.docName != null and dto.docName != ''">
+                and d.doc_name = #{dto.docName}
+            </if>
+            <if test="dto.serveName != null and dto.serveName != ''">
+                and s.serve_name = #{dto.serveName}
+            </if>
+        </where>
+    </select>
+
+</mapper>

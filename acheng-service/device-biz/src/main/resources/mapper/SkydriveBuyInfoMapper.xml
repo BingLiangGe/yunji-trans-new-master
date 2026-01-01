@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="cn.acheng1314.device.mapper.SkydriveBuyInfoMapper">
+    <resultMap id="BaseResultMap" type="cn.acheng1314.device.entity.SkydriveBuyInfo">
+        <id column="id" property="id" jdbcType="BIGINT"/>
+        <result column="type" property="type" jdbcType="VARCHAR"/>
+        <result column="device_tag" property="deviceTag" jdbcType="VARCHAR"/>
+        <result column="region_id" property="regionId" jdbcType="INTEGER"/>
+        <result column="skydrive_meal_id" property="skydriveMealId" jdbcType="BIGINT"/>
+        <result column="activity_ids" property="activityIds" jdbcType="VARCHAR"/>
+        <result column="actual_price" property="actualPrice" jdbcType="DECIMAL"/>
+        <result column="pay_channel" property="payChannel" jdbcType="VARCHAR"/>
+        <result column="pay_order_id" property="payOrderId" jdbcType="BIGINT"/>
+        <result column="create_time" property="createTime" jdbcType="TIMESTAMP"/>
+        <result column="update_time" property="updateTime" jdbcType="TIMESTAMP"/>
+    </resultMap>
+    <sql id="Base_Column_List">
+        id, type, device_tag, region_id, skydrive_meal_id, activity_ids, actual_price, pay_channel, pay_order_id, create_time, update_time
+    </sql>
+
+    <resultMap id="SkydriveBuyInfoPageMap" type="cn.acheng1314.device.vo.SkydriveBuyDetail" extends="BaseResultMap">
+        <result column="order_no" property="orderNo" jdbcType="VARCHAR"/>
+        <result column="pay_status" property="payStatus" jdbcType="INTEGER"/>
+    </resultMap>
+
+    <select id="selectSkydriveBuyInfoPage" resultMap="SkydriveBuyInfoPageMap">
+        select td.id,td.type,td.device_tag,td.region_id,
+            td.actual_price,td.skydrive_meal_id,td.activity_ids,
+            td.pay_channel,td.pay_order_id,td.create_time,td.update_time,
+            tp.order_no,tp.pay_status
+        from t_device_skydrive_buy_info td
+        left join t_pay_info tp on td.pay_order_id = tp.id
+        <where>
+            <if test="param.type != null and param.type !=''">
+                and td.type = '${param.type}'
+            </if>
+            <if test="param.deviceTag != null and param.deviceTag !=''">
+                and td.device_tag = '${param.deviceTag}'
+            </if>
+            <if test="param.regionId != null and param.regionId != ''">
+                and td.region_id = ${param.regionId}
+            </if>
+            <if test="param.payChannel != null and param.payChannel != ''">
+                and td.pay_channel = '${param.payChannel}'
+            </if>
+            <if test="param.payStatus != null and param.payStatus != ''">
+                and tp.pay_status = ${param.payStatus}
+            </if>
+            <if test="param.beginTime != null and param.endTime != null">
+                <![CDATA[ AND td.create_time >= #{param.beginTime}]]>
+            </if>
+            <if test="param.beginTime != null and param.endTime != null">
+                <![CDATA[ AND td.create_time <= #{param.endTime}]]>
+            </if>
+        </where>
+        order by td.create_time desc
+    </select>
+
+
+</mapper>

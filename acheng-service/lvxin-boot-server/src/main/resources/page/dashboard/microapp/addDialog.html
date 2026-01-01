@@ -1,0 +1,71 @@
+<script type="text/javascript">
+function onAddPostRespond(data){
+	hideProcess();
+	if(data.code == 403){
+		showHTip("<@spring.message 'module.common.unauthorized'/>");
+		return ;
+	}
+    if(data.code == 200){
+	     showSTip('<@spring.message "module.dashboard.microapp.add.success"/>');
+	     doHideDialog('AddDialog');
+	     window.location.href=$('#searchForm').attr('action');
+	}
+	if(data.code == 409){
+	     showETip('<@spring.message "module.dashboard.microapp.add.error.409"/>');
+	}
+}
+</script>
+
+<div class="modal fade" id="AddDialog" tabindex="-1" role="dialog"
+	aria-labelledby="myModalLabel2">
+	<div class="modal-dialog" style="width: 500px;" aria-hidden="true">
+		<div class="modal-content">
+			<div class="modal-header">
+				<button type="button" class="close" data-dismiss="modal"
+					aria-label="Close">
+					<span aria-hidden="true">&times;</span>
+				</button>
+				<h4 class="modal-title" id="myModalLabel2">
+					<@spring.message "module.common.add"/>
+				</h4>
+			</div>
+			<div class="modal-body">
+				<form id="addForm" class="smart-form" onsuccess ="onAddPostRespond" method="post"  action = "/dashboard/microapp" loading="<@spring.message 'module.common.saveing'/>">
+					<div class="input-group" style="margin-top: 10px;">
+						<span class="input-group-addon" ><font color="red">*</font><@spring.message "module.dashboard.microapp.code"/></span>
+						<input type="text" required="required" class="form-control" name="code"
+							maxlength="64" placeholder="<@spring.message 'module.dashboard.microapp.code.hint'/>" style="height: 38px;" />
+					</div>
+					<div class="input-group" style="margin-top: 20px;">
+						<span class="input-group-addon" ><font color="red">*</font><@spring.message "module.common.name"/></span>
+						<input type="text" required="required" placeholder="<@spring.message 'module.dashboard.microapp.name.hint'/>" class="form-control" name="name" maxlength="8"
+							style="height: 38px;" />
+					</div>
+					<div class="input-group" style="margin-top: 20px;">
+						<span class="input-group-addon" ><font color="red">*</font><@spring.message "module.dashboard.microapp.url"/></span>
+						<input type="url" required="required" placeholder="<@spring.message 'module.dashboard.microapp.url.hint'/>" class="form-control" name="url" maxlength="200"
+							style="height: 38px;" />
+					</div>
+                    <div class="input-group" style="margin-top: 20px;">
+						<span class="input-group-addon" style="padding: 6px 13px;" >&nbsp;<@spring.message "module.dashboard.microapp.color"/></span>
+						<input type="text" placeholder="<@spring.message 'module.dashboard.microapp.color.hint'/>" class="form-control" name="color" maxlength="7"
+							style="height: 38px;" />
+					</div>
+					<div class="input-group" style="margin-top: 20px;">
+						<span class="input-group-addon"><font
+								color="red">*</font><@spring.message "module.common.sort"/></span>
+						<input type="number" class="form-control" placeholder="<@spring.message 'module.dashboard.microapp.sort.hint'/>"
+							   required="required"
+							   name="sort" maxlength="3" style="width: 410px; height: 38px;" />
+					</div>
+				</form>
+			</div>
+
+			<div class="modal-footer"
+				style="padding: 5px 10px; text-align: center;">
+				<a type="button" class="btn btn-success btn-lg" onclick="$('#addForm').submit()"
+					style="width: 200px;"><@spring.message "module.common.save"/></a>
+			</div>
+		</div>
+	</div>
+</div>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="cn.acheng1314.trans.mapper.TransLangDefaultMapper">
+    <resultMap id="BaseResultMap" type="cn.acheng1314.trans.entity.TransLangDefault">
+        <id column="id" property="id" jdbcType="BIGINT"/>
+        <result column="from_lang_id" property="fromLangId" jdbcType="BIGINT"/>
+        <result column="from_lang_name_zh" property="fromLangNameZh" jdbcType="VARCHAR"/>
+        <result column="from_lang_code" property="fromLangCode" jdbcType="VARCHAR"/>
+        <result column="to_lang_id" property="toLangId" jdbcType="BIGINT"/>
+        <result column="to_lang_name_zh" property="toLangNameZh" jdbcType="VARCHAR"/>
+        <result column="to_lang_code" property="toLangCode" jdbcType="VARCHAR"/>
+        <result column="avg_time" property="avgTime" jdbcType="BIGINT"/>
+        <result column="tflag" property="tflag" jdbcType="INTEGER"/>
+        <result column="is_support" property="isSupport" jdbcType="INTEGER"/>
+        <result column="region_code" property="regionCode" jdbcType="VARCHAR"/>
+        <result column="create_time" property="createTime" jdbcType="TIMESTAMP"/>
+        <result column="update_time" property="updateTime" jdbcType="TIMESTAMP"/>
+    </resultMap>
+    <sql id="Base_Column_List">
+    id, from_lang_id, from_lang_name_zh, from_lang_code, to_lang_id, to_lang_name_zh, 
+    to_lang_code, avg_time, tflag, is_support,region_code, create_time, update_time
+  </sql>
+
+</mapper>

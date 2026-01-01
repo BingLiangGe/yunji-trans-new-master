@@ -1,0 +1,263 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.yunji.mapper.UserLoginMapper">
+    <resultMap id="BaseResultMap" type="com.yunji.model.UserLogin">
+        <id column="id" property="id" jdbcType="BIGINT"/>
+        <result column="login_name" property="loginName" jdbcType="VARCHAR"/>
+        <result column="login_pwd" property="loginPwd" jdbcType="VARCHAR"/>
+        <result column="login_uuid" property="loginUuid" jdbcType="VARCHAR"/>
+        <result column="open_id" property="openId" jdbcType="VARCHAR"/>
+        <result column="union_id" property="unionId" jdbcType="VARCHAR"/>
+        <result column="device_id" property="deviceId" jdbcType="VARCHAR"/>
+        <result column="acount_type" property="acountType" jdbcType="INTEGER"/>
+        <result column="member_id" property="memberId" jdbcType="BIGINT"/>
+        <result column="member_uid" property="memberUid" jdbcType="VARCHAR"/>
+        <result column="binding_flag" property="bindingFlag" jdbcType="INTEGER"/>
+        <result column="locked_flag" property="lockedFlag" jdbcType="INTEGER"/>
+        <result column="create_time" property="createTime" jdbcType="TIMESTAMP"/>
+        <result column="update_time" property="updateTime" jdbcType="TIMESTAMP"/>
+    </resultMap>
+    <sql id="Base_Column_List">
+    id, login_name, login_pwd, login_uuid, open_id, union_id, device_id, acount_type, 
+    member_id, member_uid, binding_flag, locked_flag, create_time, update_time
+  </sql>
+    <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="java.lang.Long">
+        select
+        <include refid="Base_Column_List"/>
+        from user_login
+        where id = #{id,jdbcType=BIGINT}
+    </select>
+    <select id="selectUserByLoginName" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from user_login
+        where login_name = #{loginName,jdbcType=VARCHAR}
+        limit 1
+    </select>
+    <select id="selectUserByOpenId" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from user_login
+        where open_id = #{openId,jdbcType=VARCHAR}
+        limit 1
+    </select>
+    <select id="selectUserByLoginNamePassword" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from user_login
+        where login_name = #{loginName,jdbcType=VARCHAR} and login_pwd= #{loginPwd,jdbcType=VARCHAR}
+        limit 1
+    </select>
+    <delete id="deleteByPrimaryKey" parameterType="java.lang.Long">
+    delete from user_login
+    where id = #{id,jdbcType=BIGINT}
+  </delete>
+    <insert id="insert" parameterType="com.yunji.model.UserLogin" useGeneratedKeys="true" keyProperty="id">
+    insert into user_login (id, login_name, login_pwd, 
+      login_uuid, open_id, union_id, 
+      device_id, acount_type, member_id, 
+      member_uid, binding_flag, locked_flag, 
+      create_time, update_time)
+    values (#{id,jdbcType=BIGINT}, #{loginName,jdbcType=VARCHAR}, #{loginPwd,jdbcType=VARCHAR}, 
+      #{loginUuid,jdbcType=VARCHAR}, #{openId,jdbcType=VARCHAR}, #{unionId,jdbcType=VARCHAR}, 
+      #{deviceId,jdbcType=VARCHAR}, #{acountType,jdbcType=INTEGER}, #{memberId,jdbcType=BIGINT}, 
+      #{memberUid,jdbcType=VARCHAR}, #{bindingFlag,jdbcType=INTEGER}, #{lockedFlag,jdbcType=INTEGER}, 
+      #{createTime,jdbcType=TIMESTAMP}, #{updateTime,jdbcType=TIMESTAMP})
+  </insert>
+    <insert id="insertSelective" parameterType="com.yunji.model.UserLogin" useGeneratedKeys="true" keyProperty="id">
+        insert into user_login
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">
+                id,
+            </if>
+            <if test="loginName != null">
+                login_name,
+            </if>
+            <if test="loginPwd != null">
+                login_pwd,
+            </if>
+            <if test="loginUuid != null">
+                login_uuid,
+            </if>
+            <if test="openId != null">
+                open_id,
+            </if>
+            <if test="unionId != null">
+                union_id,
+            </if>
+            <if test="deviceId != null">
+                device_id,
+            </if>
+            <if test="acountType != null">
+                acount_type,
+            </if>
+            <if test="memberId != null">
+                member_id,
+            </if>
+            <if test="memberUid != null">
+                member_uid,
+            </if>
+            <if test="bindingFlag != null">
+                binding_flag,
+            </if>
+            <if test="lockedFlag != null">
+                locked_flag,
+            </if>
+            <if test="createTime != null">
+                create_time,
+            </if>
+            <if test="updateTime != null">
+                update_time,
+            </if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">
+                #{id,jdbcType=BIGINT},
+            </if>
+            <if test="loginName != null">
+                #{loginName,jdbcType=VARCHAR},
+            </if>
+            <if test="loginPwd != null">
+                #{loginPwd,jdbcType=VARCHAR},
+            </if>
+            <if test="loginUuid != null">
+                #{loginUuid,jdbcType=VARCHAR},
+            </if>
+            <if test="openId != null">
+                #{openId,jdbcType=VARCHAR},
+            </if>
+            <if test="unionId != null">
+                #{unionId,jdbcType=VARCHAR},
+            </if>
+            <if test="deviceId != null">
+                #{deviceId,jdbcType=VARCHAR},
+            </if>
+            <if test="acountType != null">
+                #{acountType,jdbcType=INTEGER},
+            </if>
+            <if test="memberId != null">
+                #{memberId,jdbcType=BIGINT},
+            </if>
+            <if test="memberUid != null">
+                #{memberUid,jdbcType=VARCHAR},
+            </if>
+            <if test="bindingFlag != null">
+                #{bindingFlag,jdbcType=INTEGER},
+            </if>
+            <if test="lockedFlag != null">
+                #{lockedFlag,jdbcType=INTEGER},
+            </if>
+            <if test="createTime != null">
+                #{createTime,jdbcType=TIMESTAMP},
+            </if>
+            <if test="updateTime != null">
+                #{updateTime,jdbcType=TIMESTAMP},
+            </if>
+        </trim>
+    </insert>
+    <update id="updateByPrimaryKeySelective" parameterType="com.yunji.model.UserLogin">
+        update user_login
+        <set>
+            <if test="loginName != null">
+                login_name = #{loginName,jdbcType=VARCHAR},
+            </if>
+            <if test="loginPwd != null">
+                login_pwd = #{loginPwd,jdbcType=VARCHAR},
+            </if>
+            <if test="loginUuid != null">
+                login_uuid = #{loginUuid,jdbcType=VARCHAR},
+            </if>
+            <if test="openId != null">
+                open_id = #{openId,jdbcType=VARCHAR},
+            </if>
+            <if test="unionId != null">
+                union_id = #{unionId,jdbcType=VARCHAR},
+            </if>
+            <if test="deviceId != null">
+                device_id = #{deviceId,jdbcType=VARCHAR},
+            </if>
+            <if test="acountType != null">
+                acount_type = #{acountType,jdbcType=INTEGER},
+            </if>
+            <if test="memberId != null">
+                member_id = #{memberId,jdbcType=BIGINT},
+            </if>
+            <if test="memberUid != null">
+                member_uid = #{memberUid,jdbcType=VARCHAR},
+            </if>
+            <if test="bindingFlag != null">
+                binding_flag = #{bindingFlag,jdbcType=INTEGER},
+            </if>
+            <if test="lockedFlag != null">
+                locked_flag = #{lockedFlag,jdbcType=INTEGER},
+            </if>
+            <if test="createTime != null">
+                create_time = #{createTime,jdbcType=TIMESTAMP},
+            </if>
+            <if test="updateTime != null">
+                update_time = #{updateTime,jdbcType=TIMESTAMP},
+            </if>
+        </set>
+        where id = #{id,jdbcType=BIGINT}
+    </update>
+    <update id="updateByPrimaryKey" parameterType="com.yunji.model.UserLogin">
+    update user_login
+    set login_name = #{loginName,jdbcType=VARCHAR},
+      login_pwd = #{loginPwd,jdbcType=VARCHAR},
+      login_uuid = #{loginUuid,jdbcType=VARCHAR},
+      open_id = #{openId,jdbcType=VARCHAR},
+      union_id = #{unionId,jdbcType=VARCHAR},
+      device_id = #{deviceId,jdbcType=VARCHAR},
+      acount_type = #{acountType,jdbcType=INTEGER},
+      member_id = #{memberId,jdbcType=BIGINT},
+      member_uid = #{memberUid,jdbcType=VARCHAR},
+      binding_flag = #{bindingFlag,jdbcType=INTEGER},
+      locked_flag = #{lockedFlag,jdbcType=INTEGER},
+      create_time = #{createTime,jdbcType=TIMESTAMP},
+      update_time = #{updateTime,jdbcType=TIMESTAMP}
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+
+    <update id="updateByLoginNameSelective" parameterType="com.yunji.model.UserLogin">
+        update user_login
+        <set>
+            <if test="loginPwd != null">
+                login_pwd = #{loginPwd,jdbcType=VARCHAR},
+            </if>
+            <if test="loginUuid != null">
+                login_uuid = #{loginUuid,jdbcType=VARCHAR},
+            </if>
+            <if test="openId != null">
+                open_id = #{openId,jdbcType=VARCHAR},
+            </if>
+            <if test="unionId != null">
+                union_id = #{unionId,jdbcType=VARCHAR},
+            </if>
+            <if test="deviceId != null">
+                device_id = #{deviceId,jdbcType=VARCHAR},
+            </if>
+            <if test="acountType != null">
+                acount_type = #{acountType,jdbcType=INTEGER},
+            </if>
+            <if test="memberId != null">
+                member_id = #{memberId,jdbcType=BIGINT},
+            </if>
+            <if test="memberUid != null">
+                member_uid = #{memberUid,jdbcType=VARCHAR},
+            </if>
+            <if test="bindingFlag != null">
+                binding_flag = #{bindingFlag,jdbcType=INTEGER},
+            </if>
+            <if test="lockedFlag != null">
+                locked_flag = #{lockedFlag,jdbcType=INTEGER},
+            </if>
+            <if test="createTime != null">
+                create_time = #{createTime,jdbcType=TIMESTAMP},
+            </if>
+            <if test="updateTime != null">
+                update_time = #{updateTime,jdbcType=TIMESTAMP},
+            </if>
+        </set>
+        where login_name = #{loginName,jdbcType=VARCHAR}
+    </update>
+</mapper>

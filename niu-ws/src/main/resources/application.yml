@@ -1,0 +1,10 @@
+spring:
+  application:
+    name: acheng-xiaoniu
+  servlet:
+    multipart:
+      maxFileSize: "30MB"
+      maxRequestSize: "50MB"
+xiaoniu:
+  host: http://api.niutrans.vip
+

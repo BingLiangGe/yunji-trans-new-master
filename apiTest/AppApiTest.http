@@ -1,0 +1,143 @@
+# For a quick start check out our HTTP Requests collection (Tools|HTTP Client|Open HTTP Requests Collection).
+#
+# Following HTTP Request Live Templates are available:
+# * 'gtrp' and 'gtr' create a GET request with or without query parameters;
+# * 'ptr' and 'ptrp' create a POST request with a simple or parameter-like body;
+# * 'mptr' and 'fptr' create a POST request to submit a form with a text or file field (multipart/form-data);
+
+
+# 登录，添加登录后的全局参数
+GET http://{{host}}/login
+Content-Type: application/json
+Authorization: Basic dXNlcjE0Om15cGFzczEyMw==
+
+
+> {%
+client.global.set("x-access-token", response.body.access_token);
+client.global.set("x-refresh-token", response.body.refresh_token);
+
+%}
+
+###
+#{
+#  "access_token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ1c2VybmFtZSI6InVzZXIxNCIsInB1YmxpY19pZCI6ImQ5N2U3MmJlLWU4ZDAtNDlhMS04ZmYyLWM4NGY3ZDgwYTgxNSIsImV4cCI6MTU4MTc4NzM0MH0.aVJEhcOJV17RxoHK-7qpAQx83bzuxBUIqDaXzLqXKFs",
+#  "access_expiry": 3600.0,
+#  "refresh_token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ0b2tlbiI6ImNmMDQxY2RmNTcxMzc3MTIiLCJoYXNoIjoiN2VkNCIsImV4cCI6MTU4MjA0Mjk0MH0.ENIN5MwL21fyjOnemmUbqr2cDwphdk0qDzd96mpcUYY",
+#  "refresh_expiry": 259200.0,
+#  "profile": {
+#    "id": 14,
+#    "username": "user14",
+#    "country": "China",
+#    "city": "City 6",
+#    "address": "4770 Phillips Fall\nPaulview, MO 08277",
+#    "business_name": "Business 11",
+#    "category_id": 1,
+#    "category_name": "Hotel",
+#    "business_website": "http://www.business11.com",
+#    "business_phone": "+92 1231 23123",
+#    "contact_name": "Isaiah Ward",
+#    "contact_email": "schwartznancy@freeman.biz",
+#    "contact_phone": "+92 1231 23163"
+#  }
+#}
+###
+
+
+# 刷新token
+GET http://{{host}}/refresh
+x-access-token:{{x-access-token}}
+x-refresh-token:{{x-refresh-token}}
+Content-Type: application/json
+
+> {%
+client.global.set("x-access-token", response.body.access_token);
+client.global.set("x-refresh-token", response.body.refresh_token);
+
+%}
+
+###
+
+# 翻译请求
+POST http://{{host}}/translate
+x-access-token:{{x-access-token}}
+Content-Type: application/json
+
+{
+  "text": "List Languages Request",
+  "toLang": "zh-cn",
+  "fromLang": "en"
+}
+
+
+
+###
+
+# 文本转语音的语言列表
+GET http://{{host}}/tts_languages
+x-access-token:{{x-access-token}}
+Content-Type: application/json
+
+###
+
+# 语音识别的语言列表
+GET http://{{host}}/asr_languages
+x-access-token:{{x-access-token}}
+Content-Type: application/json
+
+###
+
+# 列出可用语音，列出指定语言的可用语音
+GET http://{{host}}/voices?lang=zh-cn
+x-access-token:{{x-access-token}}
+Content-Type: application/json
+
+###
+
+# 列出选定的声音
+GET http://{{host}}/voices
+x-access-token:{{x-access-token}}
+Content-Type: application/json
+
+###
+
+# 更新选定的声音（调试未通过，错误为：指定语言的语音参数错误。Invalid voice parameters specified for zh-cn.）
+POST http://{{host}}/voices
+x-access-token:{{x-access-token}}
+Content-Type: application/json
+
+{
+  "tts_voices": [
+    {
+      "languageCode": "zh-cn",
+      "voiceId": 9
+    }
+  ]
+}
+
+###
+
+# 文本转语音
+POST http://{{host}}/tts
+x-access-token:{{x-access-token}}
+Content-Type: application/json
+
+{
+  "text": "Hello, how are you?",
+  "ttsLang": "en-us",
+  "voiceId": 13
+}
+
+###
+
+# 语音转文本，单个文件限制60秒内
+POST http://{{host}}/asr
+x-access-token:{{x-access-token}}
+x-asr-language: zh-cn
+x-asr-format: pcm16k
+Content-Type: application/octet-stream
+Transfer-Encoding: chunked
+
+< D:\temp1211.wav
+
+###
+

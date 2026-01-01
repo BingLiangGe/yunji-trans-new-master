@@ -1,0 +1,14 @@
+server:
+  port: 6678
+
+spring:
+  application:
+    name: acheng-trans-test
+  servlet:
+    multipart:
+      maxFileSize: "30MB"
+      maxRequestSize: "50MB"
+trans:
+  wsHost: ws://wshk.yunjivip.cn
+  deviceHost: http://transhkdevice.yunjivip.cn
+  deviceTag: test123456789

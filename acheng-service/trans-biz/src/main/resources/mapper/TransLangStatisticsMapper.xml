@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="cn.acheng1314.trans.mapper.TransLangStatisticsMapper">
+    <resultMap id="BaseResultMap" type="cn.acheng1314.trans.entity.TransLangStatistics">
+        <id column="id" property="id" jdbcType="BIGINT"/>
+        <result column="country" property="country" jdbcType="VARCHAR"/>
+        <result column="country_code" property="countryCode" jdbcType="VARCHAR"/>
+        <result column="province" property="province" jdbcType="VARCHAR"/>
+        <result column="province_id" property="provinceId" jdbcType="BIGINT"/>
+        <result column="city" property="city" jdbcType="VARCHAR"/>
+        <result column="city" property="cityId" jdbcType="BIGINT"/>
+        <result column="score" property="score" jdbcType="BIGINT"/>
+        <result column="create_time" property="createTime" jdbcType="TIMESTAMP"/>
+        <result column="update_time" property="updateTime" jdbcType="TIMESTAMP"/>
+    </resultMap>
+    <sql id="Base_Column_List">
+    id, country, country_code, province, province_id, city, city_id, score, from_id, to_id, create_time, update_time
+  </sql>
+
+    <select id="langStatisticsCountryByDay" resultType="cn.acheng1314.trans.dto.IpLangTopDTO">
+        SELECT
+        statistics.country countryName,
+        sum( statistics.score ) score,
+        fromLang.lang_name_zh fromLangName,
+        toLang.lang_name_zh toLangName,
+        DATE_FORMAT( statistics.create_time, '%Y-%m-%d' ) createTime
+        FROM
+        t_trans_lang_statistics statistics
+        left join t_trans_lang fromLang on fromLang.id = statistics.from_id
+        left join t_trans_lang toLang on toLang.id = statistics.to_id
+        <where>
+            statistics.from_id IS NOT NULL
+            and statistics.to_id IS NOT NULL
+            <if test="countryCode != null and countryCode.trim() != ''">
+                and statistics.country_code = #{countryCode}
+            </if>
+            <if test="startTime != null">
+                and statistics.create_time >= #{startTime}
+            </if>
+            <if test="endTime != null">
+                and statistics.create_time &lt;= #{endTime}
+            </if>
+        </where>
+        GROUP BY
+        country_code,
+        from_id,
+        to_id
+        ORDER BY score desc
+        LIMIT 0,10
+    </select>
+
+    <select id="langStatisticsProvinceByDay" resultType="cn.acheng1314.trans.dto.IpLangTopDTO">
+        select
+        statistics.province provinceName,
+        sum( statistics.score ) score,
+        fromLang.lang_name_zh fromLangName,
+        toLang.lang_name_zh toLangName,
+        DATE_FORMAT( statistics.create_time, '%Y-%m-%d' ) createTime
+        FROM
+        t_trans_lang_statistics statistics
+        left join t_trans_lang fromLang on fromLang.id = statistics.from_id
+        left join t_trans_lang toLang on toLang.id = statistics.to_id
+        <where>
+            statistics.from_id IS NOT NULL
+            and statistics.to_id IS NOT NULL
+            <if test="countryCode != null">
+                and statistics.country_code = #{countryCode}
+            </if>
+            <if test="startTime != null">
+                and statistics.create_time >= #{startTime}
+            </if>
+            <if test="endTime != null">
+                and statistics.create_time &lt;= #{endTime}
+            </if>
+        </where>
+        GROUP BY
+        province,
+        from_id,
+        to_id
+        ORDER BY score desc
+        LIMIT 0,10
+    </select>
+
+    <select id="langStatisticsCityByDay" resultType="cn.acheng1314.trans.dto.IpLangTopDTO">
+        select
+        statistics.city cityName,
+        sum( statistics.score ) score,
+        fromLang.lang_name_zh fromLangName,
+        toLang.lang_name_zh toLangName,
+        DATE_FORMAT( statistics.create_time, '%Y-%m-%d' ) createTime
+        FROM
+        t_trans_lang_statistics statistics
+        left join t_trans_lang fromLang on fromLang.id = statistics.from_id
+        left join t_trans_lang toLang on toLang.id = statistics.to_id
+        <where>
+            statistics.from_id IS NOT NULL
+            and statistics.to_id IS NOT NULL
+            <if test="provinceId != null">
+                and statistics.province_id = #{provinceId}
+            </if>
+            <if test="startTime != null">
+                and statistics.create_time >= #{startTime}
+            </if>
+            <if test="endTime != null">
+                and statistics.create_time &lt;= #{endTime}
+            </if>
+        </where>
+        GROUP BY
+        city_id,
+        from_id,
+        to_id
+        ORDER BY score desc
+        LIMIT 0,10
+    </select>
+</mapper>

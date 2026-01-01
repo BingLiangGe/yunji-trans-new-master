@@ -1,0 +1,15 @@
+syntax = "proto3";
+package com.farsunset.lvxin.model.proto;
+option java_outer_classname="MicroServerProto";
+message Model {
+   int64 id = 1;
+   string account = 2;
+   string name = 3;
+   string description = 4;
+   string website = 5;
+   string greet = 6;
+   string url = 7;
+   string state = 8;
+   int64 timestamp = 9;
+}
+ 

@@ -1,0 +1,88 @@
+	<script type="text/javascript">
+    function doImport() {
+		    var xlsFile = $('#excelFile').val();
+		    if($.trim(xlsFile)==''){
+		       return;
+		    }
+		    if(!isCsvTemplateFile(xlsFile)){
+			   showETip("<@spring.message 'module.dashboard.user.use.template.hint'/>");
+			   return  ;
+			}
+		    showProcess("<@spring.message 'module.dashboard.user.import.loading'/>");
+		    document.getElementById('importForm').submit();
+	}
+		  
+    function onFileUploadFinished(code){
+        
+        hideProcess();
+        if(code == 200) {
+           showSTip("<@spring.message 'module.dashboard.user.import.success'/>");
+           document.getElementById('searchForm').submit();
+           doHideDialog('ImportDialog');
+           return;
+        }
+        if(code == 10010){
+        	showETip("<@spring.message 'module.dashboard.user.import.error.10010'/>");
+            return;
+        }
+        if(code == 10011){
+            showETip("<@spring.message 'module.dashboard.user.import.error.10011'/>");
+            return;
+        }
+        if(code == 10012){
+            showETip("<@spring.message 'module.dashboard.user.import.error.10012'/>");
+            return;
+        }
+        if(code == 10013){
+            showETip("<@spring.message 'module.dashboard.user.import.error.10013'/>");
+            return;
+        }
+        if(code == 413){
+            showETip("<@spring.message 'module.dashboard.user.import.error.413'/>");
+            return;
+        }
+        if(code == 403){
+            showHTip("<@spring.message 'module.common.unauthorized'/>");
+        }
+    }
+    $(document).ready(function(){ 
+         $("#excelFile").change(function (){
+           $("#filePath").val($(this).val());
+         });
+    });
+   </script>
+<div class="modal fade" id="ImportDialog" tabindex="-1" role="dialog"
+	aria-labelledby="myModalLabele2">
+	<div class="modal-dialog" style="width: 500px;" aria-hidden="true">
+		<div class="modal-content">
+			<div class="modal-header">
+				<button type="button" class="close" data-dismiss="modal"
+					aria-label="Close">
+					<span aria-hidden="true">&times;</span>
+				</button>
+				<h4 class="modal-title" >
+					<@spring.message 'module.dashboard.user.import.title'/>
+				</h4>
+			</div>
+			<div class="modal-body">
+							<form id="importForm" action="/dashboard/user/import" method="post" target="importFrame" enctype="multipart/form-data" >
+								<div class="alert alert-success">
+									<strong><span class="glyphicon glyphicon-info-sign" style="top:2px;" ></span></strong>&nbsp;<@spring.message 'module.dashboard.user.import.hint'/>
+								</div> 
+								<div style="margin: 50px auto;">
+								    <input type="file" id="excelFile" name = "excelFile" style="display:none;" />
+									<input class="form-control" id="filePath" disabled="disabled" type="text" style="height:40px;width:100%;">  
+									<button type="button" class="btn btn-primary"  style="border-top-left-radius: 0; border-bottom-left-radius: 0;padding: 5px;height: 40px;margin-top: -40px;float:right;" onclick="$('input[id=excelFile]').click();">
+										<span class="glyphicon glyphicon-file" ></span> <@spring.message 'module.dashboard.user.choose.file'/>
+									</button>
+								</div>
+							</form>
+						</div>
+						<iframe width="0px" height="0px" id="importFrame" name = "importFrame" style="display: none;"> </iframe>
+						<div class="panel-footer" style="padding:5px 10px;text-align: center;">
+						     <a type="button" class="btn btn-success btn-lg" onclick="doImport()"  style="width: 200px;"><@spring.message 'module.common.import'/></a>
+						</div>
+					</div>
+					</div>
+					</div>
+					

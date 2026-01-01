@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.acheng1314.system.mapper.RoleMapper">
+
+    <select id="selectRolePage" resultType="cn.acheng1314.system.entity.SysRole">
+        select r.* from sys_role r inner join sys_user_role ur on r.id = ur.role_id inner join sys_admin_user u on ur.user_id = u.id where u.id = #{dto.currentAdminId}
+    </select>
+
+    <select id="screenRoleIds" resultType="java.lang.Integer">
+        select role_id from sys_user_role where user_id = #{userId} and role_id in
+        <foreach collection="ids" item="item" open="(" separator="," close=")">
+            #{item}
+        </foreach>
+    </select>
+
+</mapper>

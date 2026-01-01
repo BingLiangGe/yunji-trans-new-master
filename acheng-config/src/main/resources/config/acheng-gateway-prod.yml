@@ -1,0 +1,9 @@
+
+# 不校验验证码终端
+ignore:
+  clients:
+    - test
+    - app
+  swagger-providers:
+    - ${AUTH-HOST:acheng-auth}
+    - ${TX-MGR-HOST:acheng-manager}

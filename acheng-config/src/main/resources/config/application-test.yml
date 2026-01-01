@@ -1,0 +1,180 @@
+
+spring:
+  # redis 相关
+  redis:
+    password: yunji#137$!~
+    host: ${REDIS-HOST:test.redis.szyunjizn.info}
+    port: 6379
+    database: 13
+    jedis:
+      pool:
+        max-active: 8
+        max-wait: -1
+        max-idle: 8
+        min-idle: 0
+  # rabbitmq
+  rabbitmq:
+    host: test.rabbitmq.szyunjizn.info
+    port: 15672
+    username: admin
+    password: admin
+    connection-timeout: 15000
+    listener:
+      simple:
+        default-requeue-rejected: true
+        retry:
+          enabled: true
+          max-attempts: 3
+          initial-interval: 3000
+          max-interval: 5000
+          multiplier: 2
+
+  # zipkin
+  zipkin:
+    enabled: true
+    base-url: http://${ZIPKIN-HOST:yxj-zipkin}
+  sleuth:
+    web:
+      client:
+        enabled: true
+    sampler:
+      # 默认的采样比率为0.1，不能看到所有请求数据
+      # 更改采样比率为1，就能看到所有的请求数据了，但是这样会增加接口调用延迟
+      probability: 1.0
+
+  transaction:
+    rollback-on-commit-failure: true
+  aop:
+    auto: true
+    proxy-target-class: true
+  freemarker:
+    template-loader-path: "classpath:/templates/"
+    cache: true
+    charset: utf-8
+    check-template-location: true
+    content-type: text/html
+    expose-request-attributes: true
+    expose-session-attributes: true
+    request-context-attribute: request
+    suffix: ".ftl"
+    enabled: true
+  resources:
+    static-locations: "classpath:/static/"
+  output:
+    ansi:
+      enabled: always
+
+mybatis-plus:
+  # MyBatis Mapper所对应的XML文件位置
+  mapper-locations: classpath:/mapper/*Mapper.xml
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    # 关闭MP3.0自带的banner
+    banner: false
+    db-config:
+      # 主键类型 0:数据库ID自增 1.未定义 2.用户输入 3 id_worker 4.uuid 5.id_worker字符串表示
+      id-type: auto
+      # 默认数据库表下划线命名
+      table-underline: true
+
+# 暴露监控端点
+management:
+  endpoints:
+    web:
+      exposure:
+        include: '*'
+
+# feign 配置
+feign:
+  hystrix:
+    enabled: true
+  okhttp:
+    enabled: true
+  httpclient:
+    enabled: false
+  client:
+    config:
+      default:
+        connectTimeout: 30000
+        readTimeout: 30000
+#  compression:
+#    request:
+#      enabled: true
+#    response:
+#      enabled: true
+# hystrix If you need to use ThreadLocal bound variables in your RequestInterceptor`s
+# you will need to either set the thread isolation strategy for Hystrix to `SEMAPHORE or disable Hystrix in Feign.
+hystrix:
+  command:
+    default:
+      execution:
+        timeout:
+          enabled: true
+        fallback:
+          isolation:
+            semaphore:
+              maxConcurrentRequests: 1000
+        isolation:
+          strategy: SEMAPHORE
+          semaphore:
+            # 由于我们使用SEMAPHORE模式,当每个feign并发发起请求超过此值时,请求会被拒绝,直接调用降级方法,异常信息关键字:could not acquire a semaphore for execution
+            maxConcurrentRequests: 1000
+          thread:
+            timeoutInMilliseconds: 30000
+  shareSecurityContext: true
+
+
+#请求处理的超时时间
+ribbon:
+  ReadTimeout: 30000
+  ConnectTimeout: 30000
+
+#swagger公共信息
+swagger:
+  description: Spring Cloud微服务开发脚手架
+  version: 1
+  license: Powered By 糍粑
+  licenseUrl: https://acheng1314.cn/
+  terms-of-service-url: https://acheng1314.cn/
+  contact:
+    name: 糍粑
+    email: 859107393@qq.com
+    url: https://acheng1314.cn/
+  authorization:
+    name: acheng OAuth
+    auth-regex: ^.*$
+    authorization-scope-list:
+      - scope: server吧
+        description: server all
+    token-url-list:
+      - http://${GATEWAY-HOST:localhost}:${GATEWAY-PORT:9999}/auth/oauth/token
+
+## spring security 配置
+security:
+  oauth2:
+    client:
+      # 默认放行url,如果子模块重写这里的配置就会被覆盖
+      ignore-urls:
+        - /actuator/**
+        - /v2/api-docs
+        - /app/**
+    resource:
+      loadBalanced: true
+      token-info-uri: http://${AUTH-HOST:acheng-auth}/oauth/check_token
+
+alipay:
+  pid: 2088132014364633
+  appId: 2021001161687084
+  notifyUrl: http://testhktransdevice.yunjivip.cn/pay/notify/alipay
+  publicKey: MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAwjx0Rnp5J+qgnchPYSRDqOWSOTqdcuOEBZ0vdeZtUNOhWIBt48rEZwG4R9qv2FzAQbcHh0CmNtW7KBEADe5hN5gOfZouHE9IsX4s8ibRl6fRGqngJ4A1nBprthizvncP8/zWM3Ji6GX/5YmnAaFBgksKIBAmRLXYqeHQ84Dszf+e7ixsvkzhpOBfcaXAggvjvsqBdmvsgTQBrkoI4fycmnoANa4Bl38uSMfDHp27z7ICDUP/ZcHg+vj6SN19cCqw84xTy9aHKOMBsX8BGidj1NpT3227jGLhAycRsCaRd/miTAcYXTD9fs/rMTnVffVd4FFG6t4DkFV3fDgxmDaL/QIDAQAB
+  privateKey: MIIEvgIBADANBgkqhkiG9w0BAQEFAASCBKgwggSkAgEAAoIBAQDSlP+JfgITVlQ2gyml5228nVEBRZhz8Z5HhXdnX3Figf+lD2bmO/8RuKQsla8PWqcAdkiuIXbgSODbWl6HRiaelaSCLV9GKTNgSDCZ8bJbw2oJZaGQOW370eRX8vVUSAW/QfoAFHN0KJ0DvTr1Jjuzw1RaOR2YRUrscVLqAVTCUik0JgEwCIZROidcG533WgDZxpEQA6/NTJn/vAWoeEgqODTxi+KK1FzhI3+BDrkBHsN5apKbmRUYlCRaXpEC5SVY1CMZzOIzLuQc+TIadQvjeUV9Tu1SO6sGwwR8sDhXs9c/S/VlGk4ykEXacjETUgWIzoTOcNTKxoTqVAKE3AX1AgMBAAECggEADZn0G2RZK/iSfebg5Mda7ijXF5bwLuT3TTVQrgubHjq5UWb6RXqwket0JzEP2pUHXl9FeIHO1NPAOkrO+jvMuMd/lazqj3SPzfM7uGXFGGo5yhuXYOJkuTQoZInb0LLKND1FsYWgo2sQITKywSzUBFtkcmNoBvLK0RTMvzKQz/AynH2JnJszafPMVpn09H06k/2VbVGh5U+T1A2W2+X6f3T/GQ5k06H0KQ5AJp7a0oNASy+CtvrZS3Zi9b84YjlwVN1bjFan19rQB1Fsq1cl0WKfHF04L7hS7hRYbzoX9+fs8Jove3sxhIDce2Se1M0zKjr25u1HwzeB6o4Z3F3mIQKBgQDqE9UhrmHjn1U/ukrz6XxAu4jwq6sOS/pjZsdWUCM6Nvq2Az2Tp6RW0XJGhgz3DHD/pvoX9gKkBWkDmHFACFbHgfmi/ByLVqOZ9EADOmaVf7dqe051cdPAdPUDvjvDmzuHLSy00tz/LeXpJ3nzNvcZD8O9r4uClTlZYccZp7uD3QKBgQDmTdijYidUbZpCJG2Rp6YMAPXBHbSLElEdw4GpoXWBvNdgcnq0m8b8v0sQaHhjGvTWXLO8WxssLCox/EbQjwnTz9th9Ms9nJR9QSD2dtZUfX50MouIVH3FDJ4Dbkppm8Iasq51Bm+Qtv1l7822bUG07cFZuVfxt82R+l4TOuGU+QKBgGAQY5e/CU1xRnsw6THQ0L2AOWMMENd9NvU0aPpzSQHLLnkkO1Etq7Q1oMBwo0GASZ+h12GeBNdroP1owpGU2ohmPx00ekJ0/A9iviKVBSS1lYCNulVYsZ56YVN37u8H9hYz4/UR1MClBYX6PYIjPKV8YsimEos00qRsDFnrDHnBAoGBALog1CNHoo2jfvZRxpPfMF2nMPcAcPesuA4cAeD8cqGF43M5Ul5BP9LpL1t1c0Z1dMcCaOijoRRUJU38m6bW05Rx+tXyJ4gF0iRgzKkkZhgmzFpQt2BZGMR2bAZNzqoHjhpRqpk9uFD281i9ND5pkp8NQCSpnJ/ocqW1+O4FumbRAoGBAMsUyKXXC0WdEBRXCjk/JeXpy46tQltpF3T9zyo5LDoQZiMNYu+orV3gnZRUnVSGE1kitzXFymWuQQVurP61noO6qn7lMgwVsPSiq56v+E7q9NYrZUcxYd2wjxfRqL0lFmYJREIB53Itd9fAxbNQhVxLMB2uoUmaclCIg5Po1XOa
+  serviceUrl: https://openapi.alipay.com/gateway.do
+
+
+wxpay:
+  appId: wx7cd02685e97fbf86
+  mchId: 1602875615
+  payMchKey: RPWRFsmHJxEVSvjcYHQ4RVHLpawi5lQO
+  notifyUrl: http://testhktransdevice.yunjivip.cn/pay/notify/wx
+  unifiedOrderUrl: https://api.mch.weixin.qq.com/pay/unifiedorder

@@ -1,0 +1,111 @@
+<#import "/ftl/pager.ftl" as pager/>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta content="text/html;charset=utf-8" http-equiv="Content-Type"/>
+    <title><@spring.message "module.common.html.title"/></title>
+    <#include "/resources.html">
+    <script>
+        function doDelete(id) {
+            var setting = {
+                hint: '<@spring.message "module.dashboard.microapp.delete.hint"/>', onConfirm: function () {
+                    showProcess("<@spring.message 'module.common.delete.loading'/>");
+                    $.ajax({
+                        url: '/dashboard/microapp/' + id, type: 'DELETE', success: function (data) {
+                            hideProcess();
+                            doHideConfirm();
+                            if(data.code == 200){
+                                $('#' + id).fadeOut().fadeIn().fadeOut();
+                                showSTip('<@spring.message "module.common.delete.success"/>');
+                            }
+                            if(data.code == 403){
+                                showHTip("<@spring.message 'module.common.unauthorized'/>");
+                            }
+                        }
+                    });
+
+                }
+            };
+            doShowConfirm(setting);
+        }
+
+    </script>
+</head>
+<body class="web-app ui-selectable">
+
+
+<#include "/dashboard/header.html">
+<#include "/dashboard/nav.html">
+
+<div id="mainWrapper">
+
+    <div class="lay-main-toolbar">
+        <div class="btn-group" style="margin-top:5px;">
+            <button class="btn btn-success" onclick="doShowDialog('AddDialog')" type="button">
+                <i>+</i><@spring.message "module.common.add"/>
+            </button>
+        </div>
+    </div>
+
+    <div>
+        <form action="/dashboard/microapp/list" id="searchForm" method="post">
+            <input id="currentPage" name="currentPage" type="hidden" value="0"/>
+            <table   width="100%">
+                <thead>
+                <tr class="tableHeader">
+                    <th width="5%"><@spring.message "module.dashboard.microapp.logo"/></th>
+                    <th width="20%"><@spring.message "module.dashboard.microapp.code"/></th>
+                    <th width="10%"><@spring.message "module.common.name"/></th>
+                    <th width="35%"><@spring.message "module.dashboard.microapp.url"/></th>
+                    <th width="10%"><@spring.message "module.dashboard.microapp.color"/></th>
+                    <th width="8%"><@spring.message "module.common.sort"/></th>
+                    <th width="12%"><@spring.message "module.common.operation"/></th>
+                </tr>
+                </thead>
+                <tbody>
+                <#list page.content as app>
+                <tr id="${app.code!}" >
+                    <td><img height="40px" src="/files/microapp-icon/${app.code}" width="40px"/></td>
+                    <td>${app.code! }</td>
+                    <td>${app.name! }</td>
+                    <td>${app.url! }</td>
+                    <td>${app.color! }</td>
+                    <td>${app.sort! }</td>
+                    <td>
+                        <div class="btn-group btn-group-xs">
+                            <button class="btn btn-primary" onclick="showEditDialog('${app.code}')" style="padding: 6px;"
+                                    type="button">
+                                <span class="glyphicon glyphicon-edit"></span><@spring.message "module.common.update"/>
+                            </button>
+                            <button class="btn btn-success" onclick="showLogoDialog('${app.code}')" style="padding: 6px;"
+                                    type="button">
+                                <span class="glyphicon glyphicon-cog"></span><@spring.message
+                                "module.dashboard.microapp.logo"/>
+                            </button>
+                            <button class="btn btn-danger" onclick="doDelete('${app.code!}')" style="padding: 6px;"
+                                    type="button">
+                                <span class="glyphicon glyphicon-trash"></span><@spring.message "module.common.delete"/>
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+                </#list>
+                </tbody>
+                <tfoot>
+                <tr>
+                    <td colspan="7"><@pager.pager page=page/></td>
+                </tr>
+                </tfoot>
+            </table>
+        </form>
+    </div>
+</div>
+
+<#include "/dashboard/microapp/addDialog.html">
+<#include "/dashboard/microapp/editDialog.html">
+<#include "/dashboard/microapp/logoDialog.html">
+<script>
+    $('#microappMenu').addClass('current');
+</script>
+</body>
+</html>

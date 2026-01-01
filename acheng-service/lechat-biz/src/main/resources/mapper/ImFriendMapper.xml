@@ -1,0 +1,245 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.yunji.mapper.ImFriendMapper">
+    <resultMap id="BaseResultMap" type="com.yunji.model.ImFriend">
+        <id column="id" property="id" jdbcType="INTEGER"/>
+        <result column="uuid" property="uuid" jdbcType="VARCHAR"/>
+        <result column="accid" property="accid" jdbcType="VARCHAR"/>
+        <result column="faccid" property="faccid" jdbcType="VARCHAR"/>
+        <result column="type" property="type" jdbcType="INTEGER"/>
+        <result column="msg" property="msg" jdbcType="VARCHAR"/>
+        <result column="remark" property="remark" jdbcType="VARCHAR"/>
+        <result column="status" property="status" jdbcType="INTEGER"/>
+        <result column="join_time" property="joinTime" jdbcType="BIGINT"/>
+        <result column="serverex" property="serverex" jdbcType="VARCHAR"/>
+        <result column="create_time" property="createTime" jdbcType="TIMESTAMP"/>
+    </resultMap>
+    <sql id="Base_Column_List">
+    id, uuid, accid, faccid, type, msg, remark, status, join_time, serverex, create_time
+  </sql>
+    <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="java.lang.Integer">
+        select
+        <include refid="Base_Column_List"/>
+        from im_friend
+        where id = #{id,jdbcType=INTEGER}
+    </select>
+    <select id="selectMyFriendApply" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        ,(select icon from im_reg where im_reg.acc_id=accid) as aIcon,(select name from im_reg where
+        im_reg.acc_id=accid) as aName,
+        (select icon from im_reg where im_reg.acc_id=faccid) as fIcon,(select name from im_reg where
+        im_reg.acc_id=faccid) as fName,
+        (select country_code from user_member where
+        user_member.member_uid=accid) as fCountryCode
+        from im_friend
+        where faccid=#{faccid,jdbcType=VARCHAR}
+        order by create_time desc
+        limit #{startNo},#{pageSize}
+    </select>
+    <select id="selectFriendApplyAll" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        ,(select icon from im_reg where im_reg.acc_id=accid) as aIcon,(select name from im_reg where
+        im_reg.acc_id=accid) as aName,
+        (select icon from im_reg where im_reg.acc_id=faccid) as fIcon,(select name from im_reg where
+        im_reg.acc_id=faccid) as fName
+        from im_friend
+        where faccid=#{faccid,jdbcType=VARCHAR}
+    </select>
+    <select id="countMyFriendApply" resultType="java.lang.Integer">
+    select 
+    count(id)
+    from im_friend
+    where faccid=#{faccid,jdbcType=VARCHAR} and type=2
+  </select>
+
+    <select id="selectMyFriendList" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        ,(select icon from im_reg where im_reg.acc_id=accid) as aIcon,(select name from im_reg where
+        im_reg.acc_id=accid) as aName,
+        (select icon from im_reg where im_reg.acc_id=faccid) as fIcon,(select name from im_reg where
+        im_reg.acc_id=faccid) as fName
+        from im_friend
+        where (accid=#{accid,jdbcType=VARCHAR} or faccid=#{accid,jdbcType=VARCHAR} ) and (type=1 or type=3)
+        limit #{startNo},#{pageSize}
+    </select>
+
+    <select id="selectMyAllFriendList" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        ,(select icon from im_reg where im_reg.acc_id=accid) as aIcon,(select name from im_reg where
+        im_reg.acc_id=accid) as aName,
+        (select icon from im_reg where im_reg.acc_id=faccid) as fIcon,(select name from im_reg where
+        im_reg.acc_id=faccid) as fName
+        from im_friend
+        where (accid=#{accid,jdbcType=VARCHAR} or faccid=#{accid,jdbcType=VARCHAR} ) and (type=1 or type=3)
+    </select>
+
+    <select id="selectMyAllRelationList" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        ,(select icon from im_reg where im_reg.acc_id=accid) as aIcon,(select name from im_reg where
+        im_reg.acc_id=accid) as aName,
+        (select icon from im_reg where im_reg.acc_id=faccid) as fIcon,(select name from im_reg where
+        im_reg.acc_id=faccid) as fName
+        from im_friend
+        where (accid=#{accid,jdbcType=VARCHAR} or faccid=#{accid,jdbcType=VARCHAR} )
+    </select>
+
+    <select id="selectFriendRelation" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        ,(select icon from im_reg where im_reg.acc_id=accid) as aIcon,(select name from im_reg where
+        im_reg.acc_id=accid) as aName,
+        (select icon from im_reg where im_reg.acc_id=faccid) as fIcon,(select name from im_reg where
+        im_reg.acc_id=faccid) as fName
+        from im_friend
+        where (accid = #{accid,jdbcType=VARCHAR} and faccid=#{faccid,jdbcType=VARCHAR}) or (accid =
+        #{faccid,jdbcType=VARCHAR} and faccid=#{accid,jdbcType=VARCHAR})
+        limit 1
+    </select>
+
+    <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer">
+    delete from im_friend
+    where id = #{id,jdbcType=INTEGER}
+  </delete>
+    <delete id="deleteFriendRelcation">
+    delete from im_friend
+     where (accid = #{accid,jdbcType=VARCHAR} and faccid=#{faccid,jdbcType=VARCHAR}) or (accid = #{faccid,jdbcType=VARCHAR} and faccid=#{accid,jdbcType=VARCHAR})
+  </delete>
+    <insert id="insert" parameterType="com.yunji.model.ImFriend">
+    insert into im_friend (id, uuid, accid, 
+      faccid, type, msg, 
+      remark, status, join_time, 
+      serverex, create_time)
+    values (#{id,jdbcType=INTEGER}, #{uuid,jdbcType=VARCHAR}, #{accid,jdbcType=VARCHAR}, 
+      #{faccid,jdbcType=VARCHAR}, #{type,jdbcType=INTEGER}, #{msg,jdbcType=VARCHAR}, 
+      #{remark,jdbcType=VARCHAR}, #{status,jdbcType=INTEGER}, #{joinTime,jdbcType=BIGINT}, 
+      #{serverex,jdbcType=VARCHAR}, #{createTime,jdbcType=TIMESTAMP})
+  </insert>
+    <insert id="insertSelective" parameterType="com.yunji.model.ImFriend">
+        insert into im_friend
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">
+                id,
+            </if>
+            <if test="uuid != null">
+                uuid,
+            </if>
+            <if test="accid != null">
+                accid,
+            </if>
+            <if test="faccid != null">
+                faccid,
+            </if>
+            <if test="type != null">
+                type,
+            </if>
+            <if test="msg != null">
+                msg,
+            </if>
+            <if test="remark != null">
+                remark,
+            </if>
+            <if test="status != null">
+                status,
+            </if>
+            <if test="joinTime != null">
+                join_time,
+            </if>
+            <if test="serverex != null">
+                serverex,
+            </if>
+            <if test="createTime != null">
+                create_time,
+            </if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">
+                #{id,jdbcType=INTEGER},
+            </if>
+            <if test="uuid != null">
+                #{uuid,jdbcType=VARCHAR},
+            </if>
+            <if test="accid != null">
+                #{accid,jdbcType=VARCHAR},
+            </if>
+            <if test="faccid != null">
+                #{faccid,jdbcType=VARCHAR},
+            </if>
+            <if test="type != null">
+                #{type,jdbcType=INTEGER},
+            </if>
+            <if test="msg != null">
+                #{msg,jdbcType=VARCHAR},
+            </if>
+            <if test="remark != null">
+                #{remark,jdbcType=VARCHAR},
+            </if>
+            <if test="status != null">
+                #{status,jdbcType=INTEGER},
+            </if>
+            <if test="joinTime != null">
+                #{joinTime,jdbcType=BIGINT},
+            </if>
+            <if test="serverex != null">
+                #{serverex,jdbcType=VARCHAR},
+            </if>
+            <if test="createTime != null">
+                #{createTime,jdbcType=TIMESTAMP},
+            </if>
+        </trim>
+    </insert>
+    <update id="updateByPrimaryKeySelective" parameterType="com.yunji.model.ImFriend">
+        update im_friend
+        <set>
+            <if test="uuid != null">
+                uuid = #{uuid,jdbcType=VARCHAR},
+            </if>
+            <if test="accid != null">
+                accid = #{accid,jdbcType=VARCHAR},
+            </if>
+            <if test="faccid != null">
+                faccid = #{faccid,jdbcType=VARCHAR},
+            </if>
+            <if test="type != null">
+                type = #{type,jdbcType=INTEGER},
+            </if>
+            <if test="msg != null">
+                msg = #{msg,jdbcType=VARCHAR},
+            </if>
+            <if test="remark != null">
+                remark = #{remark,jdbcType=VARCHAR},
+            </if>
+            <if test="status != null">
+                status = #{status,jdbcType=INTEGER},
+            </if>
+            <if test="joinTime != null">
+                join_time = #{joinTime,jdbcType=BIGINT},
+            </if>
+            <if test="serverex != null">
+                serverex = #{serverex,jdbcType=VARCHAR},
+            </if>
+            <if test="createTime != null">
+                create_time = #{createTime,jdbcType=TIMESTAMP},
+            </if>
+        </set>
+        where id = #{id,jdbcType=INTEGER}
+    </update>
+    <update id="updateByPrimaryKey" parameterType="com.yunji.model.ImFriend">
+    update im_friend
+    set uuid = #{uuid,jdbcType=VARCHAR},
+      accid = #{accid,jdbcType=VARCHAR},
+      faccid = #{faccid,jdbcType=VARCHAR},
+      type = #{type,jdbcType=INTEGER},
+      msg = #{msg,jdbcType=VARCHAR},
+      remark = #{remark,jdbcType=VARCHAR},
+      status = #{status,jdbcType=INTEGER},
+      join_time = #{joinTime,jdbcType=BIGINT},
+      serverex = #{serverex,jdbcType=VARCHAR},
+      create_time = #{createTime,jdbcType=TIMESTAMP}
+    where id = #{id,jdbcType=INTEGER}
+  </update>
+</mapper>

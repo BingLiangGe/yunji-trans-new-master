@@ -1,0 +1,90 @@
+<script type="text/javascript">
+    function doShowPreview(mid) {
+
+        showProcess('<@spring.message "module.common.loading"/>');
+        $.get("/dashboard/message/" + mid,
+            function (data) {
+                hideProcess();
+                var message = data.data;
+                doShowDialog('PreviewDialog');
+                var body = $("#PreviewDialog").find(".modal-body");
+                body.css({"padding":15});
+                body.empty();
+                if (message.format === '0') {
+                    body.text(message.content);
+                    return;
+                }
+                var json = eval('(' + message.content + ')');
+                if (message.format === '1') {
+                    body.append("<img src='/files/chat-space/" + json.image + "'  width='100%'>");
+                }
+                if (message.format === '2') {
+                    var amrName = json.file + '.amr';
+                    body.append("<@spring.message 'module.dashboard.message.format.file'/>: <a  target='_blank'  href='/files/chat-space/" + json.file + "?name=" + amrName + "'>" + amrName + "</a></p>");
+                    body.append("<@spring.message 'module.common.duration'/>: " + json.length + "<@spring.message 'module.common.second'/>");
+                }
+                if (message.format === '3') {
+                    body.append("<@spring.message 'module.common.name'/>: <a  target='_blank'  href='/files/chat-space/" + json.file + "?name=" + json.name + "'>" + json.name + "</a></p>");
+                    body.append("<@spring.message 'module.common.size'/>: " + formatFileSize(json.size));
+
+                }
+                if (message.format === '4') {
+                    body.css({"padding":0});
+                    body.append("<div id = 'mapView' style='height: 300px;'></div></p>");
+                    body.append("<p style='margin-left: 10px;'><@spring.message 'module.common.location'/>: " + json.address + "</p>");
+                    body.append("<p style='margin-left: 10px;'><@spring.message 'module.common.longitude'/>: " + json.longitude + "</p>");
+                    body.append("<p style='margin-left: 10px;'><@spring.message 'module.common.latitude'/>: " + json.latitude + "</p>");
+                    showMapView(json);
+                }
+                if (message.format === '8') {
+                    body.append("<video src='/files/chat-space/" + json.video + "' controls='controls'  style='width: 100%;'></audio>");
+                }
+            });
+
+    }
+
+    $(document).ready(function () {
+        $(".draggable").draggable({
+            handle: ".modal-header",
+            refreshPositions: false
+        });
+    });
+
+    function formatFileSize(value){
+        if(null==value||value===''){
+            return "0 Bytes";
+        }
+        var unitArr = ["Bytes","KB","MB","GB","TB","PB","EB","ZB","YB"];
+        var srcsize = parseFloat(value);
+        var index =Math.floor(Math.log(srcsize)/Math.log(1024));
+        var size =srcsize/Math.pow(1024,index);
+        size=size.toFixed(2);
+        return size+unitArr[index];
+    }
+
+    function showMapView(location){
+        var map = new BMap.Map('mapView');
+        var point = new BMap.Point(location.longitude, location.latitude);
+        map.centerAndZoom(point , 12);
+        map.addOverlay(new BMap.Marker(point));
+        map.addControl(new BMap.ZoomControl({anchor: BMAP_ANCHOR_BOTTOM_RIGHT, offset: new BMap.Size(20, 20)}));
+
+    }
+</script>
+
+<div class="modal fade" id="PreviewDialog" tabindex="-1" role="dialog" style="overflow-y:auto;">
+    <div class="modal-dialog draggable" style="width: 600px;font-size: 16px;" aria-hidden="true">
+        <div class="modal-content">
+            <div class="modal-header" style="cursor: move;">
+                <button type="button" class="close" data-dismiss="modal"
+                        aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+                <h4 class="modal-title">
+                    <@spring.message "module.dashboard.message.preview"/>
+                </h4>
+            </div>
+            <div class="modal-body"></div>
+        </div>
+    </div>
+</div>

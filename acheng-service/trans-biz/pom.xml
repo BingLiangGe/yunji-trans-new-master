@@ -1,0 +1,242 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <parent>
+        <artifactId>acheng-service</artifactId>
+        <groupId>cn.acheng1314</groupId>
+        <version>0.0.1-SNAPSHOT</version>
+    </parent>
+    <modelVersion>4.0.0</modelVersion>
+
+    <artifactId>trans-biz</artifactId>
+    <description>trans服务的实现</description>
+    <packaging>jar</packaging>
+    <dependencies>
+        <dependency>
+            <groupId>cn.acheng1314</groupId>
+            <artifactId>trans-api</artifactId>
+            <version>${acheng.service.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>cn.acheng1314</groupId>
+            <artifactId>common-pay</artifactId>
+            <version>0.0.1-SNAPSHOT</version>
+        </dependency>
+        <dependency>
+            <groupId>cn.acheng1314</groupId>
+            <artifactId>common-web</artifactId>
+            <version>${acheng.common.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>cn.acheng1314</groupId>
+            <artifactId>common-oss-aliyun</artifactId>
+            <version>${acheng.common.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>com.baomidou</groupId>
+            <artifactId>mybatis-plus-boot-starter</artifactId>
+            <version>${mybatis_plus_extension_version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.mybatis</groupId>
+            <artifactId>mybatis-spring</artifactId>
+            <version>${mybatis_spring_version}</version>
+        </dependency>
+        <!--        <dependency>-->
+        <!--            <groupId>com.alibaba</groupId>-->
+        <!--            <artifactId>druid-spring-boot-starter</artifactId>-->
+        <!--            <version>${druid_starter_version}</version>-->
+        <!--        </dependency>-->
+
+        <dependency>
+            <groupId>cn.acheng1314</groupId>
+            <artifactId>common-google</artifactId>
+            <version>${acheng.common.version}</version>
+            <scope>compile</scope>
+        </dependency>
+
+        <dependency>
+            <groupId>cn.acheng1314</groupId>
+            <artifactId>common-opencc4j</artifactId>
+            <version>${acheng.common.version}</version>
+            <scope>compile</scope>
+        </dependency>
+
+        <dependency>
+            <groupId>cn.acheng1314</groupId>
+            <artifactId>common-microsoft</artifactId>
+            <version>${acheng.common.version}</version>
+            <scope>compile</scope>
+        </dependency>
+
+        <dependency>
+            <groupId>cn.acheng1314</groupId>
+            <artifactId>common-wangyou</artifactId>
+            <version>${acheng.common.version}</version>
+            <scope>compile</scope>
+        </dependency>
+
+        <dependency>
+            <groupId>cn.acheng1314</groupId>
+            <artifactId>common-yunji</artifactId>
+            <version>${acheng.common.version}</version>
+            <scope>compile</scope>
+        </dependency>
+
+        <dependency>
+            <groupId>cn.acheng1314</groupId>
+            <artifactId>common-alefen</artifactId>
+            <version>${acheng.common.version}</version>
+            <scope>compile</scope>
+        </dependency>
+        <dependency>
+            <groupId>cn.acheng1314</groupId>
+            <artifactId>common-baidu</artifactId>
+            <version>${acheng.common.version}</version>
+            <scope>compile</scope>
+        </dependency>
+        <dependency>
+            <groupId>cn.acheng1314</groupId>
+            <artifactId>common-youdao</artifactId>
+            <version>${acheng.common.version}</version>
+            <scope>compile</scope>
+        </dependency>
+        <dependency>
+            <groupId>cn.acheng1314</groupId>
+            <artifactId>common-niu</artifactId>
+            <version>${acheng.common.version}</version>
+            <scope>compile</scope>
+        </dependency>
+        <dependency>
+            <groupId>cn.acheng1314</groupId>
+            <artifactId>common-iflytek</artifactId>
+            <version>${acheng.common.version}</version>
+            <scope>compile</scope>
+        </dependency>
+
+        <dependency>
+            <groupId>cn.acheng1314</groupId>
+            <artifactId>common-aliyun</artifactId>
+            <version>${acheng.common.version}</version>
+            <scope>compile</scope>
+        </dependency>
+
+        <dependency>
+            <groupId>cn.acheng1314</groupId>
+            <artifactId>common-data</artifactId>
+            <version>${acheng.common.version}</version>
+            <scope>compile</scope>
+        </dependency>
+        <dependency>
+            <groupId>cn.acheng1314</groupId>
+            <artifactId>common-native</artifactId>
+            <version>${acheng.common.version}</version>
+            <scope>compile</scope>
+        </dependency>
+
+        <dependency>
+            <groupId>cn.acheng1314</groupId>
+            <artifactId>common-native-opus</artifactId>
+            <version>${acheng.common.version}</version>
+        </dependency>
+
+        <dependency>
+            <groupId>cn.acheng1314</groupId>
+            <artifactId>common-netty-ws</artifactId>
+            <version>${acheng.common.version}</version>
+            <scope>compile</scope>
+        </dependency>
+
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+            <exclusions>
+                <exclusion>
+                    <groupId>org.junit.vintage</groupId>
+                    <artifactId>junit-vintage-engine</artifactId>
+                </exclusion>
+            </exclusions>
+        </dependency>
+
+        <dependency>
+            <groupId>cn.acheng1314</groupId>
+            <artifactId>device-api</artifactId>
+            <version>${acheng.service.version}</version>
+        </dependency>
+
+        <dependency>
+            <groupId>cn.acheng1314</groupId>
+            <artifactId>region-api</artifactId>
+            <version>${acheng.service.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.amqp</groupId>
+            <artifactId>spring-rabbit</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>cn.acheng1314</groupId>
+            <artifactId>common-rabbit-mq</artifactId>
+            <version>0.0.1-SNAPSHOT</version>
+            <scope>compile</scope>
+        </dependency>
+        <dependency>
+            <groupId>cn.acheng1314</groupId>
+            <artifactId>voiceActivityDetector</artifactId>
+            <version>0.0.1-SNAPSHOT</version>
+            <scope>compile</scope>
+        </dependency>
+
+        <dependency>
+            <groupId>dom4j</groupId>
+            <artifactId>dom4j</artifactId>
+            <version>1.6.1</version>
+        </dependency>
+        <dependency>
+            <groupId>cn.acheng1314</groupId>
+            <artifactId>multimedia-api</artifactId>
+            <version>0.0.1-SNAPSHOT</version>
+            <scope>compile</scope>
+        </dependency>
+        <dependency>
+            <groupId>cn.acheng1314</groupId>
+            <artifactId>multimedia-api</artifactId>
+            <version>0.0.1-SNAPSHOT</version>
+            <scope>compile</scope>
+        </dependency>
+        <dependency>
+            <groupId>cn.acheng1314</groupId>
+            <artifactId>common-dog</artifactId>
+            <version>0.0.1-SNAPSHOT</version>
+            <scope>compile</scope>
+        </dependency>
+        <dependency>
+            <groupId>cn.acheng1314</groupId>
+            <artifactId>user-api</artifactId>
+            <version>0.0.1-SNAPSHOT</version>
+            <scope>compile</scope>
+        </dependency>
+
+        <dependency>
+            <groupId>cn.acheng1314</groupId>
+            <artifactId>im-api</artifactId>
+            <version>0.0.1-SNAPSHOT</version>
+            <scope>compile</scope>
+        </dependency>
+
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+                <configuration>
+                    <mainClass>cn.acheng1314.trans.TransApplication</mainClass>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+
+</project>

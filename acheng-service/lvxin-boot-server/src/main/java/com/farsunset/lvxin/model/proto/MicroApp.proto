@@ -1,0 +1,12 @@
+syntax = "proto3";
+package com.farsunset.lvxin.model.proto;
+option java_outer_classname="MicroAppProto";
+message Model {
+   int64 id = 1;
+   string code = 2;
+   string name = 3;
+   string url = 4;
+   string color = 5;
+   int32 sort = 6;
+   int64 timestamp = 7;
+}

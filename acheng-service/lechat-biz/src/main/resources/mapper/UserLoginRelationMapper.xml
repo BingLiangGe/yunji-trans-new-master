@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.yunji.mapper.UserLoginRelationMapper">
+    <resultMap id="BaseResultMap" type="com.yunji.model.UserLoginRelation">
+        <id column="id" property="id" jdbcType="INTEGER"/>
+        <result column="login_uuid" property="loginUuid" jdbcType="VARCHAR"/>
+        <result column="member_uid" property="memberUid" jdbcType="VARCHAR"/>
+        <result column="bind_type" property="bindType" jdbcType="INTEGER"/>
+    </resultMap>
+    <sql id="Base_Column_List">
+    id, login_uuid, member_uid, bind_type
+  </sql>
+    <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="java.lang.Integer">
+        select
+        <include refid="Base_Column_List"/>
+        from user_login_relation
+        where id = #{id,jdbcType=INTEGER}
+    </select>
+    <select id="selectByLoginUuid" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from user_login_relation
+        where login_uuid = #{loginUuid,jdbcType=VARCHAR}
+        limit 1
+    </select>
+    <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer">
+    delete from user_login_relation
+    where id = #{id,jdbcType=INTEGER}
+  </delete>
+    <insert id="insert" parameterType="com.yunji.model.UserLoginRelation">
+    insert into user_login_relation (id, login_uuid, member_uid, 
+      bind_type)
+    values (#{id,jdbcType=INTEGER}, #{loginUuid,jdbcType=VARCHAR}, #{memberUid,jdbcType=VARCHAR}, 
+      #{bindType,jdbcType=INTEGER})
+  </insert>
+    <insert id="insertSelective" parameterType="com.yunji.model.UserLoginRelation">
+        insert into user_login_relation
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">
+                id,
+            </if>
+            <if test="loginUuid != null">
+                login_uuid,
+            </if>
+            <if test="memberUid != null">
+                member_uid,
+            </if>
+            <if test="bindType != null">
+                bind_type,
+            </if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">
+                #{id,jdbcType=INTEGER},
+            </if>
+            <if test="loginUuid != null">
+                #{loginUuid,jdbcType=VARCHAR},
+            </if>
+            <if test="memberUid != null">
+                #{memberUid,jdbcType=VARCHAR},
+            </if>
+            <if test="bindType != null">
+                #{bindType,jdbcType=INTEGER},
+            </if>
+        </trim>
+    </insert>
+    <update id="updateByPrimaryKeySelective" parameterType="com.yunji.model.UserLoginRelation">
+        update user_login_relation
+        <set>
+            <if test="loginUuid != null">
+                login_uuid = #{loginUuid,jdbcType=VARCHAR},
+            </if>
+            <if test="memberUid != null">
+                member_uid = #{memberUid,jdbcType=VARCHAR},
+            </if>
+            <if test="bindType != null">
+                bind_type = #{bindType,jdbcType=INTEGER},
+            </if>
+        </set>
+        where id = #{id,jdbcType=INTEGER}
+    </update>
+    <update id="updateByPrimaryKey" parameterType="com.yunji.model.UserLoginRelation">
+    update user_login_relation
+    set login_uuid = #{loginUuid,jdbcType=VARCHAR},
+      member_uid = #{memberUid,jdbcType=VARCHAR},
+      bind_type = #{bindType,jdbcType=INTEGER}
+    where id = #{id,jdbcType=INTEGER}
+  </update>
+</mapper>

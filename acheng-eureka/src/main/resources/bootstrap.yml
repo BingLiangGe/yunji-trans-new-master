@@ -1,0 +1,20 @@
+server:
+  port: 8761
+
+spring:
+  security:
+    user:
+      name: root
+      password: root
+  application:
+    name: acheng-eureka
+  cloud:
+    config:
+      enabled: false
+  profiles:
+    active: dev
+management:
+  endpoints:
+    web:
+      exposure:
+        include: '*'

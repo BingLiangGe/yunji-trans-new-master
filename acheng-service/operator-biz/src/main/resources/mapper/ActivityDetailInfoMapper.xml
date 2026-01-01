@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.acheng1314.operator.mapper.ActivityDetailInfoMapper">
+    <resultMap id="BaseResultMap" type="cn.acheng1314.operator.entity.ActivityDetailInfo">
+        <id column="id" property="id" jdbcType="BIGINT"/>
+        <result column="name" property="name" jdbcType="VARCHAR"/>
+        <result column="expire_type" property="expireType" jdbcType="VARCHAR"/>
+        <result column="expire_time_str" property="expireTimeStr" jdbcType="VARCHAR"/>
+        <result column="begin_time" property="beginTime" jdbcType="TIMESTAMP"/>
+        <result column="end_time" property="endTime" jdbcType="TIMESTAMP"/>
+        <result column="device_is_activate" property="deviceIsActivate" jdbcType="INTEGER"/>
+        <result column="region_id" property="regionId" jdbcType="INTEGER"/>
+        <result column="activity_type" property="activityType" jdbcType="VARCHAR"/>
+        <result column="status" property="status" jdbcType="INTEGER"/>
+        <result column="is_expire" property="isExpire" jdbcType="INTEGER"/>
+        <result column="remark" property="remark" jdbcType="VARCHAR"/>
+        <result column="create_time" property="createTime" jdbcType="TIMESTAMP"/>
+        <result column="update_time" property="updateTime" jdbcType="TIMESTAMP"/>
+    </resultMap>
+    <sql id="Base_Column_List">
+        id, name, expire_type, expire_time_str, begin_time, end_time, device_is_activate, region_id, activity_type, status, is_expire, remark, create_time, update_time
+    </sql>
+
+    <resultMap id="DetailInfoResultMap" type="cn.acheng1314.operator.vo.ActivityDetailInfoRegionVO" extends="BaseResultMap">
+        <result column="device_type_id" property="deviceTypeId" jdbcType="INTEGER"/>
+    </resultMap>
+
+    <select id="selectInfoByRegionIdAndTypeIds" resultMap="DetailInfoResultMap">
+        select
+        ta.id, ta.name, ta.expire_type, ta.expire_time_str,
+        ta.begin_time, ta.end_time, ta.device_is_activate, ta.region_id, ta.activity_type, ta.status,
+        ta.is_expire, ta.remark, ta.create_time, ta.update_time,tt.device_type_id
+        from t_activity_detail_info ta
+        left join t_activity_device_type_rel tt
+            on ta.id = tt.activity_id
+        where ta.region_id=#{regionId,jdbcType=INTEGER}
+            and ta.device_is_activate=0
+            and ta.is_expire=0
+            and tt.device_type_id in
+                <foreach collection="deviceTypeIds" item="deviceTypeId" index="index" open="(" close=")" separator=",">
+                    #{deviceTypeId}
+                </foreach>
+    </select>
+
+
+</mapper>

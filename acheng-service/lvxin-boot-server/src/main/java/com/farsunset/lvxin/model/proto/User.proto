@@ -1,0 +1,22 @@
+syntax = "proto3";
+package com.farsunset.lvxin.model.proto;
+option java_outer_classname="UserProto";
+message Model {
+   int64  id = 1;
+   string account = 2;
+   string password = 3;
+   string name = 4;
+   string telephone = 5;
+   string email = 6;
+   string code = 7;
+   string gender = 8;
+   int32 grade = 9;
+   string feature = 10;
+   string motto = 11;
+   string state = 12;
+   int64 timestamp = 13;
+   bool isCompany = 14;
+   bool canAddAll = 15;
+   string tbSuffix = 16;
+
+}

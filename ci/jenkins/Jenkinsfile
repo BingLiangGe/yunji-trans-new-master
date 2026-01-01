@@ -1,0 +1,82 @@
+pipeline {
+    agent any
+    parameters {
+        string(
+            description: '项目名称(镜像名称)',
+            name: 'CI_DEPLOY_PROJECT',
+            defaultValue: "yj-trans"
+        )
+        choice(
+            description: '请选择部署环境?',
+            name: 'CI_DEPLOY_ENV',
+            choices: ['test', 'prod']
+        )
+        choice(
+            description: '请选择发布/回滚操作?',
+            name: 'CI_DEPLOY_ACTION',
+            choices: ['deploy','rollout']
+        )
+       choice(
+              description: '请选择部署模块?',
+              name: 'CI_DEPLOY_MODULE',
+              choices: ['ALL','lvxin-boot-server','acheng-admin','acheng-app','acheng-device','acheng-im','acheng-lechat','acheng-multimedia','acheng-operator','acheng-push','acheng-region','acheng-system', 'acheng-trans','acheng-user','acheng-gateway','acheng-config' ,'acheng-eureka']
+       )
+        string(
+            description: '请填写部署集群数？',
+            name: 'CI_DEPLOY_REPLICAS',
+            defaultValue: "1"
+        )
+    }
+    environment {
+        // 阿里云镜像仓库
+        ALIYUNCS_REGISTRY_USERNAME = 'dxcyou@163.com'
+        ALIYUNCS_REGISTRY_PASSWORD = 'yj#13715296187$2021'
+        ALIYUNCS_REGISTRY_REGISTRY = 'registry.cn-shenzhen.aliyuncs.com/yj_namespace'
+    }
+    stages {
+        stage('display') {
+            steps {
+                echo "WORKSPACE: $WORKSPACE"
+                echo "Runing ${env.BUILD_ID}"
+                echo "CI_DEPLOY_ENV: ${params.CI_DEPLOY_ENV}"
+                echo "CI_DEPLOY_ACTION: ${params.CI_DEPLOY_ACTION}"
+                echo "CI_DEPLOY_MODULE: ${params.CI_DEPLOY_MODULE}"
+                echo "CI_DEPLOY_PROJECT: ${params.CI_DEPLOY_PROJECT}"
+                echo "CI_DEPLOY_REPLICAS: ${params.CI_DEPLOY_REPLICAS}"
+                echo "ALIYUNCS_REGISTRY_REGISTRY ${ALIYUNCS_REGISTRY_REGISTRY}/${params.CI_DEPLOY_PROJECT}"
+            }
+        }
+        stage('login') {
+            steps {
+                sh '''
+                    docker login -u ${ALIYUNCS_REGISTRY_USERNAME} -p ${ALIYUNCS_REGISTRY_PASSWORD} ${ALIYUNCS_REGISTRY_REGISTRY}
+                '''
+            }
+        }
+        stage('Deploy') {
+            when {
+                allOf {
+                    environment name: 'CI_DEPLOY_ACTION', value: 'deploy'
+                }
+            }
+            steps {
+                sh label: 'rollouting',script: '/bin/bash ci/scripts/build.sh --action=deploy --env=${CI_DEPLOY_ENV} --project=$CI_DEPLOY_PROJECT --module=$CI_DEPLOY_MODULE --replicas=$CI_DEPLOY_REPLICAS --aliyuncs_registry=$ALIYUNCS_REGISTRY_REGISTRY'
+            }
+        }
+        stage('rollout'){
+            when {
+                allOf {
+                    environment name: 'CI_DEPLOY_ACTION', value: 'rollout';
+                }
+            }
+            steps {
+                sh label: 'rollouting',script: '/bin/bash ci/scripts/build.sh --action=rollout --env=${CI_DEPLOY_ENV} --project=$CI_DEPLOY_PROJECT --module=$CI_DEPLOY_MODULE --replicas=$CI_DEPLOY_REPLICAS --aliyuncs_registry=$ALIYUNCS_REGISTRY_REGISTRYG'
+            }
+        }
+    }
+    post {
+        success {
+            cleanWs()
+        }
+    }
+}

@@ -1,0 +1,26 @@
+server:
+  port: 31100
+
+spring:
+  profiles:
+    active: dev
+  application:
+    name: acheng-gateway
+  # 配置中心
+  cloud:
+    config:
+      fail-fast: true
+      name: ${spring.application.name}
+      profile: ${spring.profiles.active}
+      discovery:
+        enabled: true
+        service-id: acheng-config
+    gateway:
+      routes:
+        - id: acheng-system
+          uri: lb://acheng-system
+          predicates:
+            - Path=/acheng-system/**
+
+
+

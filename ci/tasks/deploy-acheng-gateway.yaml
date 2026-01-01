@@ -1,0 +1,72 @@
+# Deployment
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: acheng-gateway
+  namespace: yj-trans
+  labels:
+    app: acheng-gateway
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: acheng-gateway
+  template:
+    metadata:
+      labels:
+        app: acheng-gateway
+    spec:
+      containers:
+        - name: acheng-gateway
+          image: {{IMAGE_acheng-gateway}}
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: ENV_ACTIVE
+              valueFrom:
+                configMapKeyRef:
+                  name: trans-config
+                  key: MAP_ENV_ACTIVE
+            - name: JVM_OPTS
+              valueFrom:
+                configMapKeyRef:
+                  name: trans-config
+                  key: MAP_JVM_OPTS
+            - name: HOST_IP
+              valueFrom:
+                configMapKeyRef:
+                  name: trans-config
+                  key: MAP_DUBBO_HOST_IP
+            - name: TZ
+              value: Asia/Shanghai
+          ports:
+            - containerPort: 31100
+          volumeMounts:
+            - mountPath: /logs
+              name: logs
+      volumes:
+        - name: logs
+          hostPath:
+            path: /mnt/k8s/data/logs
+            type: DirectoryOrCreate
+      dnsPolicy: Default
+
+# Service
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: acheng-gateway-svc
+  namespace: yj-trans
+  labels:
+    service: acheng-gateway-svc
+spec:
+  selector:
+    app: acheng-gateway
+  type: NodePort
+  ports:
+    - name: http
+      protocol: TCP
+      port: 31100
+      nodePort: 31100
+      targetPort: 31100

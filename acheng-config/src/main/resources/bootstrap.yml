@@ -1,0 +1,33 @@
+server:
+  port: 8888
+spring:
+  application:
+    name: acheng-config
+  security:
+    user:
+      password: root
+      name: root
+  profiles:
+    active: native
+  # 配置中心
+  cloud:
+    config:
+      server:
+        native:
+          search-locations: classpath:/config/
+eureka:
+  instance:
+    prefer-ip-address: true
+  client:
+    register-with-eureka: true # 是否注册自己的信息到EurekaServer，默认是true
+    registry-fetch-interval-seconds: 5
+    fetch-registry: true # 是否拉取其它服务的信息，默认是true
+    service-url:
+      defaultZone: http://root:root@localhost:8761/eureka/
+
+# 暴露监控端点
+management:
+  endpoints:
+    web:
+      exposure:
+        include: '*'

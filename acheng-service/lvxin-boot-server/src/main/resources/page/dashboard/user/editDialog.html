@@ -1,0 +1,80 @@
+	<script type="text/javascript">
+	function onUpdatePostRespond(data){
+		hideProcess();
+	    if(data.code == 200){
+	         showSTip('<@spring.message "module.common.save.success"/>');
+	         doHideDialog('EditDialog');
+	         window.location.href=$('#searchForm').attr('action');
+	    }
+	    if(data.code == 404){
+		     showETip("<@spring.message 'module.dashboard.user.add.error.404'/>");
+	    }
+        if(data.code == 403){
+            showHTip("<@spring.message 'module.common.unauthorized'/>");
+        }
+	}
+    function showEditDialog(model)
+    {
+    	$("#updateForm").find("input[name=code]").val(model.code);
+    	$("#updateForm").find("input[name=account]").val(model.account);
+    	$("#updateForm").find("input[name=email]").val(model.email);
+    	$("#updateForm").find("input[name=name]").val(model.name);
+    	$("#updateForm").find("input[name=telephone]").val(model.telephone);
+    	$("#updateForm").find("select[name=gender]").val(model.gender);
+		$("#edit_logo").attr("src","/files/user-icon/"+model.account);
+		$("#edit_banner").css("background-image","url(/files/user-banner/"+model.account+")");
+		doShowDialog('EditDialog');
+    }
+   </script>
+   
+   <div class="modal fade" id="EditDialog" tabindex="-1" role="dialog"
+	aria-labelledby="myModalLabele2">
+	<div class="modal-dialog" style="width: 480px;" aria-hidden="true">
+		<div class="modal-content">
+			<div class="modal-body" style="padding: 0;">
+				<button type="button" class="close" data-dismiss="modal" style="color: white;opacity: 1;right: 5px;font-size: 24px;position: fixed;"
+						aria-label="Close">
+					<span aria-hidden="true">&times;</span>
+				</button>
+	            <div style="width: 100%;height:220px;text-align: center;background-size: cover;" id="edit_banner">
+					<img id="edit_logo"  onerror='onUserIconError(this)' width="80px" height="80px" style="box-shadow:0 0 5px 1px #c1d2ea;margin-top: 70px;"/>
+				</div>
+
+				<form id="updateForm" class="smart-form" method="patch" onsuccess ="onUpdatePostRespond"  action = "/dashboard/user" loading="<@spring.message 'module.common.saveing'/>" style="padding: 15px;">
+								<input type="hidden"  name="account" />
+								<div class="input-group" style="margin-bottom:20px;margin-top: 10px;">
+									<span class="input-group-addon" style="padding: 6px 8px;"><font color="red">*</font><@spring.message 'module.common.name'/></span>
+									<input type="text" class="form-control" name="name" required="required"
+										maxlength="32" style="height:45px;" />
+								</div>
+								<div class="input-group" style="margin-bottom:20px;">
+									<span class="input-group-addon" style="padding: 6px 8px;"><font color="red">*</font><@spring.message 'module.dashboard.user.gender'/></span>
+									<select name="gender" required="required" class="form-control"  style="height:45px;">
+									 <option value="0" ><@spring.message 'module.dashboard.user.gender.0'/></option>
+									 <option value="1" ><@spring.message 'module.dashboard.user.gender.1'/></option>
+									</select>
+								</div>
+								<div class="input-group" style="margin-bottom:20px;">
+									<span class="input-group-addon" style="padding: 6px 9px;">&nbsp;<@spring.message 'module.dashboard.user.org'/></span>
+									<input type="text" class="form-control" name="code"
+									    placeholder="<@spring.message 'module.dashboard.user.save.org.hint'/>"
+										maxlength="32" style="height:45px;" />
+								</div>
+								<div class="input-group" style="margin-bottom:20px;">
+									<span class="input-group-addon" style="padding: 6px 9px;">&nbsp;<@spring.message 'module.dashboard.user.telephone'/></span>
+									<input type="text" class="form-control" name="telephone"
+									    placeholder="<@spring.message 'module.dashboard.user.save.telephone.hint'/>"
+										maxlength="12" style="height:45px;" />
+								</div>
+								<div class="input-group" style="margin-bottom:20px;">
+									<span class="input-group-addon" style="padding: 6px 9px;">&nbsp;<@spring.message 'module.dashboard.user.email'/></span>
+									<input type="text" class="form-control" name="email" maxlength="64" style="height:45px;" />
+								</div>
+							</form>
+						</div>
+						<div class="panel-footer" style="padding:5px 10px;text-align: center;">
+						     <a type="button" class="btn btn-success btn-lg" onclick="$('#updateForm').submit()"  style="width: 200px;"><@spring.message 'module.common.save'/></a>
+						</div>
+					</div>
+					</div>
+					</div>

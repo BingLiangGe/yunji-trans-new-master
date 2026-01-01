@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.acheng1314.im.mapper.UserGroupShipMapper">
+
+    <select id="countGroups" resultType="cn.acheng1314.im.vo.GroupListVO">
+        select group_id as groupId, count(*) as number from t_im_user_group_ship
+        where
+        group_id in
+        <foreach collection="groupList" item="empId" separator="," open="(" close=")">
+            #{empId}
+        </foreach>
+        group by group_id
+    </select>
+
+</mapper>

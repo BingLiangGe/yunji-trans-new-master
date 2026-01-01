@@ -1,0 +1,6 @@
+org.springframework.boot.autoconfigure.EnableAutoConfiguration=\
+    cn.acheng1314.data.redis.RedisConfig,\
+    cn.acheng1314.data.utils.RedisUtil,\
+    cn.acheng1314.data.cache.RedisCacheAutoConfiguration,\
+    cn.acheng1314.data.cache.RedisCacheManagerConfig,\
+    cn.acheng1314.data.utils.DistributedRedisLock

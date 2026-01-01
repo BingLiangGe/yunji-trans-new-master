@@ -1,0 +1,47 @@
+#security
+yunji:
+  security:
+    oauth2:
+      clients:
+        -
+          clientId: acheng-app
+          clientSecret: acheng-app
+          accessTokenValidateSeconds: 0
+          refreshTokenValidateSeconds: 2592000
+          scopes:
+            - app
+      tokenStore: redis
+    code:
+      sms:
+        url: /user/register
+    social:
+      weixin:
+        app-id: wx900cedc440707ce3
+        app-secret: 7d349474f86d7b950fb225d2243930a2
+
+debug: true
+
+spring:
+  datasource:
+    url: jdbc:mysql://${MYSQL-HOST:192.168.0.150}:${MYSQL-PORT:3306}/${MYSQL-DB:trans}?characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=false&useJDBCCompliantTimezoneShift=true&useLegacyDatetimeCode=false&serverTimezone=GMT%2B8&allowMultiQueries=true
+    type: com.zaxxer.hikari.HikariDataSource
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: root
+    password: 123456
+    hikari:
+      max-lifetime: 90000
+      auto-commit: true
+      pool-name: acheng-hikar
+      idle-timeout: 60000
+      connection-test-query: select 1
+      maximum-pool-size: 10
+      connection-timeout: 30000
+
+logging:
+  level:
+    root: info
+    org.springframework.web: trace
+    cn.acheng1314.app: debug
+
+swagger:
+  title: app包装服务 API

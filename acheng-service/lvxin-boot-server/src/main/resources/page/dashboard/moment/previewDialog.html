@@ -1,0 +1,86 @@
+<script type="text/javascript">
+function  showPreviewDialog(id)
+{
+   $("#acontent").empty();
+   $("#aimage").empty();
+   showProcess('<@spring.message "module.common.loading"/>');
+   $.get("/dashboard/moment/"+id,function(data){
+         doShowDialog('previewDialog');
+         hideProcess();
+         var moment = data.data;
+         $("#auther_icon").attr("src","/files/user-icon/"+moment.account);
+         var json = eval('(' + moment.content + ')');
+         $("#acontent").text(moment.text);
+         
+         if(moment.type == 1){
+              $("#aimage").append("<a href='"+json.link+"' width='95%' style='display: block;background:#E8E8E8;padding:20px;text-decoration:none;' target='_blank'>"+json.title+"</a>");
+              return;
+         }
+         if(moment.type == 2){
+              $("#aimage").append("<video src='/files/moment-space/"+json.video+"' controls='controls'  style='width: 100%;'></video>");
+              return;
+         }
+         if(moment.type == 0){
+             $("#aimage").append("<img  onerror='onImageError(this)' src='/files/moment-space/"+json.image+"'/ width='100%'>");
+         }
+         if(moment.type == 4){
+			 for(var i = 0;i<json.length;i++){
+			       if(json.length > 2){
+			           var left = i % 3 == 0 ? 0 : 5;
+			           $("#aimage").append("<img  onerror='onImageError(this)' src='/files/moment-space/"+json[i].image+"'/ width='206px' style='margin-left:"+left+"px;margin-top: 5px;'>");
+			       }else{
+			              var left = i % 2 == 0 ? 0 : 8;
+			           $("#aimage").append("<img  onerror='onImageError(this)' src='/files/moment-space/"+json[i].image+"'/ width='310' style='margin-left:"+left+"px;margin-top: 5px;'>");
+			              
+			       }      
+			 }
+		 }
+        
+	});
+
+}
+
+function onUserIconError(obj){
+	obj.src="/resource/image/icon_head_default.png";
+}
+  
+function onImageError(obj) {
+	$(obj).removeAttr("src");
+}
+  
+$(document).ready(function(){ 
+    $(".draggable").draggable({   
+		    handle: ".modal-header",   
+		    refreshPositions: false  
+    }); 
+});
+</script>
+   
+	<div class="modal fade" id="previewDialog"  tabindex="-1" role="dialog" style="overflow-y:auto;">
+	<div class="modal-dialog draggable" style="width: 640px;"  aria-hidden="true">
+		<div class="modal-content">
+			<div class="modal-header" style="cursor: move;">
+				<button type="button" class="close" data-dismiss="modal"
+					aria-label="Close">
+					<span aria-hidden="true">&times;</span>
+				</button>
+				<h4 class="modal-title">
+					<@spring.message "module.common.preview"/>  
+				</h4>
+			</div>
+			<div class="modal-body" style="padding: 0px;overflow-y: auto;width: 100%;min-height: 600px;" >
+				<img src="/resource/image/circle_banner.jpg" width="100%" style="margin-top: -20px;" />
+				<img id="auther_icon"
+					onerror='onUserIconError(this)'
+					src="/resource/image/icon_head_default.png"
+					 width="80px" height="80px"
+					style="margin-left: 540px;margin-top: -40px;background-color: white;padding: 1px;box-shadow: 0 3px 10px rgba(0,0,0,.4);" />
+				<div id="acontent" style="padding: 10px; margin-top: 50px;"></div>
+				<div id="aimage" style="padding: 5px; margin-top: 10px;"></div>
+			</div>
+		</div>
+     </div>
+  </div>
+</div>
+     
+     

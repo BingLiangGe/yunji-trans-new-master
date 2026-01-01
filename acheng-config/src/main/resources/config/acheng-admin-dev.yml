@@ -1,0 +1,25 @@
+# spring security 配置
+yunji:
+  security:
+    oauth2:
+      clients:
+        -
+          clientId: acheng-admin
+          clientSecret: acheng-admin
+          accessTokenValidateSeconds: 1800
+          refreshTokenValidateSeconds: 2592000
+          scopes:
+            - admin
+      tokenStore: redis
+
+debug: true
+
+logging:
+  level:
+    root: info
+    org.springframework.web: info
+    org.springframework.security: info
+    cn.acheng1314.admin: info
+
+swagger:
+  title: 后台管理包装服务 API

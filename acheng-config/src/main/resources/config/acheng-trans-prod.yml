@@ -1,0 +1,121 @@
+## spring security 配置
+#security:
+#  oauth2:
+#    client:
+#      client-id: acheng-system
+#      client-secret: acheng-system
+#      scope: server
+#      # 默认放行url,子模块重写时application-dev.yml中的公共配置会被覆盖,所以要把公共配置中的放行url再写一次
+#      ignore-urls:
+#        - /actuator/**
+#        - /v2/api-docs
+#        - /sys/**
+
+debug: true
+
+spring:
+  datasource:
+    url: jdbc:mysql://yunji-db1.mysql.rds.aliyuncs.com:13306/p_yj_trans?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=true&serverTimezone=GMT%2B8
+    username: p_yj_trans
+    password: p_yj_trans@trRYMDZxSansj61N
+    type: com.zaxxer.hikari.HikariDataSource
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      max-lifetime: 90000
+      auto-commit: true
+      pool-name: acheng-hikar
+      idle-timeout: 60000
+      connection-test-query: select 1
+      maximum-pool-size: 10
+      connection-timeout: 30000
+      #    validation-query: select 1
+      #    testWhileIdle: true
+      #    testOnBorrow: false
+      #    testOnReturn: false
+      #    maxWait: 60000
+      #    timeBetweenEvictionRunsMillis: 30000
+      #    initialSize: 5
+      #    minIdle: 5
+      #    maxActive: 10
+  #    druid:
+  #      # 连接池的配置信息
+  #      # 初始化大小，最小，最大
+  #      initial-size: 5
+  #      min-idle: 5
+  #      maxActive: 20
+  #      # 配置获取连接等待超时的时间
+  #      maxWait: 60000
+  #      # 配置间隔多久才进行一次检测，检测需要关闭的空闲连接，单位是毫秒
+  #      timeBetweenEvictionRunsMillis: 60000
+  #      # 配置一个连接在池中最小生存的时间，单位是毫秒
+  #      minEvictableIdleTimeMillis: 300000
+  #      validationQuery: SELECT 1 = 1
+  #      testWhileIdle: true
+  #      testOnBorrow: false
+  #      testOnReturn: false
+  #      # 打开PSCache，并且指定每个连接上PSCache的大小
+  #      poolPreparedStatements: true
+  #      maxPoolPreparedStatementPerConnectionSize: 20
+  #      # 配置监控统计拦截的filters，去掉后监控界面sql无法统计，'wall'用于防火墙
+  #      # DruidFilterConfiguration
+  #      filter:
+  #        slf4j:
+  #          enabled: true
+  #        wall:
+  #          enabled: true
+  #        stat:
+  #          enabled: true
+  #      # 通过connectProperties属性来打开mergeSql功能；慢SQL记录
+  #      connectionProperties: druid.stat.mergeSql\=true;druid.stat.slowSqlMillis\=5000
+  #      # 配置DruidStatFilter
+  #      web-stat-filter:
+  #        enabled: true
+  #        url-pattern: "/*"
+  #        exclusions: "*.js,*.gif,*.jpg,*.bmp,*.png,*.css,*.ico,/druid/*"
+  #      # 配置DruidStatViewServlet
+  #      stat-view-servlet:
+  #        url-pattern: "/druid/*"
+  #        # IP白名单(没有配置或者为空，则允许所有访问)
+  #        # allow: 127.0.0.1,192.168.46.120
+  #        # IP黑名单 (存在共同时，deny优先于allow)
+  #        # deny: 192.168.46.121
+  #        #  禁用HTML页面上的“Reset All”功能
+  #        reset-enable: false
+  #        # 登录名
+  #        login-username: admin
+  #        # 登录密码
+  #        login-password: 123456
+  #        enabled: on
+
+logging:
+  level:
+    root: info
+    org.springframework.web: trace
+    cn.acheng1314.trans.mapper: debug
+
+swagger:
+  title: 翻译服务 API
+
+rsakey:
+  publickey: MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQC18VVqpka+pgi+i6guTo/diA+ioRp11rYbU99RY8kbGEd6mRzsmnYsjVYSEq/JRqA5BWn84Q64yrxJgaubAWNXS/ZyrFwAUBsCfjx8vhzOqm/xo3WEWsGLAbxUgNHFca/kxqk/0u/NmagWJjAdaWUA7z21tN4CvoNt//8oaMq3wQIDAQAB
+  privatekey: MIICdgIBADANBgkqhkiG9w0BAQEFAASCAmAwggJcAgEAAoGBALXxVWqmRr6mCL6LqC5Oj92ID6KhGnXWthtT31FjyRsYR3qZHOyadiyNVhISr8lGoDkFafzhDrjKvEmBq5sBY1dL9nKsXABQGwJ+PHy+HM6qb/GjdYRawYsBvFSA0cVxr+TGqT/S782ZqBYmMB1pZQDvPbW03gK+g23//yhoyrfBAgMBAAECgYBES0pctf1oIrq1i4admy+1YBU+XmqoQOgqadkxm9spKHvsMP0CcxhYsNTWA92oF7KctMOMAI6eHrt+fAYGMQcwYzFuUhMURUm1XV/oCutdzd2eljXvqwXjiYCqHep5VffPEPabAKfwoabG/+x3QFAaXstLQ9enBQuysv2Ds0BqAQJBAOSOoWICpm9q3ZULY/PZ+wugD2QlYfvOB1KRPgiFsfAkR0ln2pWiSho05lEQfQFPDzgDxKMocwh6cH7wgZjtwykCQQDLyd9oI4EV6Dp7k8cB1oIaknsO5YKu+1rlp5hbnFbE4mUJT0HdcvazvQZNouxy/5rP5KuQDjHrnwNYbZKS4TrZAkBFgUJ+pcOrelosKyyYSZ/YpzJHCD9F7h+38kdlHBNCriWnoxeMDbBvS8sGt/br4PkF1c+EtpZU67cuQ0GGGjgRAkBIsowq5zd+bCiouu/sPOyOtCCIEOHMsEgd0uqsC5p8g9LNPmPdrsxJFC5ydaNp5rsAXK/DJP0z87bKzdPS59wJAkEA0WHSA62vXj48cewAiLqxgouYeNJzu7WQGGRwDmSyRpKTeMtphlNCB9o4kdQrMgS2O7qJ0F/XFzSW2OovJdCZ3g==
+
+yunji:
+  keepAliveTime: 10
+  corePoolSize: 20
+  maximumPoolSize: 30
+  wsUrl: ws://rtrans.yunjivip.cn
+  authUrl: http://rtrans.yunjivip.cn/api/auth
+  appId: 11a5734f74aeaeb0c9
+  secretKey: 9f0c146dc972ac6863139a7baf80929d
+
+meeting:
+    callbackurl: http://meetingapi.yunjivip.cn/acheng-meeting/transDoc/callBack
+
+dog:
+  appKey: 1606295729099
+  privateKey: b1c182faa8e370e87087e3c06f36398b628a17f9
+
+region:
+  regionId: 57
+  deviceTag: 18711620661

@@ -1,0 +1,229 @@
+<script type="text/javascript">
+function onUpdateBaseRespond(data){
+	hideProcess();
+	if(data.code == 403){
+		showHTip("<@spring.message 'module.common.unauthorized'/>");
+		return ;
+	}
+    showSTip('<@spring.message "module.common.save.success"/>');
+}
+
+function onUpdateApiRespond(data){
+	hideProcess();
+	if(data.code == 403){
+		showHTip("<@spring.message 'module.common.unauthorized'/>");
+		return ;
+	}
+	showSTip('<@spring.message "module.common.save.success"/>');
+}
+
+	  
+function showConfigureDialog(account){
+	 showProcess('<@spring.message "module.common.loading"/>');
+	 $("#updateBaseForm").find("input[name=account]").val(account);
+	 $("#updateApiForm").find("input[name=account]").val(account);
+	 $("#logoForm").find("input[name=account]").val(account);
+     $.get("/dashboard/microserver/"+account,function(data){
+    	 hideProcess();
+    	 $("#updateBaseForm").find("input[name=name]").val(data.data.name);
+    	 $("#updateBaseForm").find("textarea[name=description]").val(data.data.description);
+    	 $("#updateBaseForm").find("input[name=website]").val(data.data.website);
+    	 $("#updateBaseForm").find("textarea[name=greet]").val(data.data.greet);
+    	 $("#updateApiForm").find("input[name=url]").val(data.data.url);
+	      
+      });
+     
+	 onActionBarClick(0);
+	 $(".actionbar").removeClass("active");
+	 $("#bar_basic").addClass("active");
+	 doShowDialog('configureDialog');
+	 $("#logoImage").attr("src","/files/microserver-icon/"+account);
+}
+  
+function onActionBarClick(index)
+{
+  
+      $('.config-view').hide();
+      $("#configureDialog").find('.modal-footer').hide();
+      if(index==0){
+        
+        $('.baseinfo').show();
+        $('#doSaveBasicButtonView').show();
+        
+      }
+      if(index==1){
+        
+        $(".apiinfo").show();
+        $('#doSaveAPIURLButtonView').show();
+        
+      }
+      if(index==2){
+        
+        $(".logoview").show();
+        $('#doSaveLogoButtonView').show();
+        
+      }
+      
+  }
+  
+function doSetLogo(){
+     var filename = $("#logoFile").val();
+     if(!isImageFile(filename)){
+        showETip("<@spring.message 'module.dashboard.microserver.error.image'/>");
+        return;
+     }
+     showProcess('<@spring.message "module.common.saveing"/>');
+     $("#logoForm").submit();
+}
+  
+function  onFileUploadFinished(code){
+    hideProcess();
+	if(code == 403){
+		showHTip("<@spring.message 'module.common.unauthorized'/>");
+		return ;
+	}
+    if(code == 200){
+		var account = $("#logoForm").find("input[name=account]").val();
+		showSTip('<@spring.message "module.common.save.success"/>');
+        $("#logoImage").attr("src","/files/microserver-icon/"+account+"?r="+Math.random());
+    }
+    if(code == 400){
+        showETip("<@spring.message 'module.dashboard.microserver.error.400'/>");
+    }
+    if(code == 413){
+        showETip("<@spring.message 'module.dashboard.microserver.error.413'/>");
+    }
+  }
+  
+$(document).ready(function(){ 
+        $("#logoFile").change(function (){
+          $("#filePath").val($(this).val());
+        });
+});
+
+</script>
+
+
+
+<div class="modal fade" id="configureDialog" tabindex="-1" role="dialog"
+	aria-labelledby="aeafefeafa">
+	<div class="modal-dialog" style="width: 640px;" aria-hidden="true">
+		<div class="modal-content">
+			<div class="modal-header">
+				<button type="button" class="close" data-dismiss="modal"
+					aria-label="Close">
+					<span aria-hidden="true">&times;</span>
+				</button>
+				<h4 class="modal-title" id="aeafefeafa">
+					<@spring.message 'module.dashboard.microserver.title.config'/>
+				</h4>
+			</div>
+			<div class="modal-body" style="text-align: center;">
+
+                <div class="page-header" style= "margin: 0px;">
+				    <div class="btn-group" data-toggle="buttons">
+					  <label id="bar_basic" onclick="onActionBarClick(0)" style="padding: 10px 20px;outline:none;" class="actionbar btn btn-primary bar-button active" >
+					    <input type="radio" name="options" id="option1" autocomplete="off" checked/><@spring.message 'module.dashboard.microserver.baseinfo'/>
+					  </label>
+					  <label id="bar_api" onclick="onActionBarClick(1)" style="padding: 10px 20px;outline:none;" class="actionbar btn btn-primary bar-button" >
+					    <input type="radio" name="options" id="option2" autocomplete="off"/><@spring.message 'module.dashboard.microserver.apiinfo'/>
+					  </label>
+					  <label id="bar_logo" onclick="onActionBarClick(2)" style="padding: 10px 20px;outline:none;" class="actionbar btn btn-primary bar-button" >
+					    <input type="radio" name="options" id="option3" autocomplete="off"/><@spring.message 'module.dashboard.microserver.logoinfo'/>
+					  </label>
+				    </div>
+				</div>
+				<div style="text-align: center; margin: 50px auto;" class="config-view baseinfo">
+
+                    <form id="updateBaseForm" class="smart-form" onsuccess ="onUpdateBaseRespond" method="patch"  action = "/dashboard/microserver/base" loading="<@spring.message 'module.common.saveing'/>">
+                    <input name="account" type="hidden"/> 
+                    <div class="input-group" style="margin: 0 auto;">
+						<span class="input-group-addon" style="padding:0px;width: 60px;"><font color="red">*</font><@spring.message 'module.common.name'/></span>
+						<input type="text" required="required" name="name" class="form-control" maxlength="16" style="display: inline; width: 500px;height: 40px;" />
+					</div>
+					
+					<div class="input-group"  style="margin: 20px auto;">
+						<span class="input-group-addon" style="padding:0px;width: 60px;"><font color="red">*</font><@spring.message 'module.dashboard.microserver.summary'/></span>
+                        <textarea rows="5" required="required" class="form-control" cols="30" style="display: inline; width: 500px; height: 150px; padding: 5px;"
+							name="description">
+						</textarea>					
+					</div>
+					
+					<div class="input-group"   style="margin: 20px auto;">
+						<span class="input-group-addon" style="padding:0px;width: 60px;"><@spring.message 'module.dashboard.microserver.welcome.message'/></span>
+                        <textarea rows="5" class="form-control" cols="30" style="display: inline; width: 500px; height: 80px; padding: 5px;"
+							name="greet">
+						</textarea>					
+					</div>
+					
+					<div class="input-group"   style="margin: 20px auto;">
+						<span class="input-group-addon" style="padding:0px;width: 60px;"><@spring.message 'module.common.homepage'/></span>
+						<input type="text" name="website" class="form-control"  maxlength="200" style="display: inline; width: 500px;height: 40px;" />
+					</div>
+                    </form>
+				</div>
+				<div style="text-align: center; margin: 100px auto; display: none;" class="config-view apiinfo">
+				    <form id="updateApiForm" class="smart-form" onsuccess ="onUpdateApiRespond"  method="patch" action = "/dashboard/microserver/url" loading="<@spring.message 'module.common.saveing'/>">
+					<input name="account" type="hidden"/> 
+					<div class="input-group">
+						<span class="input-group-addon" ><font color="red">*</font><@spring.message 'module.dashboard.microserver.api.path'/></span>
+						<input type="text" class="form-control" name="url" required="required"
+							maxlength="200" style="width: 520px;height:40px;" />
+					</div>
+					<div class="alert alert-info" role="alert" style="margin-top: 50px;">
+						<@spring.message 'module.dashboard.microserver.api.hint'/>
+					</div>
+					 </form>
+				</div>
+				
+				
+				<div style="text-align: center; margin: 50px auto; display: none;"
+					class="config-view logoview">
+                    <form id="logoForm" enctype="multipart/form-data" action="/dashboard/microserver/logo" method="post" target="logoIframe">
+                   	<input name="account" type="hidden"/>
+
+					 <a href="#" class="thumbnail" style="width:120px;height:120px;margin: 0 auto;">
+					       <img  id="logoImage" style="width:100%;height:100%;background:#eeeeee"/>
+					 </a>
+					 
+					<div style="margin: 50px auto;">
+					    <input type="file" name = "file" id="logoFile" style="display:none;" />
+						<input class="form-control" id="filePath" disabled="disabled" type="text" style="height:40px;width:450px;display:inline;">  
+						<button type="button" class="btn btn-primary"  style="border-top-left-radius: 0; border-bottom-left-radius: 0;padding: 5px;height: 40px;margin-top: -4px;margin-left: -20px;" onclick="$('input[id=logoFile]').click();">
+							<span class="glyphicon glyphicon-picture" ></span> 	<@spring.message 'module.dashboard.microserver.choose.image'/>
+						</button>
+					</div>
+					<div style="margin: 0 auto;width: 500px;">
+						<@spring.message 'module.dashboard.microserver.logo.hint'/>
+					</div> 
+					</form>
+					<iframe style="display: none;" id="logoIframe" name ="logoIframe"></iframe>
+				</div>
+				
+			</div>
+			 
+			<div class="modal-footer"
+				style="padding: 5px 10px; text-align: center; position: absolute; bottom: 0px; width: 100%;"
+				id="doSaveAPIURLButtonView">
+				<a type="button" class="btn btn-success btn-lg"
+					onclick="$('#updateApiForm').submit()" style="width: 200px;"><@spring.message 'module.common.save'/></a>
+			</div>
+
+
+			<div class="modal-footer"
+				style="padding: 5px 10px; text-align: center; display: none;"
+				id="doSaveBasicButtonView">
+				<a type="button" class="btn btn-success btn-lg"
+					onclick="$('#updateBaseForm').submit()" style="width: 200px;"><@spring.message 'module.common.save'/></a>
+			</div>
+			
+			<div class="modal-footer"
+				style="padding: 5px 10px; text-align: center; display: none;"
+				id="doSaveLogoButtonView">
+				<a type="button" class="btn btn-success btn-lg"
+					onclick="doSetLogo()" style="width: 200px;"><@spring.message 'module.common.save'/></a>
+			</div>
+			
+		</div>
+	</div>
+</div>

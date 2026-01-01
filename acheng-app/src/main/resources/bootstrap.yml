@@ -1,0 +1,30 @@
+server:
+  port: 4600
+
+spring:
+  profiles:
+    active: dev
+  application:
+    name: acheng-app
+  # 配置中心
+  cloud:
+    config:
+      fail-fast: true
+      name: ${spring.application.name}
+      profile: ${spring.profiles.active}
+      discovery:
+        enabled: true
+        service-id: acheng-config
+  autoconfigure:
+    exclude: org.springframework.cloud.gateway.config.GatewayAutoConfiguration,org.springframework.cloud.gateway.config.GatewayClassPathWarningAutoConfiguration
+  servlet:
+    multipart:
+      maxFileSize: "30MB"
+      maxRequestSize: "50MB"
+
+
+logging:
+  level:
+    root: info
+    org.springframework.web: trace
+    cn.acheng1314.springboot2.mapper: debug

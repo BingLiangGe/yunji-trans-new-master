@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="cn.acheng1314.device.mapper.DeviceCloudFileMapper">
+
+    <select id="saveByVersion">
+        insert into t_device_cloud_file
+        (id, device_tag, name, text, voice_url, text_url, business_type, size, time, from_id, to_id, async_folder,
+        file_type, async_type, async_file_key, task_no, is_del, version)
+        values
+        <foreach collection="list" item="item" index="index" separator=",">
+            (#{item.id}, #{item.deviceTag}, #{item.name}, #{item.text}, #{item.voiceUrl}, #{item.textUrl},
+            #{item.businessType},
+            #{item.size}, #{item.time}, #{item.fromId}, #{item.toId}, #{item.asyncFolder}, #{item.fileType},
+            #{item.asyncType}, #{item.asyncFileKey}, #{item.asyncType}, #{item.taskNo}, #{item.asyncType},
+            #{item.isDel}, ( select b.maxVersion from (SELECT MAX( a.version )+#{index}+ 1 maxVersion FROM
+            t_device_cloud_file a ) b ))
+        </foreach>
+    </select>
+</mapper>

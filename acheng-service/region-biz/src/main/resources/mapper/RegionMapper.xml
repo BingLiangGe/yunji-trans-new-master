@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="cn.acheng1314.region.mapper.RegionMapper">
+
+    <resultMap id="result" type="cn.acheng1314.region.vo.RegionVO">
+        <id property="id" column="id"/>
+        <result property="regionName" column="name"/>
+        <result property="serviceProviderName" column="tspName"/>
+        <result property="remark" column="remark"/>
+        <result property="isCompany" column="is_company"/>
+        <result property="channels" column="channels"/>
+    </resultMap>
+
+
+    <select id="selectRegionPage" resultMap="result">
+        SELECT
+        tr.id,
+        tr.`name`,
+        tsp.`name` AS tspName,
+        tr.remark,
+        tr.is_company,
+        tr.channels
+        FROM
+        t_region tr
+        LEFT JOIN t_service_provider tsp ON tr.service_provider_id = tsp.id
+        <where>
+            <if test="dto.name != null and dto.name != ''">
+                tr.`name` LIKE '%${dto.name}%'
+            </if>
+            <if test="dto.serviceProviderId != null">
+                AND tsp.id = #{dto.serviceProviderId}
+            </if>
+            <if test="dto.isCompany != null">
+                AND tr.is_company = #{dto.isCompany}
+            </if>
+        </where>
+    </select>
+</mapper>

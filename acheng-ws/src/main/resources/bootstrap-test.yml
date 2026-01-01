@@ -1,0 +1,33 @@
+server:
+  port: 5600
+
+spring:
+  application:
+    name: acheng-ws
+  jackson:
+    time-zone: GMT+8
+    date-format: yyyy-MM-dd HH:mm:ss
+  # 配置中心
+  cloud:
+    config:
+      fail-fast: true
+      name: ${spring.application.name}
+      profile: ${spring.profiles.active}
+      discovery:
+        enabled: true
+        service-id: acheng-config
+  autoconfigure:
+    exclude: org.springframework.cloud.gateway.config.GatewayAutoConfiguration,org.springframework.cloud.gateway.config.GatewayClassPathWarningAutoConfiguration
+  profiles:
+    active: test
+  servlet:
+    multipart:
+      maxFileSize: "30MB"
+      maxRequestSize: "50MB"
+# 注册中心配置
+eureka:
+  instance:
+    prefer-ip-address: true
+  client:
+    service-url:
+      defaultZone: http://root:root@${EUREKA-HOST:localhost}:${EUREKA-PORT:8761}/eureka/

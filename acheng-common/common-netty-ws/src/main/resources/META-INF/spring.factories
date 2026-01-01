@@ -1,0 +1,3 @@
+org.springframework.boot.autoconfigure.EnableAutoConfiguration=\
+    cn.acheng1314.netty.autoconfigure.NettyWebSocketAutoConfigure,\
+    cn.acheng1314.netty.autoconfigure.RsaConfigAutoConfigure

@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.acheng1314.user.mapper.CloudManagerUserMapper">
+
+    <select id="queryList" resultType="cn.acheng1314.user.entity.CloudManagerUser">
+        SELECT u.user_account, u.username, u.create_time, u.sex, u.state
+        FROM t_cloud_manager_user as u
+        LEFT JOIN t_cloud_manager_device_match as m on u.id = m.manager_user_id
+        LEFT JOIN t_device as d on m.device_tag = d.tag
+        <where>
+            <if test="dto.regionId != null">
+                and d.region = #{dto.regionId}
+            </if>
+            <if test="dto.deviceTypeId != null">
+                and d.device_type_id = #{dto.deviceTypeId}
+            </if>
+            <if test="dto.deviceTag != null and dto.deviceTag != ''">
+                and d.tag = #{dto.deviceTag}
+            </if>
+            <if test="dto.startDate != null and dto.endDate != null">
+                and <![CDATA[ u.create_time >= #{dto.startDate} and u.create_time <= #{dto.endDate} ]]>
+            </if>
+            <if test="dto.deviceActivityState != null">
+                and d.active_status = #{dto.deviceActivityState }
+            </if>
+            <if test="dto.userState != null">
+                and u.state = #{dto.userState }
+            </if>
+        </where>
+        order by u.create_time desc, u.state
+        limit #{startPageSize}, #{endPageSize}
+    </select>
+
+    <select id="queryListCount" resultType="java.lang.Long">
+        SELECT count(*) FROM t_cloud_manager_user as u
+        LEFT JOIN t_cloud_manager_device_match as m on u.id = m.manager_user_id
+        LEFT JOIN t_device as d on m.device_tag = d.tag
+        <where>
+            <if test="dto.regionId != null">
+                and d.region = #{dto.regionId}
+            </if>
+            <if test="dto.deviceTypeId != null">
+                and d.device_type_id = #{dto.deviceTypeId}
+            </if>
+            <if test="dto.deviceTag != null and dto.deviceTag != ''">
+                and d.tag = #{dto.deviceTag}
+            </if>
+            <if test="dto.startDate != null and dto.endDate != null">
+                and <![CDATA[ u.create_time >= #{dto.startDate} and u.create_time <= #{dto.endDate} ]]>
+            </if>
+            <if test="dto.deviceActivityState != null">
+                and d.active_status = #{dto.deviceActivityState }
+            </if>
+            <if test="dto.userState != null">
+                and u.state = #{dto.userState }
+            </if>
+        </where>
+    </select>
+
+</mapper>

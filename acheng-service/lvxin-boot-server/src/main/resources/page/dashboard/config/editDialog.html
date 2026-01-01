@@ -1,0 +1,63 @@
+<script type="text/javascript">
+function showEditDialog(id)
+{
+	 $("#updateForm").find("input[name=id]").val(id);
+	 showProcess('<@spring.message "module.common.loading"/>');
+     $.get("/dashboard/config/"+id,function(data){
+ 		hideProcess();
+ 		var config = data.data;
+     	$("#updateForm").find("input[name=domain]").val(config.domain);
+     	$("#updateForm").find("input[name=name]").val(config.name);
+     	$("#updateForm").find("textarea[name=value]").val(config.value);
+     	$("#updateForm").find("input[name=description]").val(config.description);
+         doShowDialog('EditDialog');
+     });
+}
+</script>
+
+<div class="modal fade" id="EditDialog" tabindex="-1" role="dialog"
+	aria-labelledby="myModalLabele2">
+	<div class="modal-dialog" style="width: 500px;" aria-hidden="true">
+		<div class="modal-content">
+			<div class="modal-header">
+				<button type="button" class="close" data-dismiss="modal"
+					aria-label="Close">
+					<span aria-hidden="true">&times;</span>
+				</button>
+				<h4 class="modal-title" >
+					<@spring.message "module.common.update"/>
+				</h4>
+			</div>
+			<div class="modal-body">
+				<form id="updateForm" method="patch" class="smart-form" onsuccess ="onSaveFinished"  action = "/dashboard/config" loading="<@spring.message 'module.common.saveing'/>">
+				    <input name = "id" type="hidden"/>
+					<div class="input-group" style="margin-top: 20px;">
+						<span class="input-group-addon" ><font color="red">*</font><@spring.message "module.dashboard.config.domain"/></span>
+						<input type="text" class="form-control" name="domain" required="required"
+							maxlength="32" style="height: 38px;" />
+					</div>
+					<div class="input-group" style="margin-top: 15px;">
+						<span class="input-group-addon" ><font color="red">*</font><@spring.message "module.dashboard.config.key"/></span>
+						<input type="text" class="form-control" name="name" maxlength="32" required="required"
+							style="height: 38px;" />
+					</div>
+					<div class="input-group" style="margin-top: 15px;">
+						<span class="input-group-addon" ><font color="red">*</font><@spring.message "module.dashboard.config.value"/></span>
+						<textarea rows="5" class="form-control" cols="30" required="required"
+							style=" height: 200px;" name="value"></textarea>
+					</div>
+                    <div class="input-group" style="margin-top: 15px;margin-bottom: 20px;">
+						<span class="input-group-addon" style="padding-left: 9px;padding-right: 8px;" ><@spring.message "module.common.description"/></span>
+						<input type="text" class="form-control" name="description" maxlength="32"
+							style="height: 38px;" />
+					</div>
+				</form>
+			</div>
+			<div class="modal-footer"
+				style="padding: 5px 10px; text-align: center;">
+				<a type="button" class="btn btn-success btn-lg" onclick="$('#updateForm').submit()"
+					style="width: 200px;"><@spring.message "module.common.save"/></a>
+			</div>
+		</div>
+	</div>
+</div>

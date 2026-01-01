@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="cn.acheng1314.trans.mapper.TransLangYoudaoMapper">
+    <resultMap id="BaseResultMap" type="cn.acheng1314.trans.entity.TransLangYoudao">
+        <id column="id" property="id" jdbcType="BIGINT"/>
+        <result column="lang_name_zh" property="langNameZh" jdbcType="VARCHAR"/>
+        <result column="lang_name_en" property="langNameEn" jdbcType="VARCHAR"/>
+        <result column="lang_id" property="langId" jdbcType="BIGINT"/>
+        <result column="tt" property="tt" jdbcType="VARCHAR"/>
+        <result column="st" property="st" jdbcType="VARCHAR"/>
+        <result column="tts" property="tts" jdbcType="VARCHAR"/>
+        <result column="voice_name" property="voiceName" jdbcType="VARCHAR"/>
+        <result column="gender" property="gender" jdbcType="INTEGER"/>
+        <result column="create_time" property="createTime" jdbcType="TIMESTAMP"/>
+        <result column="update_time" property="updateTime" jdbcType="TIMESTAMP"/>
+    </resultMap>
+    <sql id="Base_Column_List">
+    id, lang_name_zh, lang_name_en, lang_id, tt, st, tts, voice_name, gender, create_time, 
+    update_time
+  </sql>
+
+</mapper>

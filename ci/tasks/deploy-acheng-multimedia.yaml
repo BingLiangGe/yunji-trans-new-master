@@ -1,0 +1,71 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: acheng-multimedia
+  namespace: yj-trans
+  labels:
+    app: acheng-multimedia
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: acheng-multimedia
+  template:
+    metadata:
+      labels:
+        app: acheng-multimedia
+    spec:
+      containers:
+        - name: acheng-multimedia
+          image: {{IMAGE_acheng-multimedia}}
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: ENV_ACTIVE
+              valueFrom:
+                configMapKeyRef:
+                  name: trans-config
+                  key: MAP_ENV_ACTIVE_NATIVE
+            - name: JVM_OPTS
+              valueFrom:
+                configMapKeyRef:
+                  name: trans-config
+                  key: MAP_JVM_OPTS
+            - name: HOST_IP
+              valueFrom:
+                configMapKeyRef:
+                  name: trans-config
+                  key: MAP_DUBBO_HOST_IP
+            - name: TZ
+              value: Asia/Shanghai
+          ports:
+            - containerPort: 31107
+          volumeMounts:
+            - mountPath: /logs
+              name: logs
+      volumes:
+        - name: logs
+          hostPath:
+            path: /mnt/k8s/data/logs
+            type: DirectoryOrCreate
+      dnsPolicy: Default
+
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: acheng-multimedia-svc
+  namespace: yj-trans
+  labels:
+    service: acheng-multimedia-svc
+spec:
+  selector:
+    app: acheng-multimedia
+  type: NodePort
+  ports:
+    - name: http
+      protocol: TCP
+      port: 31107
+      nodePort: 31107
+      targetPort: 31107

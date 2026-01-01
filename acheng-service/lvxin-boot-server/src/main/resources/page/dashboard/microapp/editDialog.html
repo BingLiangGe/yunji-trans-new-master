@@ -1,0 +1,78 @@
+<script type="text/javascript">
+   
+    function showEditDialog(code)
+    {
+    	$("#updateForm").find("input[name=code]").val(code);
+        showProcess('<@spring.message "module.common.loading"/>');
+        $.get("/dashboard/microapp/"+code, function(data){
+    		hideProcess();
+    		var app = data.data;
+        	$("#updateForm").find("input[name=name]").val(app.name);
+        	$("#updateForm").find("input[name=url]").val(app.url);
+        	$("#updateForm").find("input[name=color]").val(app.color);
+            $("#updateForm").find("input[name=sort]").val(app.sort);
+            doShowDialog('EditDialog');
+        });
+    }
+    function onUpdatePostRespond(data){
+		hideProcess();
+		if(data.code == 403){
+			showHTip("<@spring.message 'module.common.unauthorized'/>");
+			return ;
+		}
+    	if(data.code == 200){
+	         showSTip('<@spring.message "module.common.save.success"/>');
+	         doHideDialog('EditDialog');
+	         window.location.href=$('#searchForm').attr('action');
+	    }
+    }
+   </script>
+
+<div class="modal fade" id="EditDialog" tabindex="-1" role="dialog"
+	aria-labelledby="myModalLabele2">
+	<div class="modal-dialog" style="width: 500px;" aria-hidden="true">
+		<div class="modal-content">
+			<div class="modal-header">
+				<button type="button" class="close" data-dismiss="modal"
+					aria-label="Close">
+					<span aria-hidden="true">&times;</span>
+				</button>
+				<h4 class="modal-title" >
+					<@spring.message "module.common.update"/>
+				</h4>
+			</div>
+			 <div class="modal-body">
+				<form id="updateForm" class="smart-form" onsuccess ="onUpdatePostRespond" method="patch"  action = "/dashboard/microapp" loading="<@spring.message 'module.common.saveing'/>">
+					<input type="hidden" class="form-control" name="code" />
+					<div class="input-group" style="margin-top: 20px;">
+						<span class="input-group-addon" ><font color="red">*</font><@spring.message "module.common.name"/></span>
+						<input type="text" placeholder="<@spring.message 'module.dashboard.microapp.name.hint'/>" class="form-control" name="name" maxlength="8" required="required"
+							style="height: 38px;" />
+					</div>
+					<div class="input-group" style="margin-top: 20px;">
+						<span class="input-group-addon" ><font color="red">*</font><@spring.message "module.dashboard.microapp.url"/></span>
+						<input type="url" placeholder="<@spring.message 'module.dashboard.microapp.url.hint'/>" class="form-control" name="url" maxlength="200" required="required"
+							style="height: 38px;" />
+					</div>
+                    <div class="input-group" style="margin-top: 20px;margin-bottom: 10px;">
+						<span class="input-group-addon" style="padding: 6px 13px;" >&nbsp;<@spring.message "module.dashboard.microapp.color"/></span>
+						<input type="text" placeholder="<@spring.message 'module.dashboard.microapp.color.hint'/>" class="form-control" name="color" maxlength="7"
+							style="height: 38px;" />
+					</div>
+					<div class="input-group" style="margin-top: 20px;">
+						<span class="input-group-addon"><font
+								color="red">*</font><@spring.message "module.common.sort"/></span>
+						<input type="number" class="form-control" placeholder="<@spring.message 'module.dashboard.microapp.sort.hint'/>"
+							   required="required"
+							   name="sort" maxlength="3" style="width: 410px; height: 38px;" />
+					</div>
+				</form>
+			</div>
+			<div class="modal-footer"
+				style="padding: 5px 10px; text-align: center;">
+				<a type="button" class="btn btn-success btn-lg" onclick="$('#updateForm').submit()"
+					style="width: 200px;"><@spring.message "module.common.save"/></a>
+			</div>
+		</div>
+	</div>
+</div>

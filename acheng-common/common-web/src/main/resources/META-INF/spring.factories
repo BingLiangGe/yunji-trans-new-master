@@ -1,0 +1,6 @@
+org.springframework.boot.autoconfigure.EnableAutoConfiguration=\
+    cn.acheng1314.handler.GlobalExceptionHandler,\
+    cn.acheng1314.config.WebResourceConfig,\
+    cn.acheng1314.config.MybatisPlusConfig,\
+    cn.acheng1314.config.SaltConfig,\
+    cn.acheng1314.utils.JacksonUtil

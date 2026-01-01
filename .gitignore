@@ -1,0 +1,22 @@
+﻿# Maven / Gradle build outputs
+target/
+**/target/
+out/
+build/
+*.class
+*.jar
+*.war
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+**/target/
+**/*.class
+**/*.jar
+**/*.war
+**/*.log
+.idea/
+*.iml
+/out/

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="cn.acheng1314.device.mapper.PayInfoMapper">
+
+<!--    查询充值消费订单记录-->
+    <select id="queryList" resultType="cn.acheng1314.device.vo.PayInfoCancelVO">
+        SELECT p.order_no as orderNo, p.device_tag as deviceTag, d.device_type_id as deviceTypeId,
+        d.region_id as regionId, p.create_time as createTime, p.pay_channel as payChannel, p.pay_amt as payAmt,
+        p.original_amt as originalAmt
+        from t_pay_info as p LEFT JOIN t_device as d on p.device_tag = d.tag
+        <where>
+            <if test="dto.deviceTag != null and dto.deviceTag != ''">
+                and p.device_tag = #{dto.deviceTag}
+            </if>
+            <if test="dto.deviceTypeId != null and dto.deviceTypeId != ''">
+                and d.device_type_id = #{dto.deviceTypeId}
+            </if>
+            <if test="dto.regionId != null and dto.regionId != ''">
+                and d.region_id = #{dto.regionId}
+            </if>
+            <if test="dto.startDate != null and dto.endDate != null">
+                <![CDATA[ and p.create_time >= #{dto.startDate} and p.create_time <= #{dto.endDate} ]]>
+            </if>
+            <if test="dto.payChannel != null and dto.payChannel != ''">
+                and p.pay_channel = #{dto.payChannel}
+            </if>
+        </where>
+        order by p.create_time desc
+        limit #{startPageSize}, #{endPageSize}
+    </select>
+
+<!--    获取设备账户信息数量-->
+    <select id="queryListCount" resultType="java.lang.Long">
+        SELECT count(*)
+        from t_pay_info as p LEFT JOIN t_device as d on p.device_tag = d.tag
+        <where>
+            <if test="dto.deviceTag != null and dto.deviceTag != ''">
+                and p.device_tag = #{dto.deviceTag}
+            </if>
+            <if test="dto.deviceTypeId != null and dto.deviceTypeId != ''">
+                and d.device_type_id = #{dto.deviceTypeId}
+            </if>
+            <if test="dto.regionId != null and dto.regionId != ''">
+                and d.region_id = #{dto.regionId}
+            </if>
+            <if test="dto.startDate != null and dto.endDate != null">
+                and <![CDATA[ p.create_time >= #{dto.startDate} and p.create_time <= #{dto.endDate} ]]>
+            </if>
+            <if test="dto.payChannel != null and dto.payChannel != ''">
+                and p.pay_channel = #{dto.payChannel}
+            </if>
+        </where>
+    </select>
+
+</mapper>

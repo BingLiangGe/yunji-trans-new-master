@@ -1,0 +1,242 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.yunji.mapper.ImRegMapper">
+    <resultMap id="BaseResultMap" type="com.yunji.model.ImReg">
+        <id column="id" property="id" jdbcType="INTEGER"/>
+        <result column="member_uuid" property="memberUuid" jdbcType="VARCHAR"/>
+        <result column="acc_id" property="accId" jdbcType="VARCHAR"/>
+        <result column="token" property="token" jdbcType="VARCHAR"/>
+        <result column="name" property="name" jdbcType="VARCHAR"/>
+        <result column="mobile" property="mobile" jdbcType="VARCHAR"/>
+        <result column="gender" property="gender" jdbcType="VARCHAR"/>
+        <result column="icon" property="icon" jdbcType="VARCHAR"/>
+        <result column="sign" property="sign" jdbcType="VARCHAR"/>
+        <result column="email" property="email" jdbcType="VARCHAR"/>
+        <result column="birth" property="birth" jdbcType="VARCHAR"/>
+        <result column="ex" property="ex" jdbcType="VARCHAR"/>
+        <result column="props" property="props" jdbcType="VARCHAR"/>
+        <result column="create_time" property="createTime" jdbcType="TIMESTAMP"/>
+    </resultMap>
+    <sql id="Base_Column_List">
+    id, member_uuid, acc_id, token, name, mobile, gender, icon, sign, email, birth, ex, 
+    props, create_time
+  </sql>
+    <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="java.lang.Integer">
+        select
+        <include refid="Base_Column_List"/>
+        from im_reg
+        where id = #{id,jdbcType=INTEGER}
+    </select>
+    <select id="selectByMemberUuid" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from im_reg
+        where member_uuid = #{memberUuid,jdbcType=VARCHAR}
+        limit 1
+    </select>
+    <select id="selectByAccid" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from im_reg
+        where acc_id = #{accId,jdbcType=VARCHAR}
+        limit 1
+    </select>
+    <select id="searchByIdAndNameAndMobile" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from im_reg
+        where member_uuid=#{searchName,jdbcType=VARCHAR} or name like CONCAT('%',#{searchName,jdbcType=VARCHAR},'%') or
+        mobile=#{searchName,jdbcType=VARCHAR}
+        <!--  	limit #{startNo},#{pageSize} -->
+    </select>
+
+    <select id="selectMyFriendByAccid" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from im_reg
+        where acc_id in
+        <foreach item="item" index="index" collection="list" open="(" separator="," close=")">#{item}</foreach>
+        limit #{startNo},#{pageSize}
+    </select>
+
+    <select id="searchMyFriendByAccid" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from im_reg
+        where (member_uuid=#{searchName,jdbcType=VARCHAR} or name like CONCAT('%',#{searchName,jdbcType=VARCHAR},'%') or
+        mobile=#{searchName,jdbcType=VARCHAR} ) and
+        acc_id in
+        <foreach item="item" index="index" collection="list" open="(" separator="," close=")">#{item}</foreach>
+        <!--     limit #{startNo},#{pageSize} -->
+    </select>
+
+    <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer">
+    delete from im_reg
+    where id = #{id,jdbcType=INTEGER}
+  </delete>
+    <insert id="insert" parameterType="com.yunji.model.ImReg">
+    insert into im_reg (id, member_uuid, acc_id, 
+      token, name, mobile, 
+      gender, icon, sign, 
+      email, birth, ex, props, 
+      create_time)
+    values (#{id,jdbcType=INTEGER}, #{memberUuid,jdbcType=VARCHAR}, #{accId,jdbcType=VARCHAR}, 
+      #{token,jdbcType=VARCHAR}, #{name,jdbcType=VARCHAR}, #{mobile,jdbcType=VARCHAR}, 
+      #{gender,jdbcType=VARCHAR}, #{icon,jdbcType=VARCHAR}, #{sign,jdbcType=VARCHAR}, 
+      #{email,jdbcType=VARCHAR}, #{birth,jdbcType=VARCHAR}, #{ex,jdbcType=VARCHAR}, #{props,jdbcType=VARCHAR}, 
+      #{createTime,jdbcType=TIMESTAMP})
+  </insert>
+    <insert id="insertSelective" parameterType="com.yunji.model.ImReg">
+        insert into im_reg
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">
+                id,
+            </if>
+            <if test="memberUuid != null">
+                member_uuid,
+            </if>
+            <if test="accId != null">
+                acc_id,
+            </if>
+            <if test="token != null">
+                token,
+            </if>
+            <if test="name != null">
+                name,
+            </if>
+            <if test="mobile != null">
+                mobile,
+            </if>
+            <if test="gender != null">
+                gender,
+            </if>
+            <if test="icon != null">
+                icon,
+            </if>
+            <if test="sign != null">
+                sign,
+            </if>
+            <if test="email != null">
+                email,
+            </if>
+            <if test="birth != null">
+                birth,
+            </if>
+            <if test="ex != null">
+                ex,
+            </if>
+            <if test="props != null">
+                props,
+            </if>
+            <if test="createTime != null">
+                create_time,
+            </if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">
+                #{id,jdbcType=INTEGER},
+            </if>
+            <if test="memberUuid != null">
+                #{memberUuid,jdbcType=VARCHAR},
+            </if>
+            <if test="accId != null">
+                #{accId,jdbcType=VARCHAR},
+            </if>
+            <if test="token != null">
+                #{token,jdbcType=VARCHAR},
+            </if>
+            <if test="name != null">
+                #{name,jdbcType=VARCHAR},
+            </if>
+            <if test="mobile != null">
+                #{mobile,jdbcType=VARCHAR},
+            </if>
+            <if test="gender != null">
+                #{gender,jdbcType=VARCHAR},
+            </if>
+            <if test="icon != null">
+                #{icon,jdbcType=VARCHAR},
+            </if>
+            <if test="sign != null">
+                #{sign,jdbcType=VARCHAR},
+            </if>
+            <if test="email != null">
+                #{email,jdbcType=VARCHAR},
+            </if>
+            <if test="birth != null">
+                #{birth,jdbcType=VARCHAR},
+            </if>
+            <if test="ex != null">
+                #{ex,jdbcType=VARCHAR},
+            </if>
+            <if test="props != null">
+                #{props,jdbcType=VARCHAR},
+            </if>
+            <if test="createTime != null">
+                #{createTime,jdbcType=TIMESTAMP},
+            </if>
+        </trim>
+    </insert>
+    <update id="updateByPrimaryKeySelective" parameterType="com.yunji.model.ImReg">
+        update im_reg
+        <set>
+            <if test="memberUuid != null">
+                member_uuid = #{memberUuid,jdbcType=VARCHAR},
+            </if>
+            <if test="accId != null">
+                acc_id = #{accId,jdbcType=VARCHAR},
+            </if>
+            <if test="token != null">
+                token = #{token,jdbcType=VARCHAR},
+            </if>
+            <if test="name != null">
+                name = #{name,jdbcType=VARCHAR},
+            </if>
+            <if test="mobile != null">
+                mobile = #{mobile,jdbcType=VARCHAR},
+            </if>
+            <if test="gender != null">
+                gender = #{gender,jdbcType=VARCHAR},
+            </if>
+            <if test="icon != null">
+                icon = #{icon,jdbcType=VARCHAR},
+            </if>
+            <if test="sign != null">
+                sign = #{sign,jdbcType=VARCHAR},
+            </if>
+            <if test="email != null">
+                email = #{email,jdbcType=VARCHAR},
+            </if>
+            <if test="birth != null">
+                birth = #{birth,jdbcType=VARCHAR},
+            </if>
+            <if test="ex != null">
+                ex = #{ex,jdbcType=VARCHAR},
+            </if>
+            <if test="props != null">
+                props = #{props,jdbcType=VARCHAR},
+            </if>
+            <if test="createTime != null">
+                create_time = #{createTime,jdbcType=TIMESTAMP},
+            </if>
+        </set>
+        where id = #{id,jdbcType=INTEGER}
+    </update>
+    <update id="updateByPrimaryKey" parameterType="com.yunji.model.ImReg">
+    update im_reg
+    set member_uuid = #{memberUuid,jdbcType=VARCHAR},
+      acc_id = #{accId,jdbcType=VARCHAR},
+      token = #{token,jdbcType=VARCHAR},
+      name = #{name,jdbcType=VARCHAR},
+      mobile = #{mobile,jdbcType=VARCHAR},
+      gender = #{gender,jdbcType=VARCHAR},
+      icon = #{icon,jdbcType=VARCHAR},
+      sign = #{sign,jdbcType=VARCHAR},
+      email = #{email,jdbcType=VARCHAR},
+      birth = #{birth,jdbcType=VARCHAR},
+      ex = #{ex,jdbcType=VARCHAR},
+      props = #{props,jdbcType=VARCHAR},
+      create_time = #{createTime,jdbcType=TIMESTAMP}
+    where id = #{id,jdbcType=INTEGER}
+  </update>
+</mapper>

@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC 
+	"-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+	"http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">
+<hibernate-mapping package="com.farsunset.cim.sdk.server.model">
+	<class name="CIMSession" table="t_lvxin_cimsession">
+		<id name="id" type="java.lang.Long" column="id" length="20">
+			<generator class="native" />
+		</id>
+		<property name="account" column="account" type="java.lang.String" unique="true"  length="32" not-null="true"/>
+		<property name="nid" column="nid" type="java.lang.String"  length="32" />
+		<property name="deviceId" column="deviceId" type="java.lang.String" length="64" not-null="true"/>
+		<property name="host" column="host" type="java.lang.String" length="64" not-null="true"/>
+		<property name="channel" column="channel" type="java.lang.String" length="32" not-null="true"/>
+		<property name="deviceModel" column="deviceModel" type="java.lang.String" length="64"/>
+		<property name="clientVersion" column="clientVersion" type="java.lang.String" length="32"/>
+		<property name="systemVersion" column="systemVersion" type="java.lang.String" length="32"/>
+		<property name="longitude" column="longitude" type="java.lang.Double"/>
+		<property name="latitude" column="latitude" type="java.lang.Double"/>
+		<property name="location" column="location" type="java.lang.String" length="100"/>
+		<property name="apns" column="apns" type="java.lang.Integer" length="1" not-null="true"/>
+		<property name="state" column="state" type="java.lang.Integer" length="1" not-null="true"/>
+		<property name="bindTime" column="bindTime" type="java.lang.Long" not-null="true"/>
+	</class>
+</hibernate-mapping>

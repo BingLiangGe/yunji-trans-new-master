@@ -1,0 +1,71 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: acheng-config
+  namespace: yj-trans
+  labels:
+    app: acheng-config
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: acheng-config
+  template:
+    metadata:
+      labels:
+        app: acheng-config
+    spec:
+      containers:
+        - name: acheng-config
+          image: {{IMAGE_acheng-config}}
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: ENV_ACTIVE
+              valueFrom:
+                configMapKeyRef:
+                  name: trans-config
+                  key: MAP_ENV_ACTIVE_NATIVE
+            - name: JVM_OPTS
+              valueFrom:
+                configMapKeyRef:
+                  name: trans-config
+                  key: MAP_JVM_OPTS
+            - name: HOST_IP
+              valueFrom:
+                configMapKeyRef:
+                  name: trans-config
+                  key: MAP_DUBBO_HOST_IP
+            - name: TZ
+              value: Asia/Shanghai
+          ports:
+            - containerPort: 31102
+          volumeMounts:
+            - mountPath: /logs
+              name: logs
+      volumes:
+        - name: logs
+          hostPath:
+            path: /mnt/k8s/data/logs
+            type: DirectoryOrCreate
+      dnsPolicy: Default
+
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: acheng-config-svc
+  namespace: yj-trans
+  labels:
+    service: acheng-config-svc
+spec:
+  selector:
+    app: acheng-config
+  type: NodePort
+  ports:
+    - name: http
+      protocol: TCP
+      port: 31102
+      nodePort: 31102
+      targetPort: 31102

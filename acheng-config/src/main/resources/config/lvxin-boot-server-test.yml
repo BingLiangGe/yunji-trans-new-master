@@ -1,0 +1,128 @@
+spring:
+  jackson:
+    default-property-inclusion: non_null
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 50MB
+      max-request-size: 50MB
+  datasource:
+    url: jdbc:mysql://${MYSQL-HOST:172.31.30.192}:${MYSQL-PORT:3306}/${MYSQL-DB:lvxin_test}?characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=false&useJDBCCompliantTimezoneShift=true&useLegacyDatetimeCode=false&serverTimezone=GMT%2B8&allowMultiQueries=true
+    type: com.zaxxer.hikari.HikariDataSource
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: yunji-dev
+    password: R576r6ta.Nypn/UGD++2020
+    hikari:
+      max-lifetime: 90000
+      auto-commit: true
+      pool-name: acheng-hikar
+      idle-timeout: 60000
+      connection-test-query: select 1
+      maximum-pool-size: 10
+      connection-timeout: 30000
+  jpa:
+    database: mysql
+    database-platform: org.hibernate.dialect.MySQL5InnoDBDialect
+    hibernate:
+      ddl-auto: update
+      naming:
+        implicit-strategy: org.hibernate.boot.model.naming.ImplicitNamingStrategyJpaCompliantImpl
+        physical-strategy: org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl
+    open-in-view: false
+    mapping-resources:
+      - /META-INF/hibernate/cimsession.hbm.xml
+  redis:
+    password: YunJi123!@#
+    host: ${REDIS-HOST:yunji-trans-hk.redis.rds.aliyuncs.com}
+    port: 6379
+    database: 10
+    jedis:
+      pool:
+        max-active: 8
+        max-wait: -1
+        max-idle: 8
+        min-idle: 0
+  ##################################################################
+  #                         Freemarker Config                      #
+  ##################################################################
+  freemarker:
+    suffix: .html
+    charset: utf-8
+    content-type: text/html
+    cache: false
+    template-loader-path: classpath:/page/
+    settings.auto_import: /ftl/spring.ftl as spring
+  messages:
+    encoding: UTF-8
+    basename: i18n/messages
+
+
+##################################################################
+#                         CIM Config                             #
+##################################################################
+cim:
+  app:
+    port: 23456
+  web:
+    port: 34567
+##################################################################
+#                         apple push                             #
+##################################################################
+apple:
+  apns:
+    debug: false
+    p12:
+      password: your p12 password
+      file: /apns/lvxin.p12
+##################################################################
+#                         System Config                          #
+##################################################################
+#\u6D88\u606F\u8F6C\u53D1\u63A5\u53E3\u5730\u5740
+sys:
+  message:
+    dispatch:
+      url: http://%1$s:${server.port}/api/message/dispatch
+  manager:
+    name: 云集智能翻译机聊天系统
+    account: system
+    password: system
+    #后台导入模板文件最大5M
+  dashboard:
+    template:
+      multipart:
+        max-file-size: 5MB
+    #后台上传Logo文件最大200KB
+    logo:
+      multipart:
+        max-file-size: 200KB
+  #app上传文件最大50M
+  app:
+    multipart:
+      max-file-size: 50MB
+  #\u7CFB\u7EDF\u542F\u52A8\u65F6\u5728\u5F53\u524D\u76EE\u5F55\u7684bucket\u76EE\u5F55\u4E0B\u521B\u5EFA\u7684\u5B50\u76EE\u5F55\uFF0C\u7528\u4E8E\u5B58\u653E\u6587\u4EF6
+  local:
+    bucket:
+      list: group-icon|user-icon|user-banner|sqlite|chat-space|moment-space|chat-wallpaper|moment-wallpaper|microapp-icon|microserver-icon
+  snowflake:
+    work:
+      id: 1
+    data:
+      center:
+        id: 1
+web:
+  file:
+    url: http://${server.host}:${server.port}/files/%s/%s
+aliyun:
+  oss:
+    switch: off
+    endpoint: http://oss-cn-hangzhou.aliyuncs.com
+    accessid: xxxxxxxxxx
+    accesskey: xxxxxxxxxx
+    bucket: xxxxxxxxxx
+
+logging:
+  level:
+    root: info
+    org.springframework.web.servlet.view.freemarker: info
+    org.springframework.web: trace
+    com.farsunset.lvxin: debug
